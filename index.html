@@ -1,991 +1,865 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AJ Scents & More | Premium Lifestyle</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-  <style>
-    :root { --gold:#d4af37; --dark:#0f0f0f; --card:#1a1a1a; --muted:#9a9a9a; }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--dark); color:#f8f1e9; line-height:1.5; }
-    header {
-      background:rgba(15,15,15,0.97); position:fixed; width:100%; top:0; z-index:1000;
-      padding:14px 5%; display:flex; justify-content:space-between; align-items:center;
-      border-bottom:1px solid var(--gold);
-    }
-    .logo { font-size:1.45rem; font-weight:700; color:var(--gold); letter-spacing:1px; cursor:pointer; }
-    .nav-links { display:flex; gap:12px; align-items:center; font-size:0.88rem; }
-    .nav-links a { color:#ddd; text-decoration:none; }
-    .nav-links a:hover { color:var(--gold); }
-    .cart-icon { font-size:1.4rem; cursor:pointer; position:relative; color:white; padding:8px; }
-    .cart-count {
-      position:absolute; top:0; right:0; background:var(--gold); color:#000; font-size:0.75rem;
-      width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;
-    }
-    .hero {
-      min-height:58vh; background:linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.88)), #111;
-      display:flex; align-items:center; justify-content:center; text-align:center; padding:110px 20px 50px;
-    }
-    .hero h1 { font-size:clamp(1.9rem,6vw,2.9rem); color:var(--gold); margin-bottom:12px; }
-    .hero p { font-size:1.05rem; max-width:480px; margin:0 auto 26px; opacity:0.9; }
-    .btn {
-      background:var(--gold); color:#000; padding:13px 28px; border:none; border-radius:50px;
-      font-weight:700; font-size:1rem; cursor:pointer;
-    }
-    .btn-outline { background:transparent; color:white; border:1px solid #555; }
-    .btn-pay {
-      color:white; width:100%; padding:14px; border:none; border-radius:10px; font-weight:700;
-      font-size:1.05rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:10px;
-    }
-    .section { padding:50px 4%; max-width:1200px; margin:0 auto; }
-    .section-wide { max-width:none; }
-    h2 { text-align:center; font-size:1.75rem; color:var(--gold); margin-bottom:10px; }
-    .section-sub { text-align:center; color:var(--muted); margin-bottom:28px; font-size:0.98rem; }
-    .cat-grid {
-      display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-bottom:10px;
-    }
-    .cat-card {
-      background:var(--card); border:1px solid #2e2e2e; border-radius:16px; padding:22px 14px;
-      text-align:center; cursor:pointer; transition:border-color .15s, transform .15s;
-    }
-    .cat-card:hover { border-color:var(--gold); transform:translateY(-2px); }
-    .cat-card i { font-size:1.6rem; color:var(--gold); margin-bottom:10px; display:block; }
-    .cat-card h3 { font-size:1rem; color:#f5f5f5; margin-bottom:4px; }
-    .cat-card span { font-size:0.82rem; color:var(--muted); }
-    .products {
-      display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px;
-    }
-    .product-card {
-      background:var(--card); border-radius:14px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.35);
-      cursor:pointer; transition:transform .15s ease; border:1px solid #222;
-    }
-    .product-card:hover { transform:translateY(-3px); }
-    .product-card img { width:100%; height:230px; object-fit:cover; display:block; background:#2a2a2a; }
-    .product-info { padding:14px; }
-    .product-info h3 { color:var(--gold); font-size:1.05rem; margin-bottom:4px; }
-    .category { font-size:0.82rem; opacity:0.7; text-transform:capitalize; }
-    .price { font-size:1.15rem; font-weight:700; margin:10px 0 12px; }
-    .add-to-cart, .view-btn {
-      width:100%; padding:10px; border:none; border-radius:8px; font-weight:700; font-size:0.92rem; cursor:pointer;
-    }
-    .add-to-cart { background:var(--gold); color:#000; margin-top:8px; }
-    .view-btn { background:#2a2a2a; color:white; border:1px solid #444; }
-    .catalog-toolbar { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:20px; }
-    .filters { display:flex; flex-wrap:wrap; gap:8px; }
-    .filter-btn {
-      padding:8px 14px; background:#1f1f1f; border:1px solid #444; color:white; border-radius:30px;
-      font-size:0.88rem; cursor:pointer;
-    }
-    .filter-btn.active { background:var(--gold); color:#000; border-color:var(--gold); font-weight:600; }
-    .catalog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
-    .catalog-head h2 { text-align:left; margin:0; }
-    #catalog-section { display:none; }
-    .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-    .info-card { background:var(--card); border:1px solid #333; border-radius:14px; padding:22px; }
-    .info-card h3 { color:var(--gold); margin-bottom:10px; font-size:1.1rem; }
-    .info-card p, .info-card li { color:#ddd; font-size:0.96rem; margin-bottom:8px; }
-    .info-card ul { padding-left:18px; }
-    .info-card a { color:var(--gold); text-decoration:none; }
-    .map-wrap { border-radius:12px; overflow:hidden; margin-top:12px; border:1px solid #333; }
-    #home-view { display:block; }
-    #product-view { display:none; padding-top:90px; }
-    .product-detail {
-      max-width:1000px; margin:0 auto; display:grid; grid-template-columns:1.1fr 1fr; gap:28px; padding:20px 4% 50px;
-    }
-    .product-detail img { width:100%; border-radius:16px; object-fit:cover; min-height:360px; background:#2a2a2a; }
-    .product-detail-info h1 { color:var(--gold); font-size:1.8rem; margin-bottom:8px; }
-    .product-detail-info .price { font-size:1.6rem; margin:14px 0; }
-    .product-detail-info p { color:#ccc; margin-bottom:18px; }
-    .back-link { display:inline-block; margin:0 4% 10px; color:var(--gold); cursor:pointer; font-weight:600; }
-    .share-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-    .share-row button { flex:1; min-width:140px; }
-    .overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:none; z-index:1999; }
-    .cart-sidebar {
-      position:fixed; top:0; right:-100%; width:min(380px,100%); height:100%; background:#111; z-index:2000;
-      transition:right .35s ease; padding:20px; overflow-y:auto; display:flex; flex-direction:column;
-    }
-    .cart-sidebar.open { right:0; }
-    .cart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-    .cart-header h2 { font-size:1.4rem; margin:0; color:var(--gold); }
-    .close-cart { background:none; border:none; color:white; font-size:1.8rem; cursor:pointer; }
-    .cart-item { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #333; align-items:center; }
-    .cart-item img { width:60px; height:60px; object-fit:cover; border-radius:8px; background:#2a2a2a; }
-    .cart-item-info { flex:1; }
-    .cart-item-info h4 { font-size:0.95rem; margin-bottom:4px; }
-    .remove-btn { background:none; border:none; color:#ff6b6b; font-size:0.85rem; cursor:pointer; margin-top:4px; }
-    .cart-footer { margin-top:auto; padding-top:20px; border-top:1px solid #333; }
-    .cart-total { font-size:1.3rem; font-weight:700; margin-bottom:15px; }
-    .empty-cart { text-align:center; padding:40px 10px; opacity:0.6; }
-    .checkout-modal {
-      position:fixed; inset:0; background:rgba(0,0,0,0.85); display:none; align-items:center; justify-content:center;
-      z-index:3000; padding:15px;
-    }
-    .checkout-modal.open { display:flex; }
-    .checkout-box {
-      background:#1a1a1a; width:100%; max-width:440px; border-radius:16px; padding:25px 20px;
-      max-height:92vh; overflow-y:auto; border:1px solid #333;
-    }
-    .checkout-box h2 { text-align:left; font-size:1.5rem; margin-bottom:18px; }
-    .form-group { margin-bottom:15px; }
-    .form-group label { display:block; margin-bottom:6px; font-size:0.9rem; opacity:0.9; }
-    .form-group input, .form-group textarea {
-      width:100%; padding:12px 14px; border-radius:8px; border:1px solid #444; background:#111; color:white; font-size:1rem;
-    }
-    .form-group textarea { resize:vertical; min-height:70px; }
-    .form-hint { font-size:0.8rem; color:#999; margin-top:4px; }
-    .checkout-note {
-      background:#141414; border:1px solid #333; border-radius:10px; padding:12px; font-size:0.88rem; color:#bbb; margin-bottom:14px;
-    }
-    .order-summary { background:#111; border-radius:10px; padding:14px; margin:18px 0; font-size:0.95rem; }
-    .order-summary div { display:flex; justify-content:space-between; margin-bottom:6px; }
-    .success-message { text-align:center; padding:20px 10px; display:none; }
-    .success-message i { font-size:3.2rem; color:#4ade80; margin-bottom:12px; }
-    .success-summary {
-      text-align:left; background:#111; border-radius:10px; padding:14px; margin:16px 0; font-size:0.92rem;
-      white-space:pre-wrap; color:#ddd;
-    }
-    .whatsapp-btn {
-      position:fixed; bottom:25px; right:25px; width:60px; height:60px; background:#25D366; color:white;
-      border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px;
-      box-shadow:0 4px 15px rgba(37,211,102,0.4); z-index:999; text-decoration:none;
-    }
-    footer { text-align:center; padding:35px 15px; background:#0a0a0a; color:#888; font-size:0.9rem; }
-    @media (max-width:800px) {
-      .product-detail { grid-template-columns:1fr; }
-      .nav-links { display:none; }
-      .catalog-head h2 { font-size:1.35rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJ Scents & More | Premium Lifestyle</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<style>
+:root{--gold:#d4af37;--dark:#0f0f0f;--card:#1a1a1a;--muted:#9a9a9a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--dark);color:#f8f1e9;line-height:1.5}
+header{background:rgba(15,15,15,.97);position:fixed;width:100%;top:0;z-index:1000;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold)}
+.logo{font-size:1.45rem;font-weight:700;color:var(--gold);letter-spacing:1px;cursor:pointer}
+.nav-links{display:flex;gap:12px;align-items:center;font-size:.88rem}
+.nav-links a{color:#ddd;text-decoration:none}
+.nav-links a:hover{color:var(--gold)}
+.cart-icon{font-size:1.4rem;cursor:pointer;position:relative;color:#fff;padding:8px}
+.cart-count{position:absolute;top:0;right:0;background:var(--gold);color:#000;font-size:.75rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hero{min-height:55vh;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.88)),#111;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 20px 50px}
+.hero h1{font-size:clamp(1.9rem,6vw,2.9rem);color:var(--gold);margin-bottom:12px}
+.hero p{font-size:1.05rem;max-width:480px;margin:0 auto 26px;opacity:.9}
+.btn{background:var(--gold);color:#000;padding:13px 28px;border:none;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn-outline{background:transparent;color:#fff;border:1px solid #555}
+.btn-pay{color:#fff;width:100%;padding:14px;border:none;border-radius:10px;font-weight:700;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px}
+.section{padding:50px 4%;max-width:1200px;margin:0 auto}
+.section-wide{max-width:none}
+h2{text-align:center;font-size:1.75rem;color:var(--gold);margin-bottom:10px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:28px;font-size:.98rem}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:10px}
+.cat-card{background:var(--card);border:1px solid #2e2e2e;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;transition:border-color .15s,transform .15s}
+.cat-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cat-card i{font-size:1.6rem;color:var(--gold);margin-bottom:10px;display:block}
+.cat-card h3{font-size:1rem;color:#f5f5f5;margin-bottom:4px}
+.cat-card span{font-size:.82rem;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.product-card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.35);cursor:pointer;transition:transform .15s;border:1px solid #222}
+.product-card:hover{transform:translateY(-3px)}
+.product-card img{width:100%;height:230px;object-fit:cover;display:block;background:#2a2a2a}
+.product-info{padding:14px}
+.product-info h3{color:var(--gold);font-size:1.05rem;margin-bottom:4px}
+.category{font-size:.82rem;opacity:.7;text-transform:capitalize}
+.price{font-size:1.15rem;font-weight:700;margin:10px 0 12px}
+.add-to-cart,.view-btn{width:100%;padding:10px;border:none;border-radius:8px;font-weight:700;font-size:.92rem;cursor:pointer}
+.add-to-cart{background:var(--gold);color:#000;margin-top:8px}
+.view-btn{background:#2a2a2a;color:#fff;border:1px solid #444}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{padding:8px 14px;background:#1f1f1f;border:1px solid #444;color:#fff;border-radius:30px;font-size:.88rem;cursor:pointer}
+.filter-btn.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:600}
+.catalog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.catalog-head h2{text-align:left;margin:0}
+#catalog-section{display:none}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.info-card{background:var(--card);border:1px solid #333;border-radius:14px;padding:22px}
+.info-card h3{color:var(--gold);margin-bottom:10px;font-size:1.1rem}
+.info-card p,.info-card li{color:#ddd;font-size:.96rem;margin-bottom:8px}
+.info-card ul{padding-left:18px}
+.info-card a{color:var(--gold);text-decoration:none}
+.map-wrap{border-radius:12px;overflow:hidden;margin-top:12px;border:1px solid #333}
+#home-view{display:block}
+#product-view{display:none;padding-top:90px}
+.product-detail{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:20px 4% 50px}
+.product-detail img{width:100%;border-radius:16px;object-fit:cover;min-height:360px;background:#2a2a2a}
+.product-detail-info h1{color:var(--gold);font-size:1.8rem;margin-bottom:8px}
+.product-detail-info .price{font-size:1.6rem;margin:14px 0}
+.product-detail-info p{color:#ccc;margin-bottom:18px}
+.back-link{display:inline-block;margin:0 4% 10px;color:var(--gold);cursor:pointer;font-weight:600}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.share-row button{flex:1;min-width:140px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;z-index:1999}
+.cart-sidebar{position:fixed;top:0;right:-100%;width:min(380px,100%);height:100%;background:#111;z-index:2000;transition:right .35s;padding:20px;overflow-y:auto;display:flex;flex-direction:column}
+.cart-sidebar.open{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.cart-header h2{font-size:1.4rem;margin:0;color:var(--gold)}
+.close-cart{background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #333;align-items:center}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px;background:#2a2a2a}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:.95rem;margin-bottom:4px}
+.remove-btn{background:none;border:none;color:#ff6b6b;font-size:.85rem;cursor:pointer;margin-top:4px}
+.cart-footer{margin-top:auto;padding-top:20px;border-top:1px solid #333}
+.cart-total{font-size:1.3rem;font-weight:700;margin-bottom:15px}
+.empty-cart{text-align:center;padding:40px 10px;opacity:.6}
+.checkout-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:3000;padding:15px}
+.checkout-modal.open{display:flex}
+.checkout-box{background:#1a1a1a;width:100%;max-width:440px;border-radius:16px;padding:25px 20px;max-height:92vh;overflow-y:auto;border:1px solid #333}
+.checkout-box h2{text-align:left;font-size:1.5rem;margin-bottom:18px}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;margin-bottom:6px;font-size:.9rem;opacity:.9}
+.form-group input,.form-group textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #444;background:#111;color:#fff;font-size:1rem}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-hint{font-size:.8rem;color:#999;margin-top:4px}
+.checkout-note{background:#141414;border:1px solid #333;border-radius:10px;padding:12px;font-size:.88rem;color:#bbb;margin-bottom:14px}
+.order-summary{background:#111;border-radius:10px;padding:14px;margin:18px 0;font-size:.95rem}
+.order-summary div{display:flex;justify-content:space-between;margin-bottom:6px}
+.success-message{text-align:center;padding:20px 10px;display:none}
+.success-message i{font-size:3.2rem;color:#4ade80;margin-bottom:12px}
+.success-summary{text-align:left;background:#111;border-radius:10px;padding:14px;margin:16px 0;font-size:.92rem;white-space:pre-wrap;color:#ddd}
+.whatsapp-btn{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 4px 15px rgba(37,211,102,.4);z-index:999;text-decoration:none}
+footer{text-align:center;padding:35px 15px;background:#0a0a0a;color:#888;font-size:.9rem}
+.status-bar{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+@media(max-width:800px){.product-detail{grid-template-columns:1fr}.nav-links{display:none}.catalog-head h2{font-size:1.35rem}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo" id="logo-home">AJ SCENTS & MORE</div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="nav-links">
-        <a href="#categories" id="nav-shop">Shop</a>
-        <a href="#delivery">Delivery</a>
-        <a href="#tracker">Track</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
-      </div>
-      <div class="cart-icon" id="cart-icon">
-        <i class="fas fa-shopping-bag"></i>
-        <span class="cart-count" id="cart-count">0</span>
-      </div>
+<header>
+  <div class="logo" id="logo-home">AJ SCENTS & MORE</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="nav-links">
+      <a href="#categories" id="nav-shop">Shop</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#tracker">Track</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
     </div>
-  </header>
-
-  <div id="home-view">
-    <section class="hero">
-      <div>
-        <h1>Premium Lifestyle Collection</h1>
-        <p>Perfumes, shoes, bags, clothes and watches — delivered in Kampala.</p>
-        <button class="btn" id="shop-now-btn">Browse categories</button>
-      </div>
-    </section>
-
-    <section class="section" id="categories">
-      <h2>Shop by category</h2>
-      <p class="section-sub">Choose a category — no long scrolling list on the home page.</p>
-      <div class="cat-grid" id="cat-grid"></div>
-    </section>
-
-    <section class="section" id="featured-section">
-      <h2>Featured picks</h2>
-      <p class="section-sub">Real products from your catalog. Open any item for full details.</p>
-      <div class="products" id="featured-products"></div>
-      <div style="text-align:center;margin-top:28px;">
-        <button class="btn" id="view-all-btn">View full catalog</button>
-      </div>
-    </section>
-
-    <section class="section" id="catalog-section">
-      <div class="catalog-head">
-        <h2 id="catalog-title">Full catalog</h2>
-        <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px;">Back to home</button>
-      </div>
-      <p class="section-sub" id="catalog-sub">Browse all products or filter by category.</p>
-      <div class="catalog-toolbar">
-        <div class="filters" id="filters"></div>
-      </div>
-      <div class="products" id="products"></div>
-    </section>
-
-    <section class="section section-wide" id="delivery">
-      <h2>Delivery</h2>
-      <div class="info-grid" style="max-width:1100px;margin:0 auto;">
-        <div class="info-card">
-          <h3><i class="fas fa-truck"></i> Kampala Delivery</h3>
-          <ul>
-            <li>We deliver within Kampala and nearby areas</li>
-            <li>Usual delivery: same day or next day</li>
-            <li>Delivery fee depends on your location</li>
-            <li>Fee is confirmed on WhatsApp before dispatch</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3>
-          <ul>
-            <li>Order on WhatsApp (recommended)</li>
-            <li>Card payment (Stripe)</li>
-            <li>Cash on delivery (where available)</li>
-            <li>Mobile money can be arranged on WhatsApp</li>
-          </ul>
-        </div>
-        <div class="info-card">
-          <h3><i class="fas fa-shield-alt"></i> Simple Policy</h3>
-          <ul>
-            <li>Confirm product availability before payment</li>
-            <li>Check your order on delivery</li>
-            <li>Damaged or wrong item: contact us same day</li>
-            <li>Final details always confirmed on WhatsApp</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-wide" id="tracker">
-      <h2>Delivery Tracker</h2>
-      <div class="info-grid" style="max-width:1100px;margin:0 auto;">
-        <div class="info-card">
-          <h3><i class="fas fa-map-marked-alt"></i> Kampala delivery area</h3>
-          <p>We deliver across Kampala and nearby areas.</p>
-          <div class="map-wrap">
-            <iframe title="Kampala map" width="100%" height="260" style="border:0;display:block;" loading="lazy"
-              src="https://maps.google.com/maps?q=Kampala%2C%20Uganda&z=12&output=embed"></iframe>
-          </div>
-        </div>
-        <div class="info-card">
-          <h3><i class="fas fa-location-arrow"></i> Open your address in Maps</h3>
-          <div class="form-group" style="margin-top:12px;">
-            <input type="text" id="track-address" placeholder="e.g. Ntinda, Kampala">
-          </div>
-          <button class="btn" id="open-maps-btn" style="width:100%;border-radius:10px;">Open in Google Maps</button>
-          <a class="btn-pay" href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%2C%20I%20want%20an%20update%20on%20my%20delivery."
-             target="_blank" rel="noopener" style="background:#25D366;margin-top:10px;text-decoration:none;">
-            <i class="fab fa-whatsapp"></i><span>Ask delivery update on WhatsApp</span>
-          </a>
-        </div>
-        <div class="info-card">
-          <h3><i class="fas fa-route"></i> Order progress</h3>
-          <ul>
-            <li><strong>1. Order received</strong></li>
-            <li><strong>2. Confirmed</strong></li>
-            <li><strong>3. Out for delivery</strong></li>
-            <li><strong>4. Delivered</strong></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <h2>About AJ Scents & More</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Who we are</h3>
-          <p>AJ Scents & More is a Kampala-based lifestyle shop offering premium perfumes, shoes, bags, clothes and watches.</p>
-        </div>
-        <div class="info-card">
-          <h3>Why shop with us</h3>
-          <ul>
-            <li>Wide mix: scents, fashion and accessories</li>
-            <li>Easy WhatsApp ordering</li>
-            <li>Local delivery support in Kampala</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <h2>Contact</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3><i class="fab fa-whatsapp"></i> WhatsApp</h3>
-          <p><a href="https://wa.me/256705127282" target="_blank" rel="noopener">0705 127 282</a></p>
-        </div>
-        <div class="info-card">
-          <h3><i class="fab fa-instagram"></i> Instagram</h3>
-          <p><a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">@juma.abu.79</a></p>
-          <a class="btn-pay" href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener"
-             style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);text-decoration:none;">
-            <i class="fab fa-instagram"></i><span>Shop on Instagram</span>
-          </a>
-        </div>
-        <div class="info-card">
-          <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
-          <p>Kampala, Uganda</p>
-        </div>
-      </div>
-    </section>
+    <div class="cart-icon" id="cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></div>
   </div>
+</header>
 
-  <div id="product-view">
-    <a class="back-link" id="back-to-shop">← Back to shop</a>
-    <div class="product-detail">
-      <img id="pd-image" src="" alt="">
-      <div class="product-detail-info">
-        <div class="category" id="pd-category"></div>
-        <h1 id="pd-name"></h1>
-        <div class="price" id="pd-price"></div>
-        <p id="pd-desc">Quality product from AJ Scents & More. Order on WhatsApp or add to cart.</p>
-        <button class="btn" id="pd-add" style="width:100%;border-radius:10px;margin-bottom:10px;">Add to Cart</button>
-        <button class="btn-pay" id="pd-whatsapp" style="background:#25D366;">
-          <i class="fab fa-whatsapp"></i><span>Order this on WhatsApp</span>
-        </button>
-        <div class="share-row">
-          <button class="btn btn-outline" id="pd-copy-link" style="border-radius:10px;">Copy product link</button>
-        </div>
+<div id="home-view">
+  <section class="hero">
+    <div>
+      <h1>Premium Lifestyle Collection</h1>
+      <p>Perfumes, shoes, bags, clothes and watches — delivered in Kampala.</p>
+      <button class="btn" id="shop-now-btn">Browse categories</button>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>Shop by category</h2>
+    <p class="section-sub">Products load from your Google Sheet. Tap a category to browse.</p>
+    <div class="status-bar" id="load-status">Loading products from Google Sheet…</div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </section>
+
+  <section class="section" id="featured-section">
+    <h2>Featured picks</h2>
+    <p class="section-sub">Real items from your sheet — with your product photos.</p>
+    <div class="products" id="featured-products"></div>
+    <div style="text-align:center;margin-top:28px"><button class="btn" id="view-all-btn">View full catalog</button></div>
+  </section>
+
+  <section class="section" id="catalog-section">
+    <div class="catalog-head">
+      <h2 id="catalog-title">Full catalog</h2>
+      <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px">Back to home</button>
+    </div>
+    <p class="section-sub" id="catalog-sub">Browse all products or filter by category.</p>
+    <div class="filters" id="filters" style="margin-bottom:20px"></div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="section section-wide" id="delivery">
+    <h2>Delivery</h2>
+    <div class="info-grid" style="max-width:1100px;margin:0 auto">
+      <div class="info-card"><h3><i class="fas fa-truck"></i> Kampala Delivery</h3><ul><li>We deliver within Kampala and nearby areas</li><li>Usual delivery: same day or next day</li><li>Delivery fee depends on your location</li><li>Fee is confirmed on WhatsApp before dispatch</li></ul></div>
+      <div class="info-card"><h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3><ul><li>Order on WhatsApp (recommended)</li><li>Card payment (Stripe)</li><li>Cash on delivery (where available)</li><li>Mobile money can be arranged on WhatsApp</li></ul></div>
+      <div class="info-card"><h3><i class="fas fa-shield-alt"></i> Simple Policy</h3><ul><li>Confirm product availability before payment</li><li>Check your order on delivery</li><li>Damaged or wrong item: contact us same day</li><li>Final details always confirmed on WhatsApp</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section section-wide" id="tracker">
+    <h2>Delivery Tracker</h2>
+    <div class="info-grid" style="max-width:1100px;margin:0 auto">
+      <div class="info-card">
+        <h3><i class="fas fa-map-marked-alt"></i> Kampala delivery area</h3>
+        <p>We deliver across Kampala and nearby areas.</p>
+        <div class="map-wrap"><iframe title="Kampala map" width="100%" height="260" style="border:0;display:block" loading="lazy" src="https://maps.google.com/maps?q=Kampala%2C%20Uganda&z=12&output=embed"></iframe></div>
       </div>
+      <div class="info-card">
+        <h3><i class="fas fa-location-arrow"></i> Open your address in Maps</h3>
+        <div class="form-group" style="margin-top:12px"><input type="text" id="track-address" placeholder="e.g. Ntinda, Kampala"></div>
+        <button class="btn" id="open-maps-btn" style="width:100%;border-radius:10px">Open in Google Maps</button>
+        <a class="btn-pay" href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%2C%20I%20want%20an%20update%20on%20my%20delivery." target="_blank" rel="noopener" style="background:#25D366;margin-top:10px;text-decoration:none"><i class="fab fa-whatsapp"></i><span>Ask delivery update on WhatsApp</span></a>
+      </div>
+      <div class="info-card"><h3><i class="fas fa-route"></i> Order progress</h3><ul><li><strong>1. Order received</strong></li><li><strong>2. Confirmed</strong></li><li><strong>3. Out for delivery</strong></li><li><strong>4. Delivered</strong></li></ul></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About AJ Scents & More</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3>Who we are</h3><p>AJ Scents & More is a Kampala-based lifestyle shop offering premium perfumes, shoes, bags, clothes and watches.</p></div>
+      <div class="info-card"><h3>Why shop with us</h3><ul><li>Wide mix: scents, fashion and accessories</li><li>Easy WhatsApp ordering</li><li>Local delivery support in Kampala</li></ul></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3><i class="fab fa-whatsapp"></i> WhatsApp</h3><p><a href="https://wa.me/256705127282" target="_blank" rel="noopener">0705 127 282</a></p></div>
+      <div class="info-card"><h3><i class="fab fa-instagram"></i> Instagram</h3><p><a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">@juma.abu.79</a></p>
+        <a class="btn-pay" href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);text-decoration:none"><i class="fab fa-instagram"></i><span>Shop on Instagram</span></a>
+      </div>
+      <div class="info-card"><h3><i class="fas fa-map-marker-alt"></i> Location</h3><p>Kampala, Uganda</p></div>
+    </div>
+  </section>
+</div>
+
+<div id="product-view">
+  <a class="back-link" id="back-to-shop">← Back to shop</a>
+  <div class="product-detail">
+    <img id="pd-image" src="" alt="">
+    <div class="product-detail-info">
+      <div class="category" id="pd-category"></div>
+      <h1 id="pd-name"></h1>
+      <div class="price" id="pd-price"></div>
+      <p id="pd-desc">Quality product from AJ Scents & More.</p>
+      <button class="btn" id="pd-add" style="width:100%;border-radius:10px;margin-bottom:10px">Add to Cart</button>
+      <button class="btn-pay" id="pd-whatsapp" style="background:#25D366"><i class="fab fa-whatsapp"></i><span>Order this on WhatsApp</span></button>
+      <div class="share-row"><button class="btn btn-outline" id="pd-copy-link" style="border-radius:10px">Copy product link</button></div>
     </div>
   </div>
+</div>
 
-  <div class="overlay" id="overlay"></div>
-  <div class="cart-sidebar" id="cart-sidebar">
-    <div class="cart-header">
-      <h2>Your Cart</h2>
-      <button class="close-cart" id="close-cart">×</button>
+<div class="overlay" id="overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header"><h2>Your Cart</h2><button class="close-cart" id="close-cart">×</button></div>
+  <div id="cart-items"><div class="empty-cart">Your cart is empty</div></div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: UGX <span id="cart-total">0</span></div>
+    <button class="btn" style="width:100%;margin-bottom:10px" id="checkout-btn">Proceed to Checkout</button>
+    <button class="btn btn-outline" style="width:100%" id="continue-btn">Continue Shopping</button>
+  </div>
+</div>
+
+<div class="checkout-modal" id="checkout-modal">
+  <div class="checkout-box">
+    <div id="checkout-form-view">
+      <h2>Checkout</h2>
+      <div class="checkout-note">Delivery fee is confirmed on WhatsApp. Include size/colour for clothes and shoes.</div>
+      <div class="form-group"><label>Full Name *</label><input type="text" id="customer-name"></div>
+      <div class="form-group"><label>Phone Number *</label><input type="tel" id="customer-phone"></div>
+      <div class="form-group"><label>Delivery Address *</label><textarea id="customer-address"></textarea></div>
+      <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L"><div class="form-hint">For shoes, trousers, shirts, t-shirts, shorts</div></div>
+      <div class="form-group"><label>Colour (optional)</label><input type="text" id="customer-color"></div>
+      <div class="form-group"><label>Notes (optional)</label><textarea id="customer-notes"></textarea></div>
+      <div class="order-summary" id="order-summary"></div>
+      <button class="btn-pay" id="place-order-btn" style="background:#635bff"><i class="fas fa-credit-card"></i><span>Pay with Card (Stripe)</span></button>
+      <button class="btn-pay" id="whatsapp-order-btn" style="background:#25D366"><i class="fab fa-whatsapp"></i><span>Order on WhatsApp</span></button>
+      <button class="btn btn-outline" style="width:100%" id="cancel-checkout-btn">Cancel</button>
     </div>
-    <div id="cart-items"><div class="empty-cart">Your cart is empty</div></div>
-    <div class="cart-footer">
-      <div class="cart-total">Total: UGX <span id="cart-total">0</span></div>
-      <button class="btn" style="width:100%;margin-bottom:10px;" id="checkout-btn">Proceed to Checkout</button>
-      <button class="btn btn-outline" style="width:100%;" id="continue-btn">Continue Shopping</button>
+    <div class="success-message" id="success-message">
+      <i class="fas fa-check-circle"></i>
+      <h2 style="color:#4ade80">Order ready!</h2>
+      <p>WhatsApp should open with your full order.</p>
+      <div class="success-summary" id="success-summary"></div>
+      <button class="btn-pay" id="copy-order-btn" style="background:#333"><i class="fas fa-copy"></i><span>Copy order details</span></button>
+      <a class="btn-pay" id="open-whatsapp-again" href="#" target="_blank" rel="noopener" style="background:#25D366;text-decoration:none"><i class="fab fa-whatsapp"></i><span>Open WhatsApp again</span></a>
+      <button class="btn btn-outline" style="width:100%" id="close-success-btn">Close</button>
     </div>
   </div>
+</div>
 
-  <div class="checkout-modal" id="checkout-modal">
-    <div class="checkout-box">
-      <div id="checkout-form-view">
-        <h2>Checkout</h2>
-        <div class="checkout-note">Delivery fee is confirmed on WhatsApp. Include size/colour for clothes and shoes.</div>
-        <div class="form-group"><label>Full Name *</label><input type="text" id="customer-name"></div>
-        <div class="form-group"><label>Phone Number *</label><input type="tel" id="customer-phone"></div>
-        <div class="form-group"><label>Delivery Address *</label><textarea id="customer-address"></textarea></div>
-        <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L">
-          <div class="form-hint">For shoes, trousers, shirts, t-shirts, shorts</div>
-        </div>
-        <div class="form-group"><label>Colour (optional)</label><input type="text" id="customer-color"></div>
-        <div class="form-group"><label>Notes (optional)</label><textarea id="customer-notes"></textarea></div>
-        <div class="order-summary" id="order-summary"></div>
-        <button class="btn-pay" id="place-order-btn" style="background:#635bff;"><i class="fas fa-credit-card"></i><span>Pay with Card (Stripe)</span></button>
-        <button class="btn-pay" id="whatsapp-order-btn" style="background:#25D366;"><i class="fab fa-whatsapp"></i><span>Order on WhatsApp</span></button>
-        <button class="btn btn-outline" style="width:100%;" id="cancel-checkout-btn">Cancel</button>
-      </div>
-      <div class="success-message" id="success-message">
-        <i class="fas fa-check-circle"></i>
-        <h2 style="color:#4ade80;">Order ready!</h2>
-        <p>WhatsApp should open with your full order.</p>
-        <div class="success-summary" id="success-summary"></div>
-        <button class="btn-pay" id="copy-order-btn" style="background:#333;"><i class="fas fa-copy"></i><span>Copy order details</span></button>
-        <a class="btn-pay" id="open-whatsapp-again" href="#" target="_blank" rel="noopener" style="background:#25D366;text-decoration:none;"><i class="fab fa-whatsapp"></i><span>Open WhatsApp again</span></a>
-        <button class="btn btn-outline" style="width:100%;" id="close-success-btn">Close</button>
-      </div>
-    </div>
-  </div>
+<a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+<footer>
+  <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
+  <p style="margin-top:8px"><a href="https://wa.me/256705127282" style="color:#d4af37;text-decoration:none">WhatsApp</a> • <a href="https://www.instagram.com/juma.abu.79/" style="color:#d4af37;text-decoration:none" target="_blank" rel="noopener">Instagram @juma.abu.79</a></p>
+</footer>
 
-  <a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products."
-     class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+<script>
+const API_BASE = "https://aj-scents-backend-simple-api.onrender.com";
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/1wQVYVhrrL0S0QHQTxndJ9Hc6YHLf9ZGuHq68x2D91Tg/export?format=csv&gid=0";
+const FALLBACK_IMG = "https://images.pexels.com/photos/1666405/pexels-photo-1666405.jpeg";
+const BASE = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
+const WA_NUMBER = "256705127282";
+const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
+const FEATURED_LIMIT = 8;
 
-  <footer>
-    <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
-    <p style="margin-top:8px;">
-      <a href="https://wa.me/256705127282" style="color:#d4af37;text-decoration:none;">WhatsApp</a> •
-      <a href="https://www.instagram.com/juma.abu.79/" style="color:#d4af37;text-decoration:none;" target="_blank" rel="noopener">Instagram @juma.abu.79</a>
-    </p>
-  </footer>
+const CATEGORY_META = [
+  { id: "perfume", label: "Perfumes", icon: "fa-spray-can-sparkles" },
+  { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
+  { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
+  { id: "trousers", label: "Trousers", icon: "fa-person" },
+  { id: "shirts", label: "Shirts", icon: "fa-shirt" },
+  { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
+  { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
+  { id: "watches", label: "Watches", icon: "fa-clock" }
+];
 
-  <script>
-    const API_BASE = "https://aj-scents-backend-simple-api.onrender.com";
-    const SHEET_CSV = "https://docs.google.com/spreadsheets/d/1wQVYVhrrL0S0QHQTxndJ9Hc6YHLf9ZGuHq68x2D91Tg/export?format=csv&gid=0";
-    const FALLBACK_IMG = "https://images.pexels.com/photos/1666405/pexels-photo-1666405.jpeg";
-    const BASE = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
-    const WA_NUMBER = "256705127282";
-    const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
-    const FEATURED_LIMIT = 8;
+/* Local fallback only if sheet fails */
+const LOCAL_PRODUCTS = [
+  { id: 1, name: "Noir Elegance", category: "perfume", price: 185000, image: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" },
+  { id: 9, name: "Premium Leather Shoe 1", category: "shoes", price: 280000, image: BASE + "IMG-20261031-WA0010.jpg" },
+  { id: 13, name: "Classic Backpack", category: "bags", price: 185000, image: BASE + "IMG-20261029-WA0034.jpg" }
+];
 
-    const CATEGORY_META = [
-      { id: "perfume", label: "Perfumes", icon: "fa-spray-can-sparkles" },
-      { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
-      { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
-      { id: "trousers", label: "Trousers", icon: "fa-person" },
-      { id: "shirts", label: "Shirts", icon: "fa-shirt" },
-      { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
-      { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
-      { id: "watches", label: "Watches", icon: "fa-clock" }
-    ];
+let products = [];
+let cart = [];
+let lastOrderText = "";
+let currentProduct = null;
+let currentFilter = "all";
 
-    const LOCAL_PRODUCTS = [
-      { id: 1, name: "Noir Elegance", category: "perfume", price: 185000, image: "https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" },
-      { id: 2, name: "Rose Whisper", category: "perfume", price: 165000, image: "https://images.pexels.com/photos/965990/pexels-photo-965990.jpeg" },
-      { id: 3, name: "Ocean Breeze", category: "perfume", price: 145000, image: "https://images.pexels.com/photos/258244/pexels-photo-258244.jpeg" },
-      { id: 4, name: "Golden Oud", category: "perfume", price: 245000, image: "https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg" },
-      { id: 5, name: "Vanilla Dream", category: "perfume", price: 155000, image: "https://images.pexels.com/photos/15096784/pexels-photo-15096784.jpeg" },
-      { id: 6, name: "Citrus Bloom", category: "perfume", price: 135000, image: "https://images.pexels.com/photos/15190739/pexels-photo-15190739.jpeg" },
-      { id: 7, name: "Jasmine Nights", category: "perfume", price: 175000, image: "https://images.pexels.com/photos/3738339/pexels-photo-3738339.jpeg" },
-      { id: 8, name: "Sandalwood Soul", category: "perfume", price: 195000, image: "https://images.pexels.com/photos/12562773/pexels-photo-12562773.jpeg" },
-      { id: 9, name: "Premium Leather Shoe 1", category: "shoes", price: 280000, image: BASE + "IMG-20261031-WA0010.jpg" },
-      { id: 10, name: "Premium Leather Shoe 2", category: "shoes", price: 295000, image: BASE + "IMG-20261031-WA0011.jpg" },
-      { id: 11, name: "Premium Leather Shoe 3", category: "shoes", price: 310000, image: BASE + "IMG-20261031-WA0012.jpg" },
-      { id: 12, name: "Premium Leather Shoe 4", category: "shoes", price: 275000, image: BASE + "IMG-20261031-WA0013.jpg" },
-      { id: 13, name: "Classic Backpack", category: "bags", price: 185000, image: BASE + "IMG-20261029-WA0034.jpg" },
-      { id: 14, name: "Designer Backpack", category: "bags", price: 210000, image: BASE + "IMG-20261029-WA0109.jpg" },
-      { id: 15, name: "Urban Backpack", category: "bags", price: 195000, image: BASE + "IMG-20261029-WA0110.jpg" },
-      { id: 16, name: "Leather Style Bag", category: "bags", price: 225000, image: BASE + "IMG-20261029-WA0112.jpg" },
-      { id: 17, name: "Travel Backpack", category: "bags", price: 240000, image: BASE + "IMG-20261029-WA0113.jpg" },
-      { id: 18, name: "Casual Backpack", category: "bags", price: 175000, image: BASE + "IMG-20261029-WA0115.jpg" },
-      { id: 19, name: "Premium Backpack", category: "bags", price: 255000, image: BASE + "IMG-20261029-WA0116.jpg" },
-      { id: 20, name: "Stylish Backpack", category: "bags", price: 190000, image: BASE + "IMG-20261029-WA0117.jpg" },
-      { id: 21, name: "Modern Backpack", category: "bags", price: 205000, image: BASE + "IMG-20261029-WA0119.jpg" },
-      { id: 22, name: "Executive Bag", category: "bags", price: 265000, image: BASE + "IMG-20261029-WA0121.jpg" },
-      { id: 23, name: "City Backpack", category: "bags", price: 180000, image: BASE + "IMG-20261029-WA0122.jpg" },
-      { id: 24, name: "Luxury Backpack", category: "bags", price: 275000, image: BASE + "IMG-20261029-WA0124.jpg" },
-      { id: 25, name: "Everyday Backpack", category: "bags", price: 165000, image: BASE + "IMG-20261029-WA0125.jpg" }
-    ];
+function setStatus(msg) {
+  var el = document.getElementById("load-status");
+  if (el) el.textContent = msg;
+}
 
-    let products = LOCAL_PRODUCTS.slice();
-    let cart = [];
-    let lastOrderText = "";
-    let currentProduct = null;
-    let currentFilter = "all";
+function parseCSV(text) {
+  var rows = [], lines = text.replace(/\r/g, "").split("\n").filter(function(l) { return l.trim().length; });
+  lines.forEach(function(line) {
+    var cols = [], cur = "", inQuotes = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (ch === '"') inQuotes = !inQuotes;
+      else if (ch === ',' && !inQuotes) { cols.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    cols.push(cur.trim());
+    rows.push(cols);
+  });
+  return rows;
+}
 
-    function parseCSV(text) {
-      var rows = [], lines = text.replace(/\r/g, "").split("\n").filter(function(l) { return l.trim().length; });
-      lines.forEach(function(line) {
-        var cols = [], cur = "", inQuotes = false;
-        for (var i = 0; i < line.length; i++) {
-          var ch = line[i];
-          if (ch === '"') inQuotes = !inQuotes;
-          else if (ch === ',' && !inQuotes) { cols.push(cur.trim()); cur = ""; }
-          else cur += ch;
-        }
-        cols.push(cur.trim());
-        rows.push(cols);
+function normalizeCategory(cat) {
+  cat = (cat || "").toLowerCase().trim();
+  if (cat.indexOf("shoe") >= 0) return "shoes";
+  if (cat.indexOf("bag") >= 0) return "bags";
+  if (cat.indexOf("perfume") >= 0 || cat.indexOf("scent") >= 0) return "perfume";
+  if (cat.indexOf("trouser") >= 0 || cat.indexOf("pant") >= 0) return "trousers";
+  if (cat.indexOf("tshirt") >= 0 || cat.indexOf("t-shirt") >= 0 || cat.indexOf("t shirt") >= 0) return "tshirts";
+  if (cat.indexOf("shirt") >= 0) return "shirts";
+  if (cat.indexOf("short") >= 0) return "shorts";
+  if (cat.indexOf("watch") >= 0) return "watches";
+  return cat || "perfume";
+}
+
+/* Sheet IMAGE column = filename only → full GitHub Pages URL */
+function normalizeImage(img) {
+  img = (img || "").trim().replace(/^["']|["']$/g, "");
+  if (!img) return FALLBACK_IMG;
+  if (/^https?:\/\//i.test(img)) return img;
+  img = img.replace(/^\.\//, "").replace(/^\//, "");
+  return BASE + img;
+}
+
+function isSheetPhoto(p) {
+  var img = (p && p.image) || "";
+  return img.indexOf("IMG-") >= 0 || img.indexOf("jumaabu58-bit.github.io") >= 0;
+}
+
+function productsFromSheet(csvText) {
+  var rows = parseCSV(csvText);
+  if (rows.length < 2) return [];
+  var headers = rows[0].map(function(h) { return h.toLowerCase().trim(); });
+  function col(names) {
+    for (var i = 0; i < names.length; i++) {
+      var idx = headers.indexOf(names[i]);
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  }
+  var iId = col(["id"]);
+  var iName = col(["name", "product", "title"]);
+  var iCat = col(["category", "type"]);
+  var iPrice = col(["price", "amount", "cost"]);
+  var iImage = col(["image", "img", "photo", "picture", "url"]);
+  if (iName < 0) return [];
+  var list = [];
+  for (var r = 1; r < rows.length; r++) {
+    var row = rows[r];
+    var name = (row[iName] || "").trim();
+    if (!name) continue;
+    var priceRaw = iPrice >= 0 ? row[iPrice] : "0";
+    var price = parseInt(String(priceRaw || "0").replace(/[^0-9]/g, ""), 10) || 0;
+    if (!price) continue;
+    var id = iId >= 0 ? (parseInt(row[iId], 10) || (1000 + r)) : (1000 + r);
+    var imgCell = iImage >= 0 ? row[iImage] : "";
+    list.push({
+      id: id,
+      name: name,
+      category: normalizeCategory(iCat >= 0 ? row[iCat] : ""),
+      price: price,
+      image: normalizeImage(imgCell),
+      source: "sheet"
+    });
+  }
+  return list;
+}
+
+function countByCategory() {
+  var counts = {};
+  products.forEach(function(p) { counts[p.category] = (counts[p.category] || 0) + 1; });
+  return counts;
+}
+
+function renderCategoryCards() {
+  var counts = countByCategory();
+  var grid = document.getElementById("cat-grid");
+  grid.innerHTML = "";
+  CATEGORY_META.forEach(function(c) {
+    var n = counts[c.id] || 0;
+    if (n === 0) return;
+    var card = document.createElement("div");
+    card.className = "cat-card";
+    card.innerHTML = '<i class="fas ' + c.icon + '"></i><h3>' + c.label + '</h3><span>' + n + ' items</span>';
+    card.addEventListener("click", function() { openCatalog(c.id); });
+    grid.appendChild(card);
+  });
+}
+
+function renderProductCard(p) {
+  var card = document.createElement("div");
+  card.className = "product-card";
+  var safeName = String(p.name).replace(/"/g, """);
+  card.innerHTML =
+    '<img src="' + p.image + '" alt="' + safeName + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+    '<div class="product-info">' +
+      '<div class="category">' + p.category + '</div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<div class="price">UGX ' + Number(p.price).toLocaleString() + '</div>' +
+      '<button class="view-btn" data-id="' + p.id + '">View product</button>' +
+      '<button class="add-to-cart" data-id="' + p.id + '">Add to Cart</button>' +
+    '</div>';
+  return card;
+}
+
+function bindProductCardEvents(container) {
+  container.querySelectorAll(".view-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      openProduct(parseInt(this.getAttribute("data-id")));
+    });
+  });
+  container.querySelectorAll(".add-to-cart").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      addToCart(parseInt(this.getAttribute("data-id")));
+    });
+  });
+  container.querySelectorAll(".product-card").forEach(function(card) {
+    card.addEventListener("click", function() {
+      var id = parseInt(card.querySelector(".view-btn").getAttribute("data-id"));
+      openProduct(id);
+    });
+  });
+}
+
+function pickFeatured() {
+  var preferred = products.filter(isSheetPhoto);
+  var rest = products.filter(function(p) { return !isSheetPhoto(p); });
+  var byCat = {};
+  preferred.concat(rest).forEach(function(p) {
+    if (!byCat[p.category]) byCat[p.category] = [];
+    byCat[p.category].push(p);
+  });
+  var picked = [], cats = Object.keys(byCat), i = 0;
+  while (picked.length < FEATURED_LIMIT && cats.length) {
+    var idx = i % cats.length;
+    var cat = cats[idx];
+    if (byCat[cat].length) picked.push(byCat[cat].shift());
+    else { cats.splice(idx, 1); continue; }
+    i++;
+  }
+  return picked;
+}
+
+function renderFeatured() {
+  var box = document.getElementById("featured-products");
+  box.innerHTML = "";
+  var list = pickFeatured();
+  if (!list.length) list = products.slice(0, FEATURED_LIMIT);
+  list.forEach(function(p) { box.appendChild(renderProductCard(p)); });
+  bindProductCardEvents(box);
+}
+
+function getFilteredProducts() {
+  if (currentFilter === "all") return products;
+  return products.filter(function(p) { return p.category === currentFilter; });
+}
+
+function renderFilters() {
+  var wrap = document.getElementById("filters");
+  wrap.innerHTML = "";
+  var allBtn = document.createElement("button");
+  allBtn.className = "filter-btn" + (currentFilter === "all" ? " active" : "");
+  allBtn.textContent = "All";
+  allBtn.addEventListener("click", function() { openCatalog("all"); });
+  wrap.appendChild(allBtn);
+  CATEGORY_META.forEach(function(c) {
+    var btn = document.createElement("button");
+    btn.className = "filter-btn" + (currentFilter === c.id ? " active" : "");
+    btn.textContent = c.label;
+    btn.addEventListener("click", function() { openCatalog(c.id); });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderCatalog() {
+  var list = getFilteredProducts();
+  var container = document.getElementById("products");
+  container.innerHTML = "";
+  if (!list.length) {
+    container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888">No products in this category yet</div>';
+    return;
+  }
+  list.forEach(function(p) { container.appendChild(renderProductCard(p)); });
+  bindProductCardEvents(container);
+  var meta = CATEGORY_META.find(function(c) { return c.id === currentFilter; });
+  document.getElementById("catalog-title").textContent = meta ? meta.label : "Full catalog";
+  document.getElementById("catalog-sub").textContent = list.length + " product" + (list.length === 1 ? "" : "s");
+  renderFilters();
+}
+
+function openCatalog(cat) {
+  currentFilter = cat || "all";
+  showHome();
+  document.getElementById("featured-section").style.display = "none";
+  document.getElementById("categories").style.display = "none";
+  document.getElementById("catalog-section").style.display = "block";
+  renderCatalog();
+  document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
+}
+
+function showLandingHome() {
+  document.getElementById("featured-section").style.display = "block";
+  document.getElementById("categories").style.display = "block";
+  document.getElementById("catalog-section").style.display = "none";
+  currentFilter = "all";
+  showHome();
+  window.scrollTo(0, 0);
+}
+
+function refreshUI() {
+  products.sort(function(a, b) {
+    return (isSheetPhoto(a) ? 0 : 1) - (isSheetPhoto(b) ? 0 : 1);
+  });
+  renderCategoryCards();
+  renderFeatured();
+  if (document.getElementById("catalog-section").style.display === "block") renderCatalog();
+}
+
+async function loadProducts() {
+  setStatus("Loading products from Google Sheet…");
+  products = [];
+  var usedIds = {}, usedNames = {};
+
+  /* 1) PRIMARY: Google Sheet */
+  try {
+    var c1 = new AbortController();
+    var t1 = setTimeout(function() { c1.abort(); }, 12000);
+    var sheetRes = await fetch(SHEET_CSV + "&t=" + Date.now(), { signal: c1.signal, cache: "no-store" });
+    clearTimeout(t1);
+    if (!sheetRes.ok) throw new Error("Sheet HTTP " + sheetRes.status);
+    var sheetProducts = productsFromSheet(await sheetRes.text());
+    sheetProducts.forEach(function(p) {
+      var key = p.name.toLowerCase();
+      if (usedNames[key]) return;
+      if (usedIds[p.id]) p.id = 5000 + p.id;
+      usedIds[p.id] = true;
+      usedNames[key] = true;
+      products.push(p);
+    });
+    setStatus(products.length + " products loaded from Google Sheet");
+    refreshUI();
+    handleRoute();
+  } catch (e) {
+    setStatus("Could not load sheet — using backup products. " + (e.message || ""));
+  }
+
+  /* 2) Fallback local if sheet empty */
+  if (!products.length) {
+    LOCAL_PRODUCTS.forEach(function(p) {
+      products.push(Object.assign({}, p, { source: "local" }));
+    });
+    setStatus("Showing backup products (sheet unavailable)");
+    refreshUI();
+  }
+
+  /* 3) Optional backend merge */
+  try {
+    var c2 = new AbortController();
+    var t2 = setTimeout(function() { c2.abort(); }, 8000);
+    var res = await fetch(API_BASE + "/api/products", { signal: c2.signal });
+    clearTimeout(t2);
+    var result = await res.json();
+    if (result.success && result.data) {
+      result.data.forEach(function(p) {
+        var name = (p.name || "").trim();
+        if (!name || usedNames[name.toLowerCase()]) return;
+        var item = {
+          id: p.id, name: name,
+          category: normalizeCategory(p.category),
+          price: p.price,
+          image: normalizeImage(p.image),
+          source: "api"
+        };
+        if (usedIds[item.id]) item.id = 2000 + item.id;
+        usedIds[item.id] = true;
+        usedNames[name.toLowerCase()] = true;
+        products.push(item);
       });
-      return rows;
+      setStatus(products.length + " products (sheet + more)");
+      refreshUI();
+      handleRoute();
     }
+  } catch (e2) {}
+}
 
-    function normalizeCategory(cat) {
-      cat = (cat || "").toLowerCase().trim();
-      if (cat.indexOf("shoe") >= 0) return "shoes";
-      if (cat.indexOf("bag") >= 0) return "bags";
-      if (cat.indexOf("perfume") >= 0 || cat.indexOf("scent") >= 0) return "perfume";
-      if (cat.indexOf("trouser") >= 0 || cat.indexOf("pant") >= 0) return "trousers";
-      if (cat.indexOf("tshirt") >= 0 || cat.indexOf("t-shirt") >= 0 || cat.indexOf("t shirt") >= 0) return "tshirts";
-      if (cat.indexOf("shirt") >= 0) return "shirts";
-      if (cat.indexOf("short") >= 0) return "shorts";
-      if (cat.indexOf("watch") >= 0) return "watches";
-      return cat || "perfume";
-    }
+function openProduct(id) {
+  var p = products.find(function(x) { return x.id === id; });
+  if (!p) return;
+  currentProduct = p;
+  document.getElementById("pd-image").src = p.image;
+  document.getElementById("pd-image").onerror = function() { this.onerror = null; this.src = FALLBACK_IMG; };
+  document.getElementById("pd-category").textContent = p.category;
+  document.getElementById("pd-name").textContent = p.name;
+  document.getElementById("pd-price").textContent = "UGX " + Number(p.price).toLocaleString();
+  document.getElementById("pd-desc").textContent =
+    p.name + " from AJ Scents & More. Category: " + p.category +
+    ". Kampala delivery available. Add to cart or order on WhatsApp.";
+  document.getElementById("home-view").style.display = "none";
+  document.getElementById("product-view").style.display = "block";
+  window.scrollTo(0, 0);
+  if (location.hash !== "#product-" + id) history.pushState(null, "", "#product-" + id);
+  document.title = p.name + " | AJ Scents & More";
+}
 
-    function normalizeImage(img) {
-      img = (img || "").trim().replace(/^["']|["']$/g, "");
-      if (!img) return FALLBACK_IMG;
-      if (img.indexOf("http://") === 0 || img.indexOf("https://") === 0) return img;
-      img = img.replace(/^\.\//, "").replace(/^\//, "");
-      return BASE + img;
-    }
+function showHome() {
+  document.getElementById("home-view").style.display = "block";
+  document.getElementById("product-view").style.display = "none";
+  currentProduct = null;
+  document.title = "AJ Scents & More | Premium Lifestyle";
+  if (location.hash.indexOf("#product-") === 0) history.pushState(null, "", location.pathname + location.search);
+}
 
-    function isRealPhoto(p) {
-      var img = (p && p.image) || "";
-      return img.indexOf("IMG-") >= 0 || img.indexOf("jumaabu58-bit.github.io") >= 0;
-    }
+function handleRoute() {
+  var hash = location.hash || "";
+  if (hash.indexOf("#product-") === 0) {
+    var id = parseInt(hash.replace("#product-", ""), 10);
+    if (id) openProduct(id);
+  } else showHome();
+}
 
-    function productsFromSheet(csvText) {
-      var rows = parseCSV(csvText);
-      if (rows.length < 2) return [];
-      var headers = rows[0].map(function(h) { return h.toLowerCase().trim(); });
-      function col(names) {
-        for (var i = 0; i < names.length; i++) {
-          var idx = headers.indexOf(names[i]);
-          if (idx >= 0) return idx;
-        }
-        return -1;
-      }
-      var iId = col(["id"]), iName = col(["name", "product", "title"]);
-      var iCat = col(["category", "type"]), iPrice = col(["price", "amount", "cost"]);
-      var iImage = col(["image", "img", "photo", "picture", "url"]);
-      if (iName < 0 || iPrice < 0) return [];
-      var list = [];
-      for (var r = 1; r < rows.length; r++) {
-        var row = rows[r];
-        var name = (row[iName] || "").trim();
-        if (!name) continue;
-        var price = parseInt(String(row[iPrice] || "0").replace(/[^0-9]/g, ""), 10) || 0;
-        var id = iId >= 0 ? (parseInt(row[iId], 10) || (1000 + r)) : (1000 + r);
-        list.push({
-          id: id, name: name,
-          category: normalizeCategory(iCat >= 0 ? row[iCat] : "perfume"),
-          price: price, image: normalizeImage(iImage >= 0 ? row[iImage] : "")
-        });
-      }
-      return list;
-    }
+function addToCart(id) {
+  var product = products.find(function(p) { return p.id === id; });
+  if (!product) return;
+  var existing = cart.find(function(item) { return item.id === id; });
+  if (existing) existing.quantity += 1;
+  else cart.push({ id: product.id, name: product.name, category: product.category, price: product.price, image: product.image, quantity: 1 });
+  updateCartCount();
+  alert(product.name + " added to cart");
+}
 
-    function countByCategory() {
-      var counts = {};
-      products.forEach(function(p) { counts[p.category] = (counts[p.category] || 0) + 1; });
-      return counts;
-    }
+function removeFromCart(id) {
+  cart = cart.filter(function(item) { return item.id !== id; });
+  updateCartCount();
+  renderCartItems();
+}
 
-    function renderCategoryCards() {
-      var counts = countByCategory();
-      var grid = document.getElementById("cat-grid");
-      grid.innerHTML = "";
-      CATEGORY_META.forEach(function(c) {
-        var n = counts[c.id] || 0;
-        var card = document.createElement("div");
-        card.className = "cat-card";
-        card.innerHTML = '<i class="fas ' + c.icon + '"></i><h3>' + c.label + '</h3><span>' + n + ' items</span>';
-        card.addEventListener("click", function() { openCatalog(c.id); });
-        grid.appendChild(card);
-      });
-    }
+function updateCartCount() {
+  var count = cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
+  document.getElementById("cart-count").textContent = count;
+}
 
-    function renderProductCard(p) {
-      var card = document.createElement("div");
-      card.className = "product-card";
-      card.innerHTML =
-        '<img src="' + p.image + '" alt="' + p.name.replace(/"/g, "") + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
-        '<div class="product-info">' +
-          '<div class="category">' + p.category + '</div>' +
-          '<h3>' + p.name + '</h3>' +
-          '<div class="price">UGX ' + Number(p.price).toLocaleString() + '</div>' +
-          '<button class="view-btn" data-id="' + p.id + '">View product</button>' +
-          '<button class="add-to-cart" data-id="' + p.id + '">Add to Cart</button>' +
-        '</div>';
-      return card;
-    }
+function renderCartItems() {
+  var container = document.getElementById("cart-items");
+  if (!cart.length) {
+    container.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+    document.getElementById("cart-total").textContent = "0";
+    return;
+  }
+  var total = 0;
+  container.innerHTML = "";
+  cart.forEach(function(item) {
+    total += item.price * item.quantity;
+    var div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML =
+      '<img src="' + item.image + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+      '<div class="cart-item-info"><h4>' + item.name + '</h4>' +
+      '<div>UGX ' + Number(item.price).toLocaleString() + ' × ' + item.quantity + '</div>' +
+      '<button class="remove-btn" data-id="' + item.id + '">Remove</button></div>';
+    container.appendChild(div);
+  });
+  document.getElementById("cart-total").textContent = total.toLocaleString();
+  container.querySelectorAll(".remove-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      removeFromCart(parseInt(this.getAttribute("data-id")));
+    });
+  });
+}
 
-    function bindProductCardEvents(container) {
-      container.querySelectorAll(".view-btn").forEach(function(btn) {
-        btn.addEventListener("click", function(e) {
-          e.stopPropagation();
-          openProduct(parseInt(this.getAttribute("data-id")));
-        });
-      });
-      container.querySelectorAll(".add-to-cart").forEach(function(btn) {
-        btn.addEventListener("click", function(e) {
-          e.stopPropagation();
-          addToCart(parseInt(this.getAttribute("data-id")));
-        });
-      });
-      container.querySelectorAll(".product-card").forEach(function(card) {
-        card.addEventListener("click", function() {
-          var id = parseInt(card.querySelector(".view-btn").getAttribute("data-id"));
-          openProduct(id);
-        });
-      });
-    }
+function openCart() {
+  renderCartItems();
+  document.getElementById("cart-sidebar").classList.add("open");
+  document.getElementById("overlay").style.display = "block";
+}
+function closeCart() {
+  document.getElementById("cart-sidebar").classList.remove("open");
+  document.getElementById("overlay").style.display = "none";
+}
+function openCheckout() {
+  if (!cart.length) { alert("Your cart is empty"); return; }
+  var summaryHTML = "", total = 0;
+  cart.forEach(function(item) {
+    var lineTotal = item.price * item.quantity;
+    total += lineTotal;
+    summaryHTML += '<div><span>' + item.name + ' × ' + item.quantity + '</span><span>UGX ' + lineTotal.toLocaleString() + '</span></div>';
+  });
+  summaryHTML += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #333;font-weight:700"><span>Total</span><span>UGX ' + total.toLocaleString() + '</span></div>';
+  document.getElementById("order-summary").innerHTML = summaryHTML;
+  document.getElementById("checkout-form-view").style.display = "block";
+  document.getElementById("success-message").style.display = "none";
+  document.getElementById("checkout-modal").classList.add("open");
+  closeCart();
+}
+function closeCheckout() { document.getElementById("checkout-modal").classList.remove("open"); }
 
-    function pickFeatured() {
-      var preferred = products.filter(isRealPhoto);
-      var stock = products.filter(function(p) { return !isRealPhoto(p); });
-      var byCat = {};
-      preferred.concat(stock).forEach(function(p) {
-        if (!byCat[p.category]) byCat[p.category] = [];
-        byCat[p.category].push(p);
-      });
-      var picked = [];
-      var cats = Object.keys(byCat);
-      var i = 0;
-      while (picked.length < FEATURED_LIMIT && cats.length) {
-        var idx = i % cats.length;
-        var cat = cats[idx];
-        if (byCat[cat].length) picked.push(byCat[cat].shift());
-        else { cats.splice(idx, 1); continue; }
-        i++;
-      }
-      return picked;
-    }
+function buildOrderText(name, phone, address, size, color, notes) {
+  var lines = ["Hello AJ Scents & More,", "", "*New Order*", "", "*Name:* " + name, "*Phone:* " + phone, "*Address:* " + address];
+  if (size) lines.push("*Size:* " + size);
+  if (color) lines.push("*Colour:* " + color);
+  if (notes) lines.push("*Notes:* " + notes);
+  lines.push("", "*Items:*");
+  var total = 0;
+  cart.forEach(function(item) {
+    var lineTotal = item.price * item.quantity;
+    total += lineTotal;
+    lines.push("- " + item.name + " x " + item.quantity + " = UGX " + Number(lineTotal).toLocaleString());
+  });
+  lines.push("", "*Total: UGX " + Number(total).toLocaleString() + "*", "", "Please confirm availability, delivery fee, and my order.");
+  return lines.join("\n");
+}
 
-    function renderFeatured() {
-      var box = document.getElementById("featured-products");
-      box.innerHTML = "";
-      var list = pickFeatured();
-      if (!list.length) list = products.slice(0, FEATURED_LIMIT);
-      list.forEach(function(p) { box.appendChild(renderProductCard(p)); });
-      bindProductCardEvents(box);
-    }
-
-    function getFilteredProducts() {
-      if (currentFilter === "all") return products;
-      return products.filter(function(p) { return p.category === currentFilter; });
-    }
-
-    function renderFilters() {
-      var wrap = document.getElementById("filters");
-      wrap.innerHTML = "";
-      var allBtn = document.createElement("button");
-      allBtn.className = "filter-btn" + (currentFilter === "all" ? " active" : "");
-      allBtn.textContent = "All";
-      allBtn.addEventListener("click", function() { openCatalog("all"); });
-      wrap.appendChild(allBtn);
-      CATEGORY_META.forEach(function(c) {
-        var btn = document.createElement("button");
-        btn.className = "filter-btn" + (currentFilter === c.id ? " active" : "");
-        btn.textContent = c.label;
-        btn.addEventListener("click", function() { openCatalog(c.id); });
-        wrap.appendChild(btn);
-      });
-    }
-
-    function renderCatalog() {
-      var list = getFilteredProducts();
-      var container = document.getElementById("products");
-      container.innerHTML = "";
-      if (!list.length) {
-        container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888;">No products in this category yet</div>';
-        return;
-      }
-      list.forEach(function(p) { container.appendChild(renderProductCard(p)); });
-      bindProductCardEvents(container);
-      var meta = CATEGORY_META.find(function(c) { return c.id === currentFilter; });
-      document.getElementById("catalog-title").textContent = meta ? meta.label : "Full catalog";
-      document.getElementById("catalog-sub").textContent = list.length + " product" + (list.length === 1 ? "" : "s");
-      renderFilters();
-    }
-
-    function openCatalog(cat) {
-      currentFilter = cat || "all";
-      showHome();
-      document.getElementById("featured-section").style.display = "none";
-      document.getElementById("categories").style.display = "none";
-      document.getElementById("catalog-section").style.display = "block";
-      renderCatalog();
-      document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function showLandingHome() {
-      document.getElementById("featured-section").style.display = "block";
-      document.getElementById("categories").style.display = "block";
-      document.getElementById("catalog-section").style.display = "none";
-      currentFilter = "all";
-      showHome();
-      window.scrollTo(0, 0);
-    }
-
-    function refreshHomeLists() {
-      products.sort(function(a, b) {
-        return (isRealPhoto(a) ? 0 : 1) - (isRealPhoto(b) ? 0 : 1);
-      });
-      renderCategoryCards();
-      renderFeatured();
-      if (document.getElementById("catalog-section").style.display === "block") renderCatalog();
-    }
-
-    async function loadProducts() {
-      products = LOCAL_PRODUCTS.slice();
-      refreshHomeLists();
-      var merged = LOCAL_PRODUCTS.slice();
-      var usedIds = {}, usedNames = {};
-      merged.forEach(function(p) { usedIds[p.id] = true; usedNames[p.name.toLowerCase()] = true; });
-
+async function placeOrderStripe() {
+  var name = document.getElementById("customer-name").value.trim();
+  var phone = document.getElementById("customer-phone").value.trim();
+  var address = document.getElementById("customer-address").value.trim();
+  if (!name || !phone || !address) { alert("Please fill in Name, Phone and Address."); return; }
+  var btn = document.getElementById("place-order-btn");
+  btn.disabled = true;
+  btn.innerHTML = "<span>Waking server...</span>";
+  try {
+    try { await fetch(API_BASE + "/"); } catch (e) {}
+    await new Promise(function(r) { setTimeout(r, 2000); });
+    btn.innerHTML = "<span>Creating order...</span>";
+    var items = cart.map(function(item) { return { productId: item.id, quantity: item.quantity }; });
+    var orderData = null;
+    for (var attempt = 1; attempt <= 2; attempt++) {
       try {
-        var c1 = new AbortController();
-        var t1 = setTimeout(function() { c1.abort(); }, 10000);
-        var sheetRes = await fetch(SHEET_CSV + "&t=" + Date.now(), { signal: c1.signal, cache: "no-store" });
-        clearTimeout(t1);
-        var sheetProducts = productsFromSheet(await sheetRes.text());
-        sheetProducts.forEach(function(p) {
-          if (usedNames[p.name.toLowerCase()]) return;
-          if (usedIds[p.id]) p.id = 1000 + p.id;
-          usedIds[p.id] = true; usedNames[p.name.toLowerCase()] = true;
-          merged.push(p);
-        });
-        products = merged;
-        refreshHomeLists();
-        handleRoute();
-      } catch (e) {}
-
-      try {
-        var c2 = new AbortController();
-        var t2 = setTimeout(function() { c2.abort(); }, 8000);
-        var res = await fetch(API_BASE + "/api/products", { signal: c2.signal });
-        clearTimeout(t2);
-        var result = await res.json();
-        if (result.success && result.data) {
-          result.data.forEach(function(p) {
-            var name = (p.name || "").trim();
-            if (!name || usedNames[name.toLowerCase()]) return;
-            var item = { id: p.id, name: name, category: normalizeCategory(p.category), price: p.price, image: normalizeImage(p.image) };
-            if (usedIds[item.id]) item.id = 2000 + item.id;
-            usedIds[item.id] = true; usedNames[item.name.toLowerCase()] = true;
-            merged.push(item);
-          });
-          products = merged;
-          refreshHomeLists();
-          handleRoute();
-        }
-      } catch (e2) {}
-    }
-
-    function openProduct(id) {
-      var p = products.find(function(x) { return x.id === id; });
-      if (!p) return;
-      currentProduct = p;
-      document.getElementById("pd-image").src = p.image;
-      document.getElementById("pd-image").onerror = function() { this.onerror = null; this.src = FALLBACK_IMG; };
-      document.getElementById("pd-category").textContent = p.category;
-      document.getElementById("pd-name").textContent = p.name;
-      document.getElementById("pd-price").textContent = "UGX " + Number(p.price).toLocaleString();
-      document.getElementById("pd-desc").textContent =
-        p.name + " from AJ Scents & More. Category: " + p.category +
-        ". Quality product with Kampala delivery. Add to cart or order on WhatsApp.";
-      document.getElementById("home-view").style.display = "none";
-      document.getElementById("product-view").style.display = "block";
-      window.scrollTo(0, 0);
-      if (location.hash !== "#product-" + id) history.pushState(null, "", "#product-" + id);
-      document.title = p.name + " | AJ Scents & More";
-    }
-
-    function showHome() {
-      document.getElementById("home-view").style.display = "block";
-      document.getElementById("product-view").style.display = "none";
-      currentProduct = null;
-      document.title = "AJ Scents & More | Premium Lifestyle";
-      if (location.hash.indexOf("#product-") === 0) history.pushState(null, "", location.pathname + location.search);
-    }
-
-    function handleRoute() {
-      var hash = location.hash || "";
-      if (hash.indexOf("#product-") === 0) {
-        var id = parseInt(hash.replace("#product-", ""), 10);
-        if (id) openProduct(id);
-      } else {
-        showHome();
-      }
-    }
-
-    function addToCart(id) {
-      var product = products.find(function(p) { return p.id === id; });
-      if (!product) return;
-      var existing = cart.find(function(item) { return item.id === id; });
-      if (existing) existing.quantity += 1;
-      else cart.push({ id: product.id, name: product.name, category: product.category, price: product.price, image: product.image, quantity: 1 });
-      updateCartCount();
-      alert(product.name + " added to cart");
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter(function(item) { return item.id !== id; });
-      updateCartCount();
-      renderCartItems();
-    }
-
-    function updateCartCount() {
-      var count = cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
-      document.getElementById("cart-count").textContent = count;
-    }
-
-    function renderCartItems() {
-      var container = document.getElementById("cart-items");
-      if (!cart.length) {
-        container.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
-        document.getElementById("cart-total").textContent = "0";
-        return;
-      }
-      var total = 0;
-      container.innerHTML = "";
-      cart.forEach(function(item) {
-        total += item.price * item.quantity;
-        var div = document.createElement("div");
-        div.className = "cart-item";
-        div.innerHTML =
-          '<img src="' + item.image + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
-          '<div class="cart-item-info"><h4>' + item.name + '</h4>' +
-          '<div>UGX ' + Number(item.price).toLocaleString() + ' × ' + item.quantity + '</div>' +
-          '<button class="remove-btn" data-id="' + item.id + '">Remove</button></div>';
-        container.appendChild(div);
-      });
-      document.getElementById("cart-total").textContent = total.toLocaleString();
-      container.querySelectorAll(".remove-btn").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          removeFromCart(parseInt(this.getAttribute("data-id")));
-        });
-      });
-    }
-
-    function openCart() {
-      renderCartItems();
-      document.getElementById("cart-sidebar").classList.add("open");
-      document.getElementById("overlay").style.display = "block";
-    }
-    function closeCart() {
-      document.getElementById("cart-sidebar").classList.remove("open");
-      document.getElementById("overlay").style.display = "none";
-    }
-    function openCheckout() {
-      if (!cart.length) { alert("Your cart is empty"); return; }
-      var summaryHTML = "", total = 0;
-      cart.forEach(function(item) {
-        var lineTotal = item.price * item.quantity;
-        total += lineTotal;
-        summaryHTML += '<div><span>' + item.name + ' × ' + item.quantity + '</span><span>UGX ' + lineTotal.toLocaleString() + '</span></div>';
-      });
-      summaryHTML += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #333;font-weight:700;"><span>Total</span><span>UGX ' + total.toLocaleString() + '</span></div>';
-      document.getElementById("order-summary").innerHTML = summaryHTML;
-      document.getElementById("checkout-form-view").style.display = "block";
-      document.getElementById("success-message").style.display = "none";
-      document.getElementById("checkout-modal").classList.add("open");
-      closeCart();
-    }
-    function closeCheckout() { document.getElementById("checkout-modal").classList.remove("open"); }
-
-    function buildOrderText(name, phone, address, size, color, notes) {
-      var lines = ["Hello AJ Scents & More,", "", "*New Order*", "", "*Name:* " + name, "*Phone:* " + phone, "*Address:* " + address];
-      if (size) lines.push("*Size:* " + size);
-      if (color) lines.push("*Colour:* " + color);
-      if (notes) lines.push("*Notes:* " + notes);
-      lines.push("", "*Items:*");
-      var total = 0;
-      cart.forEach(function(item) {
-        var lineTotal = item.price * item.quantity;
-        total += lineTotal;
-        lines.push("- " + item.name + " x " + item.quantity + " = UGX " + Number(lineTotal).toLocaleString());
-      });
-      lines.push("", "*Total: UGX " + Number(total).toLocaleString() + "*", "", "Please confirm availability, delivery fee, and my order.");
-      return lines.join("\n");
-    }
-
-    async function placeOrderStripe() {
-      var name = document.getElementById("customer-name").value.trim();
-      var phone = document.getElementById("customer-phone").value.trim();
-      var address = document.getElementById("customer-address").value.trim();
-      if (!name || !phone || !address) { alert("Please fill in Name, Phone and Address."); return; }
-      var btn = document.getElementById("place-order-btn");
-      btn.disabled = true;
-      btn.innerHTML = "<span>Waking server...</span>";
-      try {
-        try { await fetch(API_BASE + "/"); } catch (e) {}
-        await new Promise(function(r) { setTimeout(r, 2000); });
-        btn.innerHTML = "<span>Creating order...</span>";
-        var items = cart.map(function(item) { return { productId: item.id, quantity: item.quantity }; });
-        var orderData = null;
-        for (var attempt = 1; attempt <= 2; attempt++) {
-          try {
-            var orderRes = await fetch(API_BASE + "/api/orders", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ name: name, phone: phone, email: "customer@ajscents.com", address: address, items: items })
-            });
-            orderData = await orderRes.json();
-            break;
-          } catch (err) {
-            if (attempt === 2) throw err;
-            await new Promise(function(r) { setTimeout(r, 3000); });
-          }
-        }
-        if (!orderData || !orderData.success) throw new Error((orderData && orderData.message) || "Failed to create order");
-        btn.innerHTML = "<span>Opening Stripe...</span>";
-        var payRes = await fetch(API_BASE + "/api/payments/stripe", {
+        var orderRes = await fetch(API_BASE + "/api/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ orderId: orderData.data.id })
+          body: JSON.stringify({ name: name, phone: phone, email: "customer@ajscents.com", address: address, items: items })
         });
-        var payData = await payRes.json();
-        if (!payData.success || !payData.data || !payData.data.paymentLink) throw new Error((payData && payData.message) || "Failed to start Stripe");
-        cart = []; updateCartCount();
-        window.location.href = payData.data.paymentLink;
-      } catch (error) {
-        alert("Payment error: " + (error.message || "Failed to fetch") + "\n\nUse WhatsApp order.");
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-credit-card"></i><span>Pay with Card (Stripe)</span>';
+        orderData = await orderRes.json();
+        break;
+      } catch (err) {
+        if (attempt === 2) throw err;
+        await new Promise(function(r) { setTimeout(r, 3000); });
       }
     }
-
-    function placeOrderWhatsApp() {
-      var name = document.getElementById("customer-name").value.trim();
-      var phone = document.getElementById("customer-phone").value.trim();
-      var address = document.getElementById("customer-address").value.trim();
-      var size = document.getElementById("customer-size").value.trim();
-      var color = document.getElementById("customer-color").value.trim();
-      var notes = document.getElementById("customer-notes").value.trim();
-      if (!name || !phone || !address) { alert("Please fill in Name, Phone and Address."); return; }
-      if (!cart.length) { alert("Your cart is empty."); return; }
-      lastOrderText = buildOrderText(name, phone, address, size, color, notes);
-      var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastOrderText);
-      document.getElementById("success-summary").textContent = lastOrderText;
-      document.getElementById("open-whatsapp-again").href = waUrl;
-      document.getElementById("checkout-form-view").style.display = "none";
-      document.getElementById("success-message").style.display = "block";
-      window.open(waUrl, "_blank");
-      cart = []; updateCartCount();
-    }
-
-    function copyOrderDetails() {
-      if (!lastOrderText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastOrderText).then(function() { alert("Order details copied."); });
-      } else {
-        var ta = document.createElement("textarea");
-        ta.value = lastOrderText;
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy");
-        document.body.removeChild(ta); alert("Order details copied.");
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      loadProducts();
-      handleRoute();
-      window.addEventListener("hashchange", handleRoute);
-      window.addEventListener("popstate", handleRoute);
-
-      document.getElementById("logo-home").addEventListener("click", showLandingHome);
-      document.getElementById("back-to-shop").addEventListener("click", function() {
-        showHome();
-        if (document.getElementById("catalog-section").style.display === "block") {
-          document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
-        }
-      });
-      document.getElementById("back-home-catalog").addEventListener("click", showLandingHome);
-      document.getElementById("nav-shop").addEventListener("click", function(e) {
-        e.preventDefault();
-        showLandingHome();
-        document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
-      });
-      document.getElementById("shop-now-btn").addEventListener("click", function() {
-        showLandingHome();
-        document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
-      });
-      document.getElementById("view-all-btn").addEventListener("click", function() { openCatalog("all"); });
-
-      document.getElementById("cart-icon").addEventListener("click", openCart);
-      document.getElementById("close-cart").addEventListener("click", closeCart);
-      document.getElementById("overlay").addEventListener("click", closeCart);
-      document.getElementById("continue-btn").addEventListener("click", closeCart);
-      document.getElementById("checkout-btn").addEventListener("click", openCheckout);
-      document.getElementById("cancel-checkout-btn").addEventListener("click", closeCheckout);
-      document.getElementById("close-success-btn").addEventListener("click", closeCheckout);
-      document.getElementById("place-order-btn").addEventListener("click", placeOrderStripe);
-      document.getElementById("whatsapp-order-btn").addEventListener("click", placeOrderWhatsApp);
-      document.getElementById("copy-order-btn").addEventListener("click", copyOrderDetails);
-
-      document.getElementById("pd-add").addEventListener("click", function() {
-        if (currentProduct) addToCart(currentProduct.id);
-      });
-      document.getElementById("pd-whatsapp").addEventListener("click", function() {
-        if (!currentProduct) return;
-        var msg = "Hello AJ Scents & More,%0A%0AI want to order:%0A*" + currentProduct.name +
-          "* — UGX " + Number(currentProduct.price).toLocaleString() +
-          "%0A%0AProduct link: " + encodeURIComponent(SITE_URL + "#product-" + currentProduct.id);
-        window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
-      });
-      document.getElementById("pd-copy-link").addEventListener("click", function() {
-        if (!currentProduct) return;
-        var link = SITE_URL + "#product-" + currentProduct.id;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(function() { alert("Product link copied!"); });
-        } else alert(link);
-      });
-
-      document.getElementById("open-maps-btn").addEventListener("click", function() {
-        var addr = document.getElementById("track-address").value.trim();
-        if (!addr) { alert("Please enter your delivery area or address."); return; }
-        window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr + ", Kampala, Uganda"), "_blank");
-      });
+    if (!orderData || !orderData.success) throw new Error((orderData && orderData.message) || "Failed to create order");
+    btn.innerHTML = "<span>Opening Stripe...</span>";
+    var payRes = await fetch(API_BASE + "/api/payments/stripe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ orderId: orderData.data.id })
     });
-  </script>
+    var payData = await payRes.json();
+    if (!payData.success || !payData.data || !payData.data.paymentLink) throw new Error((payData && payData.message) || "Failed to start Stripe");
+    cart = []; updateCartCount();
+    window.location.href = payData.data.paymentLink;
+  } catch (error) {
+    alert("Payment error: " + (error.message || "Failed") + "\n\nUse WhatsApp order.");
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-credit-card"></i><span>Pay with Card (Stripe)</span>';
+  }
+}
+
+function placeOrderWhatsApp() {
+  var name = document.getElementById("customer-name").value.trim();
+  var phone = document.getElementById("customer-phone").value.trim();
+  var address = document.getElementById("customer-address").value.trim();
+  var size = document.getElementById("customer-size").value.trim();
+  var color = document.getElementById("customer-color").value.trim();
+  var notes = document.getElementById("customer-notes").value.trim();
+  if (!name || !phone || !address) { alert("Please fill in Name, Phone and Address."); return; }
+  if (!cart.length) { alert("Your cart is empty."); return; }
+  lastOrderText = buildOrderText(name, phone, address, size, color, notes);
+  var waUrl = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lastOrderText);
+  document.getElementById("success-summary").textContent = lastOrderText;
+  document.getElementById("open-whatsapp-again").href = waUrl;
+  document.getElementById("checkout-form-view").style.display = "none";
+  document.getElementById("success-message").style.display = "block";
+  window.open(waUrl, "_blank");
+  cart = []; updateCartCount();
+}
+
+function copyOrderDetails() {
+  if (!lastOrderText) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastOrderText).then(function() { alert("Order details copied."); });
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = lastOrderText;
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+    document.body.removeChild(ta); alert("Order details copied.");
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  loadProducts();
+  handleRoute();
+  window.addEventListener("hashchange", handleRoute);
+  window.addEventListener("popstate", handleRoute);
+
+  document.getElementById("logo-home").addEventListener("click", showLandingHome);
+  document.getElementById("back-to-shop").addEventListener("click", function() {
+    showHome();
+    if (document.getElementById("catalog-section").style.display === "block") {
+      document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
+    }
+  });
+  document.getElementById("back-home-catalog").addEventListener("click", showLandingHome);
+  document.getElementById("nav-shop").addEventListener("click", function(e) {
+    e.preventDefault();
+    showLandingHome();
+    document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("shop-now-btn").addEventListener("click", function() {
+    showLandingHome();
+    document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+  });
+  document.getElementById("view-all-btn").addEventListener("click", function() { openCatalog("all"); });
+
+  document.getElementById("cart-icon").addEventListener("click", openCart);
+  document.getElementById("close-cart").addEventListener("click", closeCart);
+  document.getElementById("overlay").addEventListener("click", closeCart);
+  document.getElementById("continue-btn").addEventListener("click", closeCart);
+  document.getElementById("checkout-btn").addEventListener("click", openCheckout);
+  document.getElementById("cancel-checkout-btn").addEventListener("click", closeCheckout);
+  document.getElementById("close-success-btn").addEventListener("click", closeCheckout);
+  document.getElementById("place-order-btn").addEventListener("click", placeOrderStripe);
+  document.getElementById("whatsapp-order-btn").addEventListener("click", placeOrderWhatsApp);
+  document.getElementById("copy-order-btn").addEventListener("click", copyOrderDetails);
+
+  document.getElementById("pd-add").addEventListener("click", function() {
+    if (currentProduct) addToCart(currentProduct.id);
+  });
+  document.getElementById("pd-whatsapp").addEventListener("click", function() {
+    if (!currentProduct) return;
+    var msg = "Hello AJ Scents & More,%0A%0AI want to order:%0A*" + currentProduct.name +
+      "* — UGX " + Number(currentProduct.price).toLocaleString() +
+      "%0A%0AProduct link: " + encodeURIComponent(SITE_URL + "#product-" + currentProduct.id);
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
+  });
+  document.getElementById("pd-copy-link").addEventListener("click", function() {
+    if (!currentProduct) return;
+    var link = SITE_URL + "#product-" + currentProduct.id;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function() { alert("Product link copied!"); });
+    } else alert(link);
+  });
+
+  document.getElementById("open-maps-btn").addEventListener("click", function() {
+    var addr = document.getElementById("track-address").value.trim();
+    if (!addr) { alert("Please enter your delivery area or address."); return; }
+    window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr + ", Kampala, Uganda"), "_blank");
+  });
+});
+</script>
 </body>
-                                                                                                              </html>
+</html>
