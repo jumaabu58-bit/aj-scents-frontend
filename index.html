@@ -98,7 +98,17 @@ h2{text-align:center;font-size:1.75rem;color:var(--gold);margin-bottom:10px}
 .whatsapp-btn{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25D366;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 4px 15px rgba(37,211,102,.4);z-index:999;text-decoration:none}
 footer{text-align:center;padding:35px 15px;background:#0a0a0a;color:#888;font-size:.9rem}
 .status-bar{text-align:center;font-size:.85rem;color:var(--muted);margin-bottom:12px}
-@media(max-width:800px){.product-detail{grid-template-columns:1fr}.nav-links{display:none}.catalog-head h2{font-size:1.35rem}}
+
+    .menu-toggle{display:none;background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer;padding:8px}
+    .mobile-nav{display:none;position:fixed;top:60px;left:0;right:0;background:#111;border-bottom:1px solid #333;padding:12px 5%;z-index:999;flex-direction:column;gap:12px}
+    .mobile-nav.open{display:flex}
+    .mobile-nav a{color:#ddd;text-decoration:none;padding:10px 0;border-bottom:1px solid #222}
+    @media(max-width:800px){
+      .menu-toggle{display:block}
+      .nav-links{display:none}
+    }
+
+    @media(max-width:800px){.product-detail{grid-template-columns:1fr}.catalog-head h2{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -113,9 +123,20 @@ footer{text-align:center;padding:35px 15px;background:#0a0a0a;color:#888;font-si
       <a href="#contact">Contact</a>
       <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
     </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
     <div class="cart-icon" id="cart-icon"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></div>
   </div>
 </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#categories" data-nav="shop">Shop</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#tracker">Track</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
 
 <div id="home-view">
   <section class="hero">
@@ -402,9 +423,9 @@ function renderCategoryCards() {
 function renderProductCard(p) {
   var card = document.createElement("div");
   card.className = "product-card";
-  var safeName = String(p.name).replace(/"/g, """);
+  var safeName = String(p.name).replace(/"/g, "&quot;");
   card.innerHTML =
-    '<img src="' + p.image + '" alt="' + safeName + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+    '<img src="' + p.image + '" alt="' + safeName + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
     '<div class="product-info">' +
       '<div class="category">' + p.category + '</div>' +
       '<h3>' + p.name + '</h3>' +
@@ -667,7 +688,7 @@ function renderCartItems() {
     var div = document.createElement("div");
     div.className = "cart-item";
     div.innerHTML =
-      '<img src="' + item.image + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+      '<img src="' + item.image + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
       '<div class="cart-item-info"><h4>' + item.name + '</h4>' +
       '<div>UGX ' + Number(item.price).toLocaleString() + ' × ' + item.quantity + '</div>' +
       '<button class="remove-btn" data-id="' + item.id + '">Remove</button></div>';
@@ -854,7 +875,21 @@ document.addEventListener("DOMContentLoaded", function() {
     } else alert(link);
   });
 
-  document.getElementById("open-maps-btn").addEventListener("click", function() {
+  
+  document.getElementById("menu-toggle").addEventListener("click", function() {
+    document.getElementById("mobile-nav").classList.toggle("open");
+  });
+  document.querySelectorAll("#mobile-nav a").forEach(function(a) {
+    a.addEventListener("click", function() {
+      document.getElementById("mobile-nav").classList.remove("open");
+      if (this.getAttribute("data-nav") === "shop") {
+        showLandingHome();
+        setTimeout(function(){ document.getElementById("categories").scrollIntoView({behavior:"smooth"}); }, 50);
+      }
+    });
+  });
+
+      document.getElementById("open-maps-btn").addEventListener("click", function() {
     var addr = document.getElementById("track-address").value.trim();
     if (!addr) { alert("Please enter your delivery area or address."); return; }
     window.open("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(addr + ", Kampala, Uganda"), "_blank");
