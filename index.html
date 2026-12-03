@@ -325,7 +325,7 @@ footer a{color:#d4af37;text-decoration:none;margin:0 6px}
       <div class="form-group"><label>Phone Number *</label><input type="tel" id="customer-phone"></div>
       <div class="form-group"><label>Email (for receipt)</label><input type="email" id="customer-email" placeholder="optional — receipt sent here"><div class="form-hint">If empty, receipt goes to the shop email</div></div>
       <div class="form-group"><label>Delivery Address *</label><textarea id="customer-address"></textarea></div>
-      <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L"><div class="form-hint">For shoes, trousers, shirts, t-shirts, shorts</div></div>
+      <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L"><div class="form-hint">For shoes, trousers, suits, shirts, t-shirts, shorts</div></div>
       <div class="form-group"><label>Colour (optional)</label><input type="text" id="customer-color"></div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="customer-notes"></textarea></div>
       <div class="order-summary" id="order-summary"></div>
@@ -400,10 +400,11 @@ const WA_NUMBER = "256705127282";
 const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
 const FEATURED_LIMIT = 8;
 const SHOP_EMAIL = "jumaabu58@gmail.com";
-const SIZE_CATS = ["shoes","trousers","shirts","tshirts","shorts"];
+const SIZE_CATS = ["shoes","trousers","suits","shirts","tshirts","shorts"];
 const SIZE_OPTIONS = {
   shoes: ["36","37","38","39","40","41","42","43","44","45","46"],
   trousers: ["28","30","32","34","36","38","40","S","M","L","XL"],
+  suits: ["S","M","L","XL","XXL","46","48","50","52","54"],
   shirts: ["S","M","L","XL","XXL"],
   tshirts: ["S","M","L","XL","XXL"],
   shorts: ["S","M","L","XL","28","30","32","34"]
@@ -414,6 +415,7 @@ const CATEGORY_META = [
   { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
   { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
   { id: "trousers", label: "Trousers", icon: "fa-person" },
+  { id: "suits", label: "Suits", icon: "fa-user-tie" },
   { id: "shirts", label: "Shirts", icon: "fa-shirt" },
   { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
   { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
@@ -470,6 +472,7 @@ function normalizeCategory(cat) {
   if (cat.indexOf("bag") >= 0) return "bags";
   if (cat.indexOf("perfume") >= 0 || cat.indexOf("scent") >= 0) return "perfume";
   if (cat.indexOf("trouser") >= 0 || cat.indexOf("pant") >= 0) return "trousers";
+  if (cat.indexOf("suit") >= 0) return "suits";
   if (cat.indexOf("tshirt") >= 0 || cat.indexOf("t-shirt") >= 0 || cat.indexOf("t shirt") >= 0) return "tshirts";
   if (cat.indexOf("shirt") >= 0) return "shirts";
   if (cat.indexOf("short") >= 0) return "shorts";
