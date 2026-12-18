@@ -587,8 +587,10 @@ function productsFromSheet(csvText) {
   var iImage = col(["image", "img", "photo", "picture", "url"]);
   var iImage2 = col(["image2", "img2", "photo2"]);
   var iImage3 = col(["image3", "img3", "photo3"]);
+  var iUpdated = col(["updated", "date", "last updated", "last_updated", "modified"]);
   if (iName < 0) return [];
   var list = [];
+  var order = 0;
   for (var r = 1; r < rows.length; r++) {
     var row = rows[r];
     var name = (row[iName] || "").trim();
@@ -599,10 +601,21 @@ function productsFromSheet(csvText) {
     var imgs = parseImages(iImage >= 0 ? row[iImage] : "");
     if (iImage2 >= 0 && row[iImage2]) imgs = imgs.concat(parseImages(row[iImage2]));
     if (iImage3 >= 0 && row[iImage3]) imgs = imgs.concat(parseImages(row[iImage3]));
-    // dedupe
     var seen = {};
     imgs = imgs.filter(function(u) { if (seen[u]) return false; seen[u] = true; return true; });
-    list.push({ id: id, name: name, category: normalizeCategory(iCat >= 0 ? row[iCat] : ""), price: price, images: imgs, source: "sheet" });
+    var updated = "";
+    if (iUpdated >= 0) updated = String(row[iUpdated] || "").trim();
+    list.push({
+      id: id,
+      name: name,
+      category: normalizeCategory(iCat >= 0 ? row[iCat] : ""),
+      price: price,
+      images: imgs,
+      source: "sheet",
+      sheetOrder: order,
+      updated: updated
+    });
+    order += 1;
   }
   return list;
 }
@@ -671,6 +684,7 @@ function bindProductCardEvents(container) {
 }
 
 function pickFeatured() {
+  // products already sorted newest-first; keep that order within each category
   var preferred = products.filter(isSheetPhoto);
   var rest = products.filter(function(p) { return !isSheetPhoto(p); });
   var byCat = {};
@@ -843,9 +857,31 @@ function showLandingHome() {
   window.scrollTo(0, 0);
 }
 
+function productSortKey(p) {
+  // Higher sheetOrder = lower in Google Sheet = newer (you add new rows at the bottom)
+  var order = (typeof p.sheetOrder === "number") ? p.sheetOrder : -1;
+  // Optional UPDATED/DATE column: newer dates first when present
+  var upd = (p.updated || "").trim();
+  var ts = 0;
+  if (upd) {
+    var d = Date.parse(upd);
+    if (!isNaN(d)) ts = d;
+  }
+  return { order: order, ts: ts, source: p.source === "sheet" ? 0 : 1 };
+}
+
 function refreshUI() {
   products.sort(function(a, b) {
-    return (isSheetPhoto(a) ? 0 : 1) - (isSheetPhoto(b) ? 0 : 1);
+    var ka = productSortKey(a), kb = productSortKey(b);
+    // Prefer items with a real date: newest first
+    if (ka.ts || kb.ts) {
+      if (ka.ts !== kb.ts) return kb.ts - ka.ts;
+    }
+    // Google Sheet: bottom rows (last added) first
+    if (ka.order !== kb.order) return kb.order - ka.order;
+    // Sheet products before API/local backups
+    if (ka.source !== kb.source) return ka.source - kb.source;
+    return 0;
   });
   renderCategoryCards();
   renderFeatured();
@@ -871,7 +907,7 @@ async function loadProducts() {
       usedIds[p.id] = true; usedNames[key] = true;
       products.push(p);
     });
-    setStatus(products.length + " products loaded from Google Sheet");
+    setStatus(products.length + " products loaded (newest at bottom of sheet first)");
     refreshUI();
     handleRoute();
   } catch (e) {
@@ -880,7 +916,7 @@ async function loadProducts() {
 
   if (!products.length) {
     LOCAL_PRODUCTS.forEach(function(p) {
-      products.push(Object.assign({}, p, { source: "local" }));
+      products.push(Object.assign({}, p, { source: "local", sheetOrder: 800000 }));
     });
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
@@ -897,7 +933,7 @@ async function loadProducts() {
         var name = (p.name || "").trim();
         if (!name || usedNames[name.toLowerCase()]) return;
         var imgs = p.image ? parseImages(p.image) : [FALLBACK_IMG];
-        var item = { id: p.id, name: name, category: normalizeCategory(p.category), price: p.price, images: imgs, source: "api" };
+        var item = { id: p.id, name: name, category: normalizeCategory(p.category), price: p.price, images: imgs, source: "api", sheetOrder: 900000 };
         if (usedIds[item.id]) item.id = 2000 + item.id;
         usedIds[item.id] = true; usedNames[name.toLowerCase()] = true;
         products.push(item);
