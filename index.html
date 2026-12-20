@@ -858,8 +858,8 @@ function showLandingHome() {
 }
 
 function productSortKey(p) {
-  // Higher sheetOrder = lower in Google Sheet = newer (you add new rows at the bottom)
-  var order = (typeof p.sheetOrder === "number") ? p.sheetOrder : -1;
+  // Lower sheetOrder = higher in Google Sheet = newer (Apps Script puts newest on top daily)
+  var order = (typeof p.sheetOrder === "number") ? p.sheetOrder : 999999;
   // Optional UPDATED/DATE column: newer dates first when present
   var upd = (p.updated || "").trim();
   var ts = 0;
@@ -877,8 +877,8 @@ function refreshUI() {
     if (ka.ts || kb.ts) {
       if (ka.ts !== kb.ts) return kb.ts - ka.ts;
     }
-    // Google Sheet: bottom rows (last added) first
-    if (ka.order !== kb.order) return kb.order - ka.order;
+    // Google Sheet: top rows first (script sorts newest to the top)
+    if (ka.order !== kb.order) return ka.order - kb.order;
     // Sheet products before API/local backups
     if (ka.source !== kb.source) return ka.source - kb.source;
     return 0;
@@ -907,7 +907,7 @@ async function loadProducts() {
       usedIds[p.id] = true; usedNames[key] = true;
       products.push(p);
     });
-    setStatus(products.length + " products loaded (newest at bottom of sheet first)");
+    setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
   } catch (e) {
