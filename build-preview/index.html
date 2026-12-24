@@ -1,1 +1,101 @@
-<!DOCTYPE html><html><head><meta charset=UTF-8><meta http-equiv=refresh content="0;url=https://jumaabu58-bit.github.io/aj-scents-frontend/"><title>Loading old build preview</title></head><body><p>Upload OLD-BUILD-VIEW-IN-BROWSER.html to this folder as index.html to enable preview.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLD BUILD PREVIEW | AJ Scents</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3eee6;--paper:#fffdf8;--ink:#1c1612;--muted:#6f675f;--accent:#7a2432;--line:#ddd4c8;--brass:#8d6a3a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.banner{position:sticky;top:0;z-index:50;background:#7a2432;color:#fff;text-align:center;padding:12px;font-size:14px}
+.banner a{color:#fff;font-weight:700}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 5%;border-bottom:1px solid var(--line);background:rgba(243,238,230,.92)}
+.nav-meta{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.logo{font-family:Fraunces,Georgia,serif;font-size:1.6rem;text-align:center}
+.logo span{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{display:grid;gap:28px;padding:36px 0 24px}
+@media(min-width:800px){.hero{grid-template-columns:1.15fr .85fr;align-items:end}}
+.eyebrow{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:560;font-size:clamp(2.4rem,7vw,4.5rem);line-height:.95;max-width:12ch;margin:14px 0}
+.hero p{max-width:38ch;color:var(--muted)}
+.text-link{display:inline-flex;margin-top:18px;border:none;background:none;border-bottom:2px solid var(--accent);color:var(--accent);font-weight:500;padding:0 0 4px;font:inherit;cursor:pointer}
+.hero-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.rail{display:grid;gap:12px;padding:12px 0 36px}
+@media(min-width:700px){.rail{grid-template-columns:repeat(3,1fr)}}
+.rail-card{position:relative;height:160px;overflow:hidden;border:none;padding:0;background:#ddd}
+.rail-card img{width:100%;height:100%;object-fit:cover}
+.rail-card span{position:absolute;left:16px;bottom:12px;font-family:Fraunces,Georgia,serif;font-size:1.8rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.shop-head{border-top:1px solid var(--line);padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.shop-head h2{font-family:Fraunces,Georgia,serif;font-size:2.2rem;font-weight:560}
+.filters{display:flex;flex-wrap:wrap;gap:4px}
+.filter-btn{min-height:44px;padding:8px 12px;background:none;border:none;color:var(--muted);font:inherit;cursor:pointer}
+.filter-btn.active{color:var(--accent);border-bottom:2px solid var(--accent);font-weight:600}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 14px;padding:28px 0 48px}
+.product-card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#e7e0d4}
+.product-info{padding-top:10px}
+.product-info h3{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:560}
+.price{margin:6px 0;font-weight:600}
+.add-link{background:none;border:none;border-bottom:1.5px solid var(--accent);color:var(--accent);padding:0 0 2px;font:inherit;cursor:pointer}
+.compare{margin:24px 0 48px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.compare h3{font-family:Fraunces,Georgia,serif;margin-bottom:10px}
+.compare a{display:inline-block;margin-top:12px;padding:12px 20px;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="banner">
+  OLD GROK BUILD PREVIEW (ivory layout) · for comparison only ·
+  <a href="https://jumaabu58-bit.github.io/aj-scents-frontend/">Open current live shop →</a>
+</div>
+<header class="nav">
+  <p class="nav-meta">Kampala</p>
+  <div class="logo">AJ Scents <span>&</span> More</div>
+  <div style="justify-self:end;font-size:.95rem">Bag · 0</div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">House collection</p>
+      <h1>Scent, leather, and the bag you keep</h1>
+      <p>This is the old ivory editorial layout from Grok Build — simple, light, and magazine-like.</p>
+      <button class="text-link" type="button" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Browse the house</button>
+    </div>
+    <figure class="hero-photo">
+      <img src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hero shoe" loading="lazy">
+    </figure>
+  </section>
+  <section class="rail">
+    <div class="rail-card"><img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><span>Perfumes</span></div>
+    <div class="rail-card"><img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><span>Shoes</span></div>
+    <div class="rail-card"><img src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=600" alt=""><span>Bags</span></div>
+  </section>
+  <section id="shop">
+    <div class="shop-head">
+      <h2>The house</h2>
+      <div class="filters">
+        <button class="filter-btn active" type="button">All</button>
+        <button class="filter-btn" type="button">Perfumes</button>
+        <button class="filter-btn" type="button">Shoes</button>
+        <button class="filter-btn" type="button">Bags</button>
+      </div>
+    </div>
+    <div class="products">
+      <article class="product-card"><img src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><div class="product-info"><h3>Signature scent</h3><div class="price">UGX 85,000</div><button class="add-link" type="button">Add to bag</button></div></article>
+      <article class="product-card"><img src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><div class="product-info"><h3>Leather shoe</h3><div class="price">UGX 180,000</div><button class="add-link" type="button">Add to bag</button></div></article>
+      <article class="product-card"><img src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><div class="product-info"><h3>Everyday bag</h3><div class="price">UGX 120,000</div><button class="add-link" type="button">Add to bag</button></div></article>
+      <article class="product-card"><img src="https://images.pexels.com/photos/3059609/pexels-photo-3059609.jpeg?auto=compress&cs=tinysrgb&w=500" alt=""><div class="product-info"><h3>Evening perfume</h3><div class="price">UGX 95,000</div><button class="add-link" type="button">Add to bag</button></div></article>
+    </div>
+  </section>
+  <section class="compare">
+    <h3>Compare with what you run today</h3>
+    <p>Old Build = ivory look, simple layout, sample products only.</p>
+    <p>Live shop = black & gold, Google Sheet products, WhatsApp, Stripe, search, sizes, TikTok, order tracking.</p>
+    <a href="https://jumaabu58-bit.github.io/aj-scents-frontend/">Open current live shop</a>
+  </section>
+</main>
+<footer>Old Grok Build preview · AJ Scents & More · not the live store</footer>
+</body>
+</html>
