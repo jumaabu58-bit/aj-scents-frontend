@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AJ Scents & More | Premium Lifestyle</title>
 <meta name="description" content="AJ Scents & More — premium perfumes, shoes, bags, clothes and watches delivered in Kampala, Uganda. Order on WhatsApp or pay by card.">
 <meta name="theme-color" content="#0B0B0D">
@@ -499,6 +499,39 @@ footer a{color:var(--gold-bright)}
 @media(max-width:420px){
   .pay-pills{grid-template-columns:1fr}
 }
+
+/* ===== Mobile bottom navigation ===== */
+.mobile-bottom-nav{display:none}
+@media (max-width:768px){
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
+  .mobile-bottom-nav{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    position:fixed;left:0;right:0;bottom:0;z-index:1400;
+    background:rgba(15,14,12,0.96);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-top:1px solid rgba(201,164,92,.45);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -8px 24px rgba(0,0,0,.28);
+  }
+  .mobile-bottom-nav button{
+    appearance:none;background:none;border:0;color:#cfc6b8;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:52px;padding:4px 2px;cursor:pointer;font-family:Inter,sans-serif;
+    font-size:.68rem;letter-spacing:.04em;position:relative;
+  }
+  .mobile-bottom-nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-bottom-nav button.active{color:#e2c27a}
+  .mobile-bottom-nav button.active svg{stroke:#e2c27a}
+  .mobile-bottom-badge{
+    position:absolute;top:2px;left:calc(50% + 6px);
+    min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    background:#e2c27a;color:#0b0b0d;font-size:.66rem;font-weight:700;
+    display:none;align-items:center;justify-content:center;line-height:1;
+  }
+  .mobile-bottom-badge.show{display:flex}
+  .whatsapp-btn{bottom:calc(82px + env(safe-area-inset-bottom, 0px)) !important}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
+}
 </style>
 </head>
 <body>
@@ -832,6 +865,27 @@ footer a{color:var(--gold-bright)}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile navigation">
+  <button type="button" data-bottom-nav="home" class="active" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11V10.5"/></svg>
+    <span>Home</span>
+  </button>
+  <button type="button" data-bottom-nav="categories" aria-label="Categories">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+    <span>Categories</span>
+  </button>
+  <button type="button" data-bottom-nav="bag" aria-label="Bag">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+    <span class="mobile-bottom-badge" id="mobile-bottom-badge">0</span>
+    <span>Bag</span>
+  </button>
+  <button type="button" data-bottom-nav="contact" aria-label="Contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H9l-4 3.2V6.5z"/></svg>
+    <span>Contact</span>
+  </button>
+</nav>
+
 <a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 <footer>
   <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
@@ -1354,14 +1408,135 @@ function priceMatch(p) {
   return p.price >= min && p.price <= max;
 }
 
+
+function normalizeSearchText(value) {
+  return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function damerauDistance(a, b) {
+  var al = a.length, bl = b.length;
+  if (!al) return bl;
+  if (!bl) return al;
+  var d = [];
+  for (var i = 0; i <= al; i++) { d[i] = [i]; }
+  for (var j = 0; j <= bl; j++) { d[0][j] = j; }
+  for (i = 1; i <= al; i++) {
+    for (j = 1; j <= bl; j++) {
+      var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[al][bl];
+}
+
+var SEARCH_SYNONYMS = {
+  sneakers: "shoes", sneaker: "shoes", sneeker: "shoes",
+  pants: "trousers", pant: "trousers", slacks: "trousers",
+  cologne: "perfume", fragrance: "perfume", fragrances: "perfume", scent: "perfume", scents: "perfume", perfumes: "perfume",
+  backpack: "bags", backpacks: "bags", handbag: "bags", handbags: "bags", bag: "bags",
+  shirt: "shirts", shoe: "shoes", trouser: "trousers"
+};
+
+function synonymTargets(token) {
+  var out = [];
+  if (SEARCH_SYNONYMS[token]) out.push(SEARCH_SYNONYMS[token]);
+  return out;
+}
+
+function allowedDistance(len) {
+  if (len >= 6) return 2;
+  if (len >= 3) return 1;
+  return 0;
+}
+
+function productSearchBlob(p) {
+  var bits = [p.name, p.category, p.description, p.sizes, p.subtitle, p.tags, p.brand];
+  if (Array.isArray(p.tags)) bits.push(p.tags.join(" "));
+  var cat = String(p.category || "").toLowerCase();
+  if (cat === "shoes") bits.push("sneakers sneaker shoe");
+  if (cat === "trousers") bits.push("pants slacks trouser");
+  if (cat === "perfume") bits.push("perfumes cologne fragrance scent scents");
+  if (cat === "bags") bits.push("bag backpack handbag");
+  if (cat === "shirts") bits.push("shirt");
+  return normalizeSearchText(bits.filter(Boolean).join(" "));
+}
+
+function scoreQueryToken(qt, words, joined, category) {
+  if (!qt) return 0;
+  if (joined.indexOf(qt) >= 0) {
+    var prefixHit = words.some(function(w) { return w.indexOf(qt) === 0; });
+    return prefixHit ? 120 : 110;
+  }
+  var syns = synonymTargets(qt);
+  for (var s = 0; s < syns.length; s++) {
+    if (category === syns[s] || joined.indexOf(syns[s]) >= 0) return 100;
+  }
+  var maxDist = allowedDistance(qt.length);
+  if (!maxDist) return 0;
+  var best = 0;
+  function consider(candidate, base) {
+    if (!candidate) return;
+    var dist = damerauDistance(qt, candidate);
+    if (dist > 0 && dist <= maxDist) best = Math.max(best, base - dist * 8);
+    var syn = SEARCH_SYNONYMS[candidate];
+    if (syn && dist <= maxDist && (category === syn || joined.indexOf(syn) >= 0)) best = Math.max(best, base - 4 - dist * 8);
+  }
+  for (var i = 0; i < words.length; i++) {
+    var word = words[i];
+    consider(word, 72);
+    if (word.length > qt.length) {
+      for (var len = Math.max(1, qt.length - 1); len <= qt.length + 1; len++) {
+        if (len <= word.length) consider(word.slice(0, len), 64);
+      }
+    }
+  }
+  // Fuzzy synonym: query token close to a synonym word, then map to category.
+  Object.keys(SEARCH_SYNONYMS).forEach(function(synWord) {
+    var dist = damerauDistance(qt, synWord);
+    var limit = allowedDistance(Math.max(qt.length, synWord.length >= 6 ? qt.length : qt.length));
+    if (qt.length >= 3 && dist > 0 && dist <= allowedDistance(qt.length)) {
+      var target = SEARCH_SYNONYMS[synWord];
+      if (category === target || joined.indexOf(target) >= 0 || joined.indexOf(synWord) >= 0) {
+        best = Math.max(best, 58 - dist * 6);
+      }
+    }
+  });
+  return best;
+}
+
+function scoreProductSearch(p, query) {
+  var qn = normalizeSearchText(query);
+  if (!qn) return 0;
+  var tokens = qn.split(/\s+/).filter(Boolean);
+  if (!tokens.length) return 0;
+  var blob = productSearchBlob(p);
+  var words = blob.split(/\s+/).filter(Boolean);
+  var category = String(p.category || "").toLowerCase();
+  var total = 0;
+  for (var i = 0; i < tokens.length; i++) {
+    var sc = scoreQueryToken(tokens[i], words, blob, category);
+    if (!sc) return 0;
+    total += sc;
+  }
+  if (blob.indexOf(qn) >= 0) total += 40;
+  return total;
+}
+
 function getFilteredProducts() {
   var list = products;
   if (currentFilter !== "all") list = list.filter(function(p) { return p.category === currentFilter; });
   list = list.filter(priceMatch);
+  var searchScores = null;
   if (searchQuery) {
-    var q = searchQuery.toLowerCase();
+    searchScores = {};
     list = list.filter(function(p) {
-      return (p.name || "").toLowerCase().indexOf(q) >= 0 || (p.category || "").toLowerCase().indexOf(q) >= 0;
+      var sc = scoreProductSearch(p, searchQuery);
+      if (!sc) return false;
+      searchScores[String(p.id) + "|" + String(p.category)] = sc;
+      return true;
     });
   }
   list = list.slice();
@@ -1431,6 +1606,14 @@ function getFilteredProducts() {
       else restAll.push(p);
     });
     list = leadAll.concat(restAll);
+  }
+  if (searchQuery && searchScores) {
+    list = list.map(function(p, idx) { return { p: p, idx: idx, sc: searchScores[String(p.id) + "|" + String(p.category)] || 0 }; });
+    list.sort(function(a, b) {
+      if (b.sc !== a.sc) return b.sc - a.sc;
+      return a.idx - b.idx;
+    });
+    list = list.map(function(row) { return row.p; });
   }
   return list;
 }
@@ -1771,6 +1954,11 @@ function removeFromCart(id, size) {
 function updateCartCount() {
   var count = cart.reduce(function(sum, item) { return sum + item.quantity; }, 0);
   document.getElementById("cart-count").textContent = count;
+  var mobileBadge = document.getElementById("mobile-bottom-badge");
+  if (mobileBadge) {
+    mobileBadge.textContent = count;
+    mobileBadge.classList.toggle("show", count > 0);
+  }
 }
 
 function renderCartItems() {
@@ -2193,6 +2381,34 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     });
   });
+
+
+  var bottomNav = document.getElementById("mobile-bottom-nav");
+  if (bottomNav) {
+    function setBottomNavActive(name) {
+      bottomNav.querySelectorAll("[data-bottom-nav]").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-bottom-nav") === name);
+      });
+    }
+    bottomNav.querySelectorAll("[data-bottom-nav]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var which = btn.getAttribute("data-bottom-nav");
+        setBottomNavActive(which);
+        if (which === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (which === "categories") {
+          var target = document.getElementById("category-rail") || document.getElementById("catalog-section");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (which === "bag") {
+          openCart();
+        } else if (which === "contact") {
+          var contact = document.getElementById("contact");
+          if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+    updateCartCount();
+  }
 
   document.getElementById("cart-icon").addEventListener("click", openCart);
   document.getElementById("cart-icon").addEventListener("keydown", function(e) {
