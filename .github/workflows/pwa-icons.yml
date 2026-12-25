@@ -1,0 +1,38 @@
+name: Write PWA icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - "icons/*.b64"
+      - ".github/workflows/pwa-icons.yml"
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG icons
+        run: |
+          mkdir -p icons
+          base64 -d icons/icon-192.png.b64 > icons/icon-192.png
+          base64 -d icons/icon-512.png.b64 > icons/icon-512.png
+          file icons/icon-192.png icons/icon-512.png
+          python3 - << 'PY'
+          from pathlib import Path
+          for p in ("icons/icon-192.png", "icons/icon-512.png"):
+              b = Path(p).read_bytes()
+              assert b.startswith(b"\x89PNG\r\n\x1a\n"), p
+              print(p, len(b))
+          PY
+      - name: Commit binary icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/icon-192.png icons/icon-512.png
+          if git diff --cached --quiet; then
+            echo "Icons already binary"
+            exit 0
+          fi
+          git commit -m "Decode PWA icons to PNG"
+          git push
