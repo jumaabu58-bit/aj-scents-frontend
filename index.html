@@ -524,7 +524,7 @@ footer a{color:var(--gold-bright)}
       </div>
     </div>
     <div class="hero-visual" id="hero-visual">
-      <img class="hero-main" id="hero-img-1" src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg" alt="Featured shoe" loading="eager">
+      <img class="hero-main" id="hero-img-1" src="images/shoes/adidas-terrex-goretex-triple-black.svg" alt="Adidas Terrex Gore-Tex — Triple Black" loading="eager">
       <img class="hero-side" id="hero-img-2" src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg" alt="Bag" loading="lazy">
       <img class="hero-side" id="hero-img-3" src="https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg" alt="Perfume" loading="lazy">
     </div>
@@ -537,7 +537,7 @@ footer a{color:var(--gold-bright)}
       <span>Perfumes</span>
     </button>
     <button class="rail-card" type="button" data-rail-cat="shoes" id="rail-shoes">
-      <img id="rail-img-shoes" src="https://images.pexels.com/photos/292999/pexels-photo-292999.jpeg" alt="Shoes" loading="lazy">
+      <img id="rail-img-shoes" src="images/shoes/adidas-terrex-goretex-triple-black.svg" alt="Shoes" loading="lazy">
       <span>Shoes</span>
     </button>
     <button class="rail-card" type="button" data-rail-cat="bags" id="rail-bags">
@@ -869,10 +869,10 @@ const LOCAL_PRODUCTS = [
 
 // Shoes added from the shop photos. Each is UGX 150,000.
 const SITE_SHOES = [
+  { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-triple-black.svg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Kampala delivery available." },
   { id: 9101, name: "Adidas Terrex Continental — Black & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/adidas-terrex-continental-black-white.svg"], description: "Adidas Terrex Continental trail runner in black and white, with white 3-stripes and a Continental outsole. Kampala delivery available." },
   { id: 9102, name: "Adidas Terrex Gore-Tex — Charcoal & Sand", category: "shoes", price: 150000, images: [BASE + "images/shoes/adidas-terrex-goretex-charcoal-sand.svg"], description: "Adidas Terrex Gore-Tex in charcoal and sand, with a charcoal mesh upper, sand midsole and gum Continental outsole. Kampala delivery available." },
   { id: 9103, name: "Adidas Terrex Gore-Tex — Dark Grey & Silver", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-dark-grey-silver.svg"], description: "Adidas Terrex Gore-Tex in dark grey and silver. Sizes 40–45. Kampala delivery available." },
-  { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-triple-black.svg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Kampala delivery available." },
   { id: 9105, name: "Adidas Terrex Gore-Tex — Light Grey & Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-light-grey-black.svg"], description: "Adidas Terrex Gore-Tex in light grey and black, with black 3-stripes and a black toe cap. Sizes 40–45. Kampala delivery available." },
   { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/nike-metcon-wolf-grey-white.svg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Kampala delivery available." }
 ];
@@ -1175,6 +1175,10 @@ function renderFeatured() {
   box.innerHTML = "";
   var list = pickFeatured();
   if (!list.length) list = products.slice(0, FEATURED_LIMIT);
+  var leadFeaturedShoe = products.find(function(p) { return p.id === 9104 && p.category === "shoes"; });
+  if (leadFeaturedShoe) {
+    list = [leadFeaturedShoe].concat(list.filter(function(p) { return p.id !== 9104; })).slice(0, Math.max(list.length, 1));
+  }
   list.forEach(function(p) { box.appendChild(renderProductCard(p)); });
   bindProductCardEvents(box);
   updateHeroImages();
@@ -1186,6 +1190,10 @@ function updateRailImages() {
     var map = { perfume: "rail-img-perfume", shoes: "rail-img-shoes", bags: "rail-img-bags" };
     Object.keys(map).forEach(function(cat) {
       var p = products.find(function(x) { return x.category === cat; });
+      if (cat === "shoes") {
+        var leadRailShoe = products.find(function(x) { return x.id === 9104 && x.category === "shoes"; });
+        if (leadRailShoe) p = leadRailShoe;
+      }
       var el = document.getElementById(map[cat]);
       if (el && p) {
         el.src = mainImage(p);
@@ -1205,6 +1213,9 @@ function updateHeroImages() {
     list.forEach(function(p) {
       if (!byCat[p.category]) byCat[p.category] = p;
     });
+    // Lead shoe in the hero: Adidas Terrex Gore-Tex — Triple Black (9104) when available.
+    var leadHeroShoe = products.find(function(p) { return p.id === 9104 && p.category === "shoes"; });
+    if (leadHeroShoe) byCat["shoes"] = leadHeroShoe;
     var picks = [];
     ["shoes","bags","perfume"].forEach(function(c) { if (byCat[c]) picks.push(byCat[c]); });
     list.forEach(function(p) {
@@ -1306,8 +1317,20 @@ function getFilteredProducts() {
       if (p.id >= 9101 && p.id <= 9106 && p.category === "shoes") pinnedShoes.push(p);
       else restShoes.push(p);
     });
-    pinnedShoes.sort(function(a, b) { return a.id - b.id; });
+    // Lead shoe: Adidas Terrex Gore-Tex — Triple Black (9104) first, then the other site shoes by id.
+    var shoeRank = function(p) { return p.id === 9104 ? -1 : p.id; };
+    pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
     list = pinnedShoes.concat(restShoes);
+  }
+  // Lead shoe on the default All view (Featured and Newest): Triple Black (9104) first.
+  if (currentFilter === "all" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var leadAll = [];
+    var restAll = [];
+    list.forEach(function(p) {
+      if (p.id === 9104 && p.category === "shoes") leadAll.push(p);
+      else restAll.push(p);
+    });
+    list = leadAll.concat(restAll);
   }
   return list;
 }
