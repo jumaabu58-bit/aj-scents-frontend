@@ -1286,6 +1286,17 @@ function getFilteredProducts() {
       return 0;
     });
   }
+  // Keep the 20 new site shirts first inside the Shirts category (Featured and Newest).
+  if (currentFilter === "shirts" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var pinned = [];
+    var rest = [];
+    list.forEach(function(p) {
+      if (p.id >= 9201 && p.id <= 9220 && p.category === "shirts") pinned.push(p);
+      else rest.push(p);
+    });
+    pinned.sort(function(a, b) { return a.id - b.id; });
+    list = pinned.concat(rest);
+  }
   return list;
 }
 
