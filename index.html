@@ -456,6 +456,11 @@ footer a{color:var(--gold-bright)}
 .pay-pill[aria-checked="true"] .pp-title i{color:var(--gold-bright)}
 .pay-pill[aria-checked="true"] .pp-sub{color:#cfc6b6}
 .pay-detail{margin-top:8px;font-size:.84rem;color:#3b352e;background:var(--ivory-2);border:1px solid var(--warm-line);border-radius:10px;padding:9px 11px}
+.momo-pay-box{display:none;margin-top:8px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--ink-black);color:#f6f1e9;border:1px solid rgba(201,164,92,.6);border-radius:12px;padding:10px 12px}
+.momo-pay-box.show{display:flex}
+.momo-pay-box .momo-label{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
+.momo-pay-box .momo-number{display:block;font-size:1.35rem;font-weight:700;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums}
+.momo-copy-btn{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--gold-bright);background:linear-gradient(180deg,#E2C27A,#C9A45C);color:#0B0B0D;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .zone-select{width:100%;padding:10px 12px;border-radius:8px;font:inherit;font-size:.92rem}
 .order-summary .sum-row{display:flex;justify-content:space-between;gap:10px}
 .order-summary .sum-total{margin-top:10px;padding-top:10px;border-top:1px solid var(--warm-line);font-weight:700}
@@ -605,7 +610,7 @@ footer a{color:var(--gold-bright)}
           </tbody>
         </table>
       </div>
-      <p class="guide-foot">Guide rates only. Mobile Money payment details (MTN MoMo / Airtel Money) are confirmed right away via WhatsApp on order confirmation.</p>
+      <p class="guide-foot">Guide rates only. MTN MoMo payments: send to <strong>0775 256 643</strong>. Airtel Money payments: send to <strong>0705 127 282</strong>.</p>
     </div>
   </section>
 
@@ -613,7 +618,7 @@ footer a{color:var(--gold-bright)}
     <h2>Delivery</h2>
     <div class="info-grid" style="max-width:1100px;margin:0 auto">
       <div class="info-card"><h3><i class="fas fa-truck"></i> Kampala Delivery</h3><ul><li>We deliver within Kampala and nearby areas</li><li>Usual delivery: same day or next day</li><li>Delivery fee depends on your location</li><li>Fee is confirmed on WhatsApp before dispatch</li></ul></div>
-      <div class="info-card"><h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3><ul><li>Order on WhatsApp (recommended)</li><li>MTN MoMo — details confirmed on WhatsApp</li><li>Airtel Money — details confirmed on WhatsApp</li><li>Cash on Delivery (Kampala & Entebbe)</li><li>Card payment (Stripe)</li></ul></div>
+      <div class="info-card"><h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3><ul><li>Order on WhatsApp (recommended)</li><li>MTN MoMo — send payment to 0775 256 643</li><li>Airtel Money — send payment to 0705 127 282</li><li>Cash on Delivery (Kampala & Entebbe)</li><li>Card payment (Stripe)</li></ul></div>
       <div class="info-card"><h3><i class="fas fa-shield-alt"></i> Simple Policy</h3><ul><li>Confirm product availability before payment</li><li>Check your order on delivery</li><li>Damaged or wrong item: contact us same day</li><li>Final details always confirmed on WhatsApp</li></ul></div>
     </div>
   </section>
@@ -708,7 +713,7 @@ footer a{color:var(--gold-bright)}
   <div class="checkout-box">
     <div id="checkout-form-view">
       <h2>Checkout</h2>
-      <div class="checkout-note">Choose your delivery zone to see the guide delivery fee in your total. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation. Include size/colour for clothes and shoes.</div>
+      <div class="checkout-note">Choose your delivery zone to see the guide delivery fee in your total. MTN MoMo: send payment to 0775 256 643. Airtel Money: send payment to 0705 127 282. Include size/colour for clothes and shoes.</div>
       <div class="form-group"><label for="customer-name">Full Name *</label><input type="text" id="customer-name" autocomplete="name"><div class="field-error" id="err-customer-name">Please enter your full name.</div></div>
       <div class="form-group"><label for="customer-phone">Phone Number *</label><input type="tel" id="customer-phone" autocomplete="tel"><div class="field-error" id="err-customer-phone">Please enter your phone number.</div></div>
       <div class="form-group"><label>Email (for receipt)</label><input type="email" id="customer-email" placeholder="optional — receipt sent here"><div class="form-hint">If empty, receipt goes to the shop email</div></div>
@@ -728,12 +733,16 @@ footer a{color:var(--gold-bright)}
         <span class="choice-label" id="pay-method-label">Payment method</span>
         <div class="pay-pills" id="pay-pills" role="radiogroup" aria-labelledby="pay-method-label">
           <button type="button" class="pay-pill" role="radio" aria-checked="true" data-pay="whatsapp"><span class="pp-title"><i class="fab fa-whatsapp"></i> WhatsApp Order</span><span class="pp-sub">Confirm payment on WhatsApp</span></button>
-          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="momo"><span class="pp-title"><i class="fas fa-mobile-screen"></i> MTN MoMo</span><span class="pp-sub">Confirm MoMo details on WhatsApp / pay on dispatch</span></button>
-          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="airtel"><span class="pp-title"><i class="fas fa-mobile-screen"></i> Airtel Money</span><span class="pp-sub">Confirm Airtel Money details on WhatsApp / pay on dispatch</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="momo"><span class="pp-title"><i class="fas fa-mobile-screen"></i> MTN MoMo</span><span class="pp-sub">Send payment to 0775 256 643</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="airtel"><span class="pp-title"><i class="fas fa-mobile-screen"></i> Airtel Money</span><span class="pp-sub">Send payment to 0705 127 282</span></button>
           <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="cod"><span class="pp-title"><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span><span class="pp-sub">Kampala & Entebbe — pay the rider upon delivery</span></button>
           <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="stripe"><span class="pp-title"><i class="fas fa-credit-card"></i> Card (Stripe)</span><span class="pp-sub">Pay securely online by card</span></button>
         </div>
         <div class="pay-detail" id="pay-detail" aria-live="polite">Send your order on WhatsApp and we confirm payment and delivery with you there.</div>
+        <div class="momo-pay-box" id="mobile-money-box">
+          <div><span class="momo-label" id="mobile-money-label">Send MTN MoMo payment to</span><span class="momo-number" id="mobile-money-number">0775 256 643</span></div>
+          <button type="button" class="momo-copy-btn" id="copy-momo-btn" aria-label="Copy payment number"><i class="fas fa-copy" aria-hidden="true"></i><span>Copy number</span></button>
+        </div>
       </div>
       <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L"><div class="form-hint">For shoes, trousers, suits, shirts, t-shirts, shorts</div></div>
       <div class="form-group"><label>Colour (optional)</label><input type="text" id="customer-color"></div>
@@ -817,6 +826,8 @@ const SHEET_CSV = "https://docs.google.com/spreadsheets/d/1wQVYVhrrL0S0QHQTxndJ9
 const FALLBACK_IMG = "https://images.pexels.com/photos/1666405/pexels-photo-1666405.jpeg";
 const BASE = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
 const WA_NUMBER = "256705127282";
+const MTN_MOMO_NUMBER = "0775 256 643";
+const AIRTEL_MONEY_NUMBER = "0705 127 282";
 const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
 const FEATURED_LIMIT = 8;
 const SHOP_EMAIL = "jumaabu58@gmail.com";
@@ -878,8 +889,8 @@ const DELIVERY_ZONES = [
 
 const PAYMENT_METHODS = {
   whatsapp: { label: "WhatsApp Order", detail: "Send your order on WhatsApp and we confirm payment and delivery with you there." },
-  momo: { label: "MTN MoMo", detail: "MTN MoMo: confirm MoMo details on WhatsApp / pay on dispatch. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation." },
-  airtel: { label: "Airtel Money", detail: "Airtel Money: confirm Airtel Money details on WhatsApp / pay on dispatch. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation." },
+  momo: { label: "MTN MoMo", detail: "MTN MoMo: send your payment to 0775 256 643, then confirm your order on WhatsApp." },
+  airtel: { label: "Airtel Money", detail: "Airtel Money: send your payment to 0705 127 282, then confirm your order on WhatsApp." },
   cod: { label: "Cash on Delivery", detail: "Cash on Delivery: Kampala & Entebbe — pay the rider upon delivery." },
   stripe: { label: "Card (Stripe)", detail: "Card (Stripe): pay securely online with the Pay with Card button. Your delivery zone and fee are recorded with your order." }
 };
@@ -887,6 +898,12 @@ const PAYMENT_METHODS = {
 function getZone(id) {
   return DELIVERY_ZONES.find(function(z) { return z.id === id; }) || null;
 }
+function mobileMoneyNumber(id) {
+  if (id === "momo") return MTN_MOMO_NUMBER;
+  if (id === "airtel") return AIRTEL_MONEY_NUMBER;
+  return "";
+}
+
 function getPayment(id) {
   return PAYMENT_METHODS[id] || PAYMENT_METHODS.whatsapp;
 }
@@ -1628,8 +1645,19 @@ function setPaymentMethod(id, announce) {
   });
   var detail = document.getElementById("pay-detail");
   if (detail) detail.textContent = getPayment(id).detail;
+  var mmBox = document.getElementById("mobile-money-box");
+  var mmNumber = mobileMoneyNumber(id);
+  if (mmBox) {
+    mmBox.classList.toggle("show", !!mmNumber);
+    if (mmNumber) {
+      document.getElementById("mobile-money-label").textContent = "Send " + getPayment(id).label + " payment to";
+      document.getElementById("mobile-money-number").textContent = mmNumber;
+      var cb = document.getElementById("copy-momo-btn");
+      if (cb) cb.setAttribute("aria-label", "Copy " + getPayment(id).label + " number " + mmNumber);
+    }
+  }
   renderOrderSummary();
-  if (announce) showToast("Payment: " + getPayment(id).label);
+  if (announce) showToast(mmNumber ? ("Payment: " + getPayment(id).label + " · send to " + mmNumber) : ("Payment: " + getPayment(id).label));
 }
 
 function setDeliveryZone(id) {
@@ -1726,7 +1754,10 @@ function buildOrderText(name, phone, address, size, color, notes, code) {
   lines.push("*Payment method:* " + pay.label);
   lines.push("");
   if (selectedPayment === "momo" || selectedPayment === "airtel") {
-    lines.push("Please confirm availability and send me the " + pay.label + " payment details.");
+    var mmNum = mobileMoneyNumber(selectedPayment);
+    lines.push("*" + pay.label + " number:* " + mmNum);
+    lines.push("");
+    lines.push("Please confirm availability. I will send the " + pay.label + " payment to " + mmNum + ".");
   } else if (selectedPayment === "cod") {
     lines.push("Please confirm availability and my Cash on Delivery order.");
   } else {
@@ -1812,6 +1843,25 @@ function placeOrderWhatsApp() {
   showToast("Order " + code + " ready · " + getPayment(selectedPayment).label + (doneZone ? (" · " + doneZone.short + " (" + doneZone.feeLabel + ")") : ""));
   window.open(waUrl, "_blank");
   cart = []; updateCartCount();
+}
+
+function copyMomoNumber() {
+  var num = mobileMoneyNumber(selectedPayment);
+  if (!num) return;
+  var label = getPayment(selectedPayment).label;
+  var done = function() { showToast(label + " number " + num + " copied"); };
+  var fallback = function() {
+    var ta = document.createElement("textarea");
+    ta.value = num;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { showToast(label + " number: " + num); }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(num).then(done, fallback);
+  } else fallback();
 }
 
 function copyOrderDetails() {
@@ -1934,6 +1984,8 @@ document.addEventListener("DOMContentLoaded", function() {
     else renderCatalog();
   });
   document.getElementById("copy-order-btn").addEventListener("click", copyOrderDetails);
+  var copyMomoBtn = document.getElementById("copy-momo-btn");
+  if (copyMomoBtn) copyMomoBtn.addEventListener("click", copyMomoNumber);
 
   document.getElementById("pd-add").addEventListener("click", function() {
     if (!currentProduct) return;
