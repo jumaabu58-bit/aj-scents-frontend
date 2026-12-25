@@ -875,6 +875,14 @@ const SITE_SHOES = [
   { id: 9103, name: "Adidas Terrex Gore-Tex — Dark Grey & Silver", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-dark-grey-silver.svg"], description: "Adidas Terrex Gore-Tex in dark grey and silver. Sizes 40–45. Kampala delivery available." },
   { id: 9105, name: "Adidas Terrex Gore-Tex — Light Grey & Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-light-grey-black.svg"], description: "Adidas Terrex Gore-Tex in light grey and black, with black 3-stripes and a black toe cap. Sizes 40–45. Kampala delivery available." },
   { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/nike-metcon-wolf-grey-white.svg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Kampala delivery available." },
+  { id: 9401, name: "Ecco Black Leather High-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/ecco-black-leather-high-top-boot.svg"], description: "Ecco black leather high-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9402, name: "Timberland Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-nubuck-mid-top-boot.svg"], description: "Timberland brown nubuck mid-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9403, name: "Hermes Cream Pebbled Leather Loafer", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/hermes-cream-pebbled-leather-loafer.svg"], description: "Hermes cream pebbled leather loafer with a silver H buckle. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9404, name: "Clarks Gore-Tex Black Leather Casual", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/clarks-gore-tex-black-leather-casual.svg"], description: "Clarks Gore-Tex black leather casual shoe. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9405, name: "Brown Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-pebbled-leather-chukka-boot.svg"], description: "Brown pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9406, name: "Black Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-chukka-boot.svg"], description: "Black pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9407, name: "CAT Black Suede Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-black-suede-mid-top-boot.svg"], description: "CAT black suede mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9408, name: "CAT Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-brown-nubuck-mid-top-boot.svg"], description: "CAT brown nubuck mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
   { id: 9301, name: "Timberland Brown Leather Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-leather-casual-derby.svg"], description: "Timberland brown leather casual derby with a woven cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
   { id: 9302, name: "Black Moc-Toe Casual — Cream Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-moc-toe-casual-cream-sole.svg"], description: "Black moc-toe casual shoe with contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
   { id: 9303, name: "Navy Pebbled Leather Casual Sneaker", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-pebbled-leather-casual-sneaker.svg"], description: "Navy pebbled leather casual sneaker with white contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
@@ -1328,17 +1336,17 @@ function getFilteredProducts() {
     pinned.sort(function(a, b) { return a.id - b.id; });
     list = pinned.concat(rest);
   }
-  // Keep the 6 site sneakers, then the 20 new studio shoes, first inside the Shoes category (Featured and Newest).
+  // Keep the 6 site sneakers, then the 8 new 250k boots, then the 20 studio shoes, first inside the Shoes category (Featured and Newest).
   // A low sheetOrder cannot do this: dated sheet shoes sort ahead of undated items.
   if (currentFilter === "shoes" && currentSort !== "price-asc" && currentSort !== "price-desc") {
     var pinnedShoes = [];
     var restShoes = [];
     list.forEach(function(p) {
-      if (((p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320)) && p.category === "shoes") pinnedShoes.push(p);
+      if (((p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
       else restShoes.push(p);
     });
     // Lead shoe: Adidas Terrex Gore-Tex — Triple Black (9104) first, then the other site shoes by id.
-    var shoeRank = function(p) { return p.id === 9104 ? -1 : p.id; };
+    var shoeRank = function(p) { if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
     pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
     list = pinnedShoes.concat(restShoes);
   }
