@@ -867,6 +867,16 @@ const LOCAL_PRODUCTS = [
   { id: 13, name: "Classic Backpack", category: "bags", price: 185000, images: [BASE + "IMG-20261029-WA0034.jpg"] }
 ];
 
+// Shoes added from the shop photos. No UGX price was given, so these show "Ask on WhatsApp".
+const SITE_SHOES = [
+  { id: 9101, name: "Adidas Terrex Continental — Black & White", category: "shoes", price: null, priceOnRequest: true, images: [BASE + "images/shoes/adidas-terrex-continental-black-white.svg"], description: "Adidas Terrex Continental trail runner in black and white, with white 3-stripes and a Continental outsole. Price on request — ask on WhatsApp. Kampala delivery available." },
+  { id: 9102, name: "Adidas Terrex Gore-Tex — Charcoal & Sand", category: "shoes", price: null, priceOnRequest: true, images: [BASE + "images/shoes/adidas-terrex-goretex-charcoal-sand.svg"], description: "Adidas Terrex Gore-Tex in charcoal and sand, with a charcoal mesh upper, sand midsole and gum Continental outsole. Price on request — ask on WhatsApp. Kampala delivery available." },
+  { id: 9103, name: "Adidas Terrex Gore-Tex — Dark Grey & Silver", category: "shoes", price: null, priceOnRequest: true, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-dark-grey-silver.svg"], description: "Adidas Terrex Gore-Tex in dark grey and silver. Sizes 40–45. Price on request — ask on WhatsApp. Kampala delivery available." },
+  { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: null, priceOnRequest: true, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-triple-black.svg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Price on request — ask on WhatsApp. Kampala delivery available." },
+  { id: 9105, name: "Adidas Terrex Gore-Tex — Light Grey & Black", category: "shoes", price: null, priceOnRequest: true, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-light-grey-black.svg"], description: "Adidas Terrex Gore-Tex in light grey and black, with black 3-stripes and a black toe cap. Sizes 40–45. Price on request — ask on WhatsApp. Kampala delivery available." },
+  { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: null, priceOnRequest: true, images: [BASE + "images/shoes/nike-metcon-wolf-grey-white.svg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Price on request — ask on WhatsApp. Kampala delivery available." }
+];
+
 let products = [];
 let cart = [];
 let lastOrderText = "";
@@ -907,8 +917,29 @@ function mobileMoneyNumber(id) {
 function getPayment(id) {
   return PAYMENT_METHODS[id] || PAYMENT_METHODS.whatsapp;
 }
+
+function hasListedPrice(p) {
+  if (!p || p.priceOnRequest) return false;
+  var n = Number(p.price);
+  return isFinite(n) && n > 0;
+}
+function formatPrice(p) {
+  return hasListedPrice(p) ? ("UGX " + Number(p.price).toLocaleString()) : "Ask on WhatsApp";
+}
+function cartHasUnpriced() {
+  return cart.some(function(item) { return !hasListedPrice(item); });
+}
+function mergeSiteShoes() {
+  SITE_SHOES.forEach(function(p) {
+    var key = String(p.name || "").toLowerCase();
+    if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function cartSubtotal() {
-  return cart.reduce(function(s, i) { return s + i.price * i.quantity; }, 0);
+  return cart.reduce(function(s, i) { return s + (hasListedPrice(i) ? Number(i.price) * i.quantity : 0); }, 0);
 }
 function escapeHtml(s) {
   var amp = String.fromCharCode(38);
@@ -1054,8 +1085,9 @@ function renderProductCard(p) {
     '<img src="' + img + '" alt="' + safeName + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
     '<div class="product-info">' +
       '<div class="category">' + p.category + '</div>' +
-      '<h3>' + p.name + '</h3>' +
-      '<div class="price">UGX ' + Number(p.price).toLocaleString() + '</div>' +
+      '<h3>' + escapeHtml(p.name) + '</h3>' +
+      (p.sizes ? '<div class="category">' + escapeHtml(p.sizes) + '</div>' : '') +
+      '<div class="price">' + formatPrice(p) + '</div>' +
       '<button class="view-btn" data-id="' + p.id + '">View product</button>' +
       '<button class="add-to-cart" data-id="' + p.id + '">Add to bag</button>' +
       '<button class="add-to-bag-link" type="button" data-id="' + p.id + '">Add to bag</button>' +
@@ -1182,6 +1214,7 @@ function renderRecent() {
 
 function priceMatch(p) {
   if (currentPrice === "all") return true;
+  if (!hasListedPrice(p)) return false;
   var parts = currentPrice.split("-");
   var min = parseInt(parts[0], 10), max = parseInt(parts[1], 10);
   return p.price >= min && p.price <= max;
@@ -1199,9 +1232,17 @@ function getFilteredProducts() {
   }
   list = list.slice();
   if (currentSort === "price-asc") {
-    list.sort(function(a, b) { return (Number(a.price) || 0) - (Number(b.price) || 0); });
+    list.sort(function(a, b) {
+      var ap = hasListedPrice(a), bp = hasListedPrice(b);
+      if (ap !== bp) return ap ? -1 : 1;
+      return (Number(a.price) || 0) - (Number(b.price) || 0);
+    });
   } else if (currentSort === "price-desc") {
-    list.sort(function(a, b) { return (Number(b.price) || 0) - (Number(a.price) || 0); });
+    list.sort(function(a, b) {
+      var ap = hasListedPrice(a), bp = hasListedPrice(b);
+      if (ap !== bp) return ap ? -1 : 1;
+      return (Number(b.price) || 0) - (Number(a.price) || 0);
+    });
   } else if (currentSort === "newest") {
     list.sort(function(a, b) {
       var ka = productSortKey(a), kb = productSortKey(b);
@@ -1338,6 +1379,7 @@ async function loadProducts() {
       usedIds[p.id] = true; usedNames[key] = true;
       products.push(p);
     });
+    mergeSiteShoes();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -1349,6 +1391,7 @@ async function loadProducts() {
     LOCAL_PRODUCTS.forEach(function(p) {
       products.push(Object.assign({}, p, { source: "local", sheetOrder: 800000 }));
     });
+    mergeSiteShoes();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -1369,6 +1412,7 @@ async function loadProducts() {
         usedIds[item.id] = true; usedNames[name.toLowerCase()] = true;
         products.push(item);
       });
+      mergeSiteShoes();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
@@ -1401,10 +1445,11 @@ function openProduct(id) {
   });
   document.getElementById("pd-category").textContent = p.category;
   document.getElementById("pd-name").textContent = p.name;
-  document.getElementById("pd-price").textContent = "UGX " + Number(p.price).toLocaleString();
-  document.getElementById("pd-desc").textContent =
+  document.getElementById("pd-price").textContent = formatPrice(p);
+  document.getElementById("pd-desc").textContent = p.description || (
     p.name + " from AJ Scents & More. Category: " + p.category +
-    ". Kampala delivery available. Choose size if needed, then add to cart or order on WhatsApp.";
+    ". Kampala delivery available. Choose size if needed, then add to cart or order on WhatsApp."
+  );
 
   var sizeRow = document.getElementById("pd-size-row");
   var sizeSel = document.getElementById("pd-size");
@@ -1545,19 +1590,21 @@ function renderCartItems() {
   var container = document.getElementById("cart-items");
   if (!cart.length) {
     container.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
-    document.getElementById("cart-total").textContent = "0";
+    var emptyTotal = document.getElementById("cart-total");
+    emptyTotal.parentNode.childNodes[0].nodeValue = "Total: UGX ";
+    emptyTotal.textContent = "0";
     return;
   }
   var total = 0;
   container.innerHTML = "";
   cart.forEach(function(item) {
-    total += item.price * item.quantity;
+    if (hasListedPrice(item)) total += Number(item.price) * item.quantity;
     var div = document.createElement("div");
     div.className = "cart-item";
     div.innerHTML =
       '<img src="' + item.image + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
       '<div class="cart-item-info"><h4>' + item.name + (item.size ? (" · " + item.size) : "") + '</h4>' +
-      '<div class="cart-line-price">UGX ' + Number(item.price).toLocaleString() + ' each · UGX ' + Number(item.price * item.quantity).toLocaleString() + '</div>' +
+      '<div class="cart-line-price">' + (hasListedPrice(item) ? ('UGX ' + Number(item.price).toLocaleString() + ' each · UGX ' + Number(item.price * item.quantity).toLocaleString()) : 'Ask on WhatsApp') + '</div>' +
       '<div class="qty-row"><div class="qty">' +
         '<button type="button" class="qty-minus" data-id="' + item.id + '" data-size="' + (item.size || "") + '" aria-label="Decrease quantity of ' + String(item.name).replace(/"/g, "\x22") + '">−</button>' +
         '<span class="qty-count" aria-live="polite">' + item.quantity + '</span>' +
@@ -1566,7 +1613,17 @@ function renderCartItems() {
       '<button class="remove-btn" data-id="' + item.id + '" data-size="' + (item.size || "") + '">Remove</button></div></div>';
     container.appendChild(div);
   });
-  document.getElementById("cart-total").textContent = total.toLocaleString();
+  var cartTotalEl = document.getElementById("cart-total");
+  if (cartHasUnpriced() && total === 0) {
+    cartTotalEl.parentNode.childNodes[0].nodeValue = "Total: ";
+    cartTotalEl.textContent = "Ask on WhatsApp";
+  } else if (cartHasUnpriced()) {
+    cartTotalEl.parentNode.childNodes[0].nodeValue = "Total: UGX ";
+    cartTotalEl.textContent = total.toLocaleString() + " + items priced on WhatsApp";
+  } else {
+    cartTotalEl.parentNode.childNodes[0].nodeValue = "Total: UGX ";
+    cartTotalEl.textContent = total.toLocaleString();
+  }
   container.querySelectorAll(".remove-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
       removeFromCart(parseInt(this.getAttribute("data-id")), this.getAttribute("data-size") || "");
@@ -1617,20 +1674,22 @@ function renderOrderSummary() {
   if (!box) return;
   var summaryHTML = "", subtotal = 0;
   cart.forEach(function(item) {
-    var lineTotal = item.price * item.quantity;
-    subtotal += lineTotal;
-    summaryHTML += '<div class="sum-row"><span>' + escapeHtml(item.name) + (item.size ? (" (" + escapeHtml(item.size) + ")") : "") + ' × ' + item.quantity + '</span><span>UGX ' + lineTotal.toLocaleString() + '</span></div>';
+    var lineTotal = hasListedPrice(item) ? Number(item.price) * item.quantity : 0;
+    if (hasListedPrice(item)) subtotal += lineTotal;
+    summaryHTML += '<div class="sum-row"><span>' + escapeHtml(item.name) + (item.size ? (" (" + escapeHtml(item.size) + ")") : "") + ' × ' + item.quantity + '</span><span>' + (hasListedPrice(item) ? ('UGX ' + lineTotal.toLocaleString()) : 'Ask on WhatsApp') + '</span></div>';
   });
   var zone = getZone(selectedZone);
-  summaryHTML += '<div class="sum-row" style="margin-top:8px"><span>Subtotal</span><span id="summary-subtotal">UGX ' + subtotal.toLocaleString() + '</span></div>';
+  var unpriced = cartHasUnpriced();
+  var subtotalLabel = unpriced && subtotal === 0 ? "Ask on WhatsApp" : ("UGX " + subtotal.toLocaleString() + (unpriced ? " + items priced on WhatsApp" : ""));
+  summaryHTML += '<div class="sum-row" style="margin-top:8px"><span>Subtotal</span><span id="summary-subtotal">' + subtotalLabel + '</span></div>';
   if (zone) {
     summaryHTML += '<div class="sum-row"><span>Delivery · ' + escapeHtml(zone.short) + '</span><span id="summary-delivery">' + zone.feeLabel + '</span></div>';
-    summaryHTML += '<div class="sum-row sum-total"><span>Estimated total</span><span id="summary-total">UGX ' + (subtotal + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + '</span></div>';
+    summaryHTML += '<div class="sum-row sum-total"><span>Estimated total</span><span id="summary-total">' + (unpriced && subtotal === 0 ? "Ask on WhatsApp" : ("UGX " + (subtotal + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + (unpriced ? " + items priced on WhatsApp" : ""))) + '</span></div>';
     if (zone.plus) summaryHTML += '<span class="sum-note">Upcountry courier fee starts at UGX 20,000; the exact fee for distant towns is confirmed on WhatsApp.</span>';
     else summaryHTML += '<span class="sum-note">Standard guide rate · ' + escapeHtml(zone.timing) + '. Final delivery fee is confirmed on WhatsApp.</span>';
   } else {
     summaryHTML += '<div class="sum-row"><span>Delivery</span><span id="summary-delivery">Select a zone</span></div>';
-    summaryHTML += '<div class="sum-row sum-total"><span>Total (items)</span><span id="summary-total">UGX ' + subtotal.toLocaleString() + '</span></div>';
+    summaryHTML += '<div class="sum-row sum-total"><span>Total (items)</span><span id="summary-total">' + subtotalLabel + '</span></div>';
     summaryHTML += '<span class="sum-note">Choose a delivery zone above to add the guide delivery fee.</span>';
   }
   summaryHTML += '<div class="sum-row" style="margin-top:6px"><span>Payment</span><span id="summary-payment">' + escapeHtml(getPayment(selectedPayment).label) + '</span></div>';
@@ -1684,7 +1743,8 @@ function saveOrderLocal(code, name, phone, address) {
   orders.unshift({
     code: code, name: name, phone: phone, address: address,
     items: cart.map(function(i) { return { name: i.name, qty: i.quantity, size: i.size || "", price: i.price }; }),
-    total: cart.reduce(function(s, i) { return s + i.price * i.quantity; }, 0),
+    total: cartSubtotal(),
+    priceOnRequest: cartHasUnpriced(),
     deliveryZone: selectedZone ? getZone(selectedZone).label : "",
     deliveryFee: selectedZone ? getZone(selectedZone).feeLabel : "",
     paymentMethod: getPayment(selectedPayment).label,
@@ -1716,7 +1776,7 @@ function showTrackResult(order) {
   var idx = steps.indexOf(status);
   if (idx < 0) idx = 0;
   var html = "<p><strong>" + order.code + "</strong> · " + (order.name || "") + "</p>";
-  html += "<p>Total: UGX " + Number(order.total || 0).toLocaleString() + "</p>";
+  html += "<p>Total: " + (order.priceOnRequest && !Number(order.total) ? "Ask on WhatsApp" : ("UGX " + Number(order.total || 0).toLocaleString() + (order.priceOnRequest ? " + items priced on WhatsApp" : ""))) + "</p>";
   html += '<div class="track-steps">';
   steps.forEach(function(s, i) {
     var cls = i < idx ? "done" : (i === idx ? "current" : "");
@@ -1736,20 +1796,21 @@ function buildOrderText(name, phone, address, size, color, notes, code) {
   lines.push("", "*Items:*");
   var total = 0;
   cart.forEach(function(item) {
-    var lineTotal = item.price * item.quantity;
-    total += lineTotal;
-    lines.push("- " + item.name + (item.size ? (" (" + item.size + ")") : "") + " x " + item.quantity + " = UGX " + Number(lineTotal).toLocaleString());
+    var lineTotal = hasListedPrice(item) ? Number(item.price) * item.quantity : 0;
+    if (hasListedPrice(item)) total += lineTotal;
+    lines.push("- " + item.name + (item.size ? (" (" + item.size + ")") : "") + " x " + item.quantity + " = " + (hasListedPrice(item) ? ("UGX " + Number(lineTotal).toLocaleString()) : "Ask on WhatsApp"));
   });
   var zone = getZone(selectedZone);
   var pay = getPayment(selectedPayment);
-  lines.push("", "*Subtotal: UGX " + Number(total).toLocaleString() + "*");
+  var waUnpriced = cartHasUnpriced();
+  lines.push("", "*Subtotal: " + (waUnpriced && total === 0 ? "Ask on WhatsApp" : ("UGX " + Number(total).toLocaleString() + (waUnpriced ? " + items priced on WhatsApp" : ""))) + "*");
   if (zone) {
     lines.push("*Delivery zone:* " + zone.label + " (" + zone.timing + ")");
     lines.push("*Delivery fee:* " + zone.feeLabel + " (guide rate)");
-    lines.push("*Estimated total: UGX " + Number(total + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + "*");
+    lines.push("*Estimated total: " + (waUnpriced && total === 0 ? "Ask on WhatsApp" : ("UGX " + Number(total + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + (waUnpriced ? " + items priced on WhatsApp" : ""))) + "*");
   } else {
     lines.push("*Delivery zone:* Not selected — please confirm my delivery fee");
-    lines.push("*Total: UGX " + Number(total).toLocaleString() + "*");
+    lines.push("*Total: " + (waUnpriced && total === 0 ? "Ask on WhatsApp" : ("UGX " + Number(total).toLocaleString() + (waUnpriced ? " + items priced on WhatsApp" : ""))) + "*");
   }
   lines.push("*Payment method:* " + pay.label);
   lines.push("");
@@ -2002,7 +2063,7 @@ document.addEventListener("DOMContentLoaded", function() {
     var size = document.getElementById("pd-size").value;
     var sizeBit = size ? ("%0ASize: " + encodeURIComponent(size)) : "";
     var msg = "Hello AJ Scents & More,%0A%0AI want to order:%0A*" + encodeURIComponent(currentProduct.name) +
-      "* — UGX " + Number(currentProduct.price).toLocaleString() + sizeBit +
+      "* — " + encodeURIComponent(formatPrice(currentProduct)) + sizeBit +
       "%0A%0AProduct link: " + encodeURIComponent(SITE_URL + "#product-" + currentProduct.id);
     window.open("https://wa.me/" + WA_NUMBER + "?text=" + msg, "_blank");
   });
