@@ -930,6 +930,16 @@ const SITE_SHIRTS = [
   { id: 9220, name: "Tribal Geometric Print Shirt — Wine Burgundy & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/tribal-geometric-burgundy.svg"], description: "Tribal Geometric Print Shirt, Wine Burgundy & Black. UGX 100,000. Kampala delivery available." }
 ];
 
+// Pleated wide-leg tailored trousers added from the shop photos. Each is UGX 100,000.
+const SITE_TROUSERS = [
+  { id: 9501, name: "Pleated Wide-Leg Tailored Trousers — Slate Blue", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-slate-blue.svg"], description: "Pleated Wide-Leg Tailored Trousers, Slate Blue. UGX 100,000. Kampala delivery available." },
+  { id: 9502, name: "Pleated Wide-Leg Tailored Trousers — Crisp White", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-crisp-white.svg"], description: "Pleated Wide-Leg Tailored Trousers, Crisp White. UGX 100,000. Kampala delivery available." },
+  { id: 9503, name: "Pleated Wide-Leg Tailored Trousers — Deep Navy", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-deep-navy.svg"], description: "Pleated Wide-Leg Tailored Trousers, Deep Navy. UGX 100,000. Kampala delivery available." },
+  { id: 9504, name: "Pleated Wide-Leg Tailored Trousers — Charcoal Grey", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-charcoal-grey.svg"], description: "Pleated Wide-Leg Tailored Trousers, Charcoal Grey. UGX 100,000. Kampala delivery available." },
+  { id: 9505, name: "Pleated Wide-Leg Tailored Trousers — Olive Brown", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-olive-brown.svg"], description: "Pleated Wide-Leg Tailored Trousers, Olive Brown. UGX 100,000. Kampala delivery available." },
+  { id: 9506, name: "Pleated Wide-Leg Tailored Trousers — Light Grey", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-light-grey.svg"], description: "Pleated Wide-Leg Tailored Trousers, Light Grey. UGX 100,000. Kampala delivery available." }
+];
+
 let products = [];
 let cart = [];
 let lastOrderText = "";
@@ -993,6 +1003,15 @@ function mergeSiteShirts() {
 
 function mergeSiteShoes() {
   SITE_SHOES.forEach(function(p) {
+    var key = String(p.name || "").toLowerCase();
+    if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
+function mergeSiteTrousers() {
+  SITE_TROUSERS.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
     if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
     if (products.some(function(x) { return x.id === p.id; })) return;
@@ -1350,6 +1369,17 @@ function getFilteredProducts() {
     pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
     list = pinnedShoes.concat(restShoes);
   }
+  // Keep the 6 new pleated wide-leg trousers first inside the Trousers category (Featured and Newest).
+  if (currentFilter === "trousers" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var pinnedTrousers = [];
+    var restTrousers = [];
+    list.forEach(function(p) {
+      if (p.id >= 9501 && p.id <= 9506 && p.category === "trousers") pinnedTrousers.push(p);
+      else restTrousers.push(p);
+    });
+    pinnedTrousers.sort(function(a, b) { return a.id - b.id; });
+    list = pinnedTrousers.concat(restTrousers);
+  }
   // Lead shoe on the default All view (Featured and Newest): Triple Black (9104) first.
   if (currentFilter === "all" && currentSort !== "price-asc" && currentSort !== "price-desc") {
     var leadAll = [];
@@ -1489,6 +1519,7 @@ async function loadProducts() {
     });
     mergeSiteShoes();
     mergeSiteShirts();
+    mergeSiteTrousers();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -1502,6 +1533,7 @@ async function loadProducts() {
     });
     mergeSiteShoes();
     mergeSiteShirts();
+    mergeSiteTrousers();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -1524,6 +1556,7 @@ async function loadProducts() {
       });
       mergeSiteShoes();
     mergeSiteShirts();
+    mergeSiteTrousers();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
