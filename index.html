@@ -1297,6 +1297,18 @@ function getFilteredProducts() {
     pinned.sort(function(a, b) { return a.id - b.id; });
     list = pinned.concat(rest);
   }
+  // Keep the 6 new site shoes first inside the Shoes category (Featured and Newest).
+  // A low sheetOrder cannot do this: dated sheet shoes sort ahead of undated items.
+  if (currentFilter === "shoes" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var pinnedShoes = [];
+    var restShoes = [];
+    list.forEach(function(p) {
+      if (p.id >= 9101 && p.id <= 9106 && p.category === "shoes") pinnedShoes.push(p);
+      else restShoes.push(p);
+    });
+    pinnedShoes.sort(function(a, b) { return a.id - b.id; });
+    list = pinnedShoes.concat(restShoes);
+  }
   return list;
 }
 
