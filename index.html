@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <meta property="og:title" content="AJ Scents & More | Premium Lifestyle">
-<meta property="og:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Order on WhatsApp.">
+<meta property="og:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
 <meta property="og:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/IMG-20261117-WA0178.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_UG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AJ Scents & More | Premium Lifestyle">
-<meta name="twitter:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Order on WhatsApp.">
+<meta name="twitter:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
 <meta name="twitter:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/IMG-20261117-WA0178.jpg">
 <link rel="canonical" href="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -418,6 +418,59 @@ footer a{color:var(--gold-bright)}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ===== Payments, delivery zones, How to Order, sort (upgrade) ===== */
+.sort-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 18px;flex-wrap:wrap}
+.sort-row label{font-size:.86rem;color:var(--charcoal-soft);font-weight:600;letter-spacing:.03em}
+.sort-row select{min-height:44px;padding:8px 36px 8px 14px;border-radius:999px;border:1px solid var(--warm-line);background:#fff;color:var(--charcoal);font:inherit;font-size:.9rem;cursor:pointer}
+.sort-row select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.2)}
+
+.howto-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:26px auto 22px}
+.howto-step{position:relative;background:var(--card-white);border:1px solid var(--warm-line);border-radius:16px;padding:26px 22px 22px;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+.howto-num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--ink-black);color:var(--gold-bright);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:700;border:1px solid rgba(201,164,92,.6);margin-bottom:12px}
+.howto-step h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;color:var(--charcoal);margin-bottom:6px}
+.howto-step p{color:#3b352e;font-size:.94rem}
+.howto-step .howto-icon{position:absolute;top:24px;right:22px;color:var(--gold-deep);font-size:1.2rem;opacity:.85}
+.delivery-guide{max-width:1100px;margin:0 auto;background:var(--card-white);border:1px solid var(--warm-line);border-radius:16px;padding:24px 22px;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+.delivery-guide h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;color:var(--charcoal);margin-bottom:4px}
+.delivery-guide h3 i{color:var(--gold-deep);margin-right:6px}
+.guide-label{display:inline-block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:8px}
+.delivery-guide .guide-note{color:var(--charcoal-soft);font-size:.9rem;margin-bottom:14px}
+.zone-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.zone-table{width:100%;border-collapse:collapse;font-size:.94rem}
+.zone-table th{text-align:left;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal-soft);padding:10px 12px;border-bottom:1px solid var(--gold);background:var(--ivory-2)}
+.zone-table td{padding:12px;border-bottom:1px solid var(--warm-line);color:#3b352e;vertical-align:top}
+.zone-table tr:last-child td{border-bottom:none}
+.zone-table td.zone-fee{font-weight:700;color:var(--charcoal);white-space:nowrap}
+.zone-table td.zone-time{white-space:nowrap;color:var(--gold-deep);font-weight:600}
+.guide-foot{margin-top:12px;font-size:.86rem;color:var(--charcoal-soft)}
+
+.choice-label{display:block;margin-bottom:6px;font-size:.9rem;color:#3b352e}
+.pay-pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid #d9cdbb;background:#fff;color:var(--charcoal);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.pay-pill:hover{border-color:var(--gold)}
+.pay-pill .pp-title{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:7px}
+.pay-pill .pp-title i{color:var(--gold-deep)}
+.pay-pill .pp-sub{font-size:.76rem;color:var(--charcoal-soft);line-height:1.3}
+.pay-pill[aria-checked="true"]{background:var(--ink-black);border-color:var(--ink-black);color:#f6f1e9;box-shadow:0 0 0 2px rgba(201,164,92,.55)}
+.pay-pill[aria-checked="true"] .pp-title i{color:var(--gold-bright)}
+.pay-pill[aria-checked="true"] .pp-sub{color:#cfc6b6}
+.pay-detail{margin-top:8px;font-size:.84rem;color:#3b352e;background:var(--ivory-2);border:1px solid var(--warm-line);border-radius:10px;padding:9px 11px}
+.zone-select{width:100%;padding:10px 12px;border-radius:8px;font:inherit;font-size:.92rem}
+.order-summary .sum-row{display:flex;justify-content:space-between;gap:10px}
+.order-summary .sum-total{margin-top:10px;padding-top:10px;border-top:1px solid var(--warm-line);font-weight:700}
+.order-summary .sum-note{display:block;font-size:.78rem;color:var(--charcoal-soft);margin-top:6px}
+.pay-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+.pay-badges span{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,164,92,.5);border-radius:999px;padding:6px 12px;font-size:.8rem;color:#efe6d4;background:rgba(201,164,92,.08)}
+.pay-badges span i{color:var(--gold-bright)}
+@media(max-width:900px){
+  .howto-steps{grid-template-columns:1fr;gap:12px}
+  .zone-table th,.zone-table td{padding:10px 8px;font-size:.86rem}
+  .zone-table td.zone-time{white-space:normal}
+}
+@media(max-width:420px){
+  .pay-pills{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -430,6 +483,7 @@ footer a{color:var(--gold-bright)}
     </div>
     <div class="nav-links">
       <a href="#categories" id="nav-shop">Shop</a>
+      <a href="#how-to-order">How to order</a>
       <a href="#delivery">Delivery</a>
       <a href="#tracker">Track</a>
       <a href="#about">About</a>
@@ -443,6 +497,7 @@ footer a{color:var(--gold-bright)}
 </header>
 <div class="mobile-nav" id="mobile-nav">
   <a href="#categories" data-nav="shop">Shop</a>
+  <a href="#how-to-order">How to order</a>
   <a href="#delivery">Delivery</a>
   <a href="#tracker">Track order</a>
   <a href="#about">About</a>
@@ -514,14 +569,51 @@ footer a{color:var(--gold-bright)}
     <p class="section-sub" id="catalog-sub">Browse all products or filter by category and price.</p>
     <div class="filters" id="filters"></div>
     <div class="price-filters" id="price-filters"></div>
+    <div class="sort-row">
+      <label for="sort-select">Sort by</label>
+      <select id="sort-select" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="newest">Newest</option>
+      </select>
+    </div>
     <div class="products" id="products"></div>
+  </section>
+
+  <section class="section section-wide" id="how-to-order">
+    <h2>How to Order & Delivery</h2>
+    <p class="section-sub">Order in three simple steps and see our standard delivery guide rates by zone.</p>
+    <div class="howto-steps">
+      <div class="howto-step"><span class="howto-num">1</span><i class="fas fa-bag-shopping howto-icon" aria-hidden="true"></i><h3>Pick your pieces</h3><p>Pick your scents, shoes, bags or suits and add them to your bag.</p></div>
+      <div class="howto-step"><span class="howto-num">2</span><i class="fas fa-map-location-dot howto-icon" aria-hidden="true"></i><h3>Choose zone & payment</h3><p>Choose your Kampala delivery zone and payment method: MTN MoMo, Airtel Money, Cash on Delivery, or Card.</p></div>
+      <div class="howto-step"><span class="howto-num">3</span><i class="fab fa-whatsapp howto-icon" aria-hidden="true"></i><h3>Confirm & receive</h3><p>Confirm in one tap on WhatsApp or pay online — same-day delivery across Kampala and next-day upcountry courier.</p></div>
+    </div>
+    <div class="delivery-guide">
+      <span class="guide-label">Standard guide rates</span>
+      <h3><i class="fas fa-truck"></i> Delivery Fees by Zone</h3>
+      <p class="guide-note">Pick your zone at checkout and the delivery fee is added to your estimated total. Exact courier fees for distant upcountry towns are confirmed on WhatsApp.</p>
+      <div class="zone-table-wrap">
+        <table class="zone-table" id="zone-table">
+          <thead><tr><th scope="col">Zone</th><th scope="col">Delivery fee</th><th scope="col">Timing</th></tr></thead>
+          <tbody>
+            <tr><td>Kampala CBD / City Centre</td><td class="zone-fee">UGX 5,000</td><td class="zone-time">Same-day</td></tr>
+            <tr><td>Greater Kampala (Ntinda, Nakawa, Kololo, Muyenga, Bugolobi, Naalya, Kira, Makindye)</td><td class="zone-fee">UGX 10,000</td><td class="zone-time">Same-day</td></tr>
+            <tr><td>Entebbe / Wakiso / Mukono</td><td class="zone-fee">UGX 15,000</td><td class="zone-time">Same-day / Next-day</td></tr>
+            <tr><td>Upcountry Courier (Gulu, Lira, Mbarara, Jinja, Mbale, Mayuge & nationwide)</td><td class="zone-fee">UGX 20,000+</td><td class="zone-time">Confirmed on WhatsApp</td></tr>
+            <tr><td>Store Pickup / Meet-up in Kampala CBD</td><td class="zone-fee">Free</td><td class="zone-time">By arrangement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guide-foot">Guide rates only. Mobile Money payment details (MTN MoMo / Airtel Money) are confirmed right away via WhatsApp on order confirmation.</p>
+    </div>
   </section>
 
   <section class="section section-wide" id="delivery">
     <h2>Delivery</h2>
     <div class="info-grid" style="max-width:1100px;margin:0 auto">
       <div class="info-card"><h3><i class="fas fa-truck"></i> Kampala Delivery</h3><ul><li>We deliver within Kampala and nearby areas</li><li>Usual delivery: same day or next day</li><li>Delivery fee depends on your location</li><li>Fee is confirmed on WhatsApp before dispatch</li></ul></div>
-      <div class="info-card"><h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3><ul><li>Order on WhatsApp (recommended)</li><li>Card payment (Stripe)</li><li>Cash on delivery (where available)</li><li>Mobile money can be arranged on WhatsApp</li></ul></div>
+      <div class="info-card"><h3><i class="fas fa-money-bill-wave"></i> Payment Options</h3><ul><li>Order on WhatsApp (recommended)</li><li>MTN MoMo — details confirmed on WhatsApp</li><li>Airtel Money — details confirmed on WhatsApp</li><li>Cash on Delivery (Kampala & Entebbe)</li><li>Card payment (Stripe)</li></ul></div>
       <div class="info-card"><h3><i class="fas fa-shield-alt"></i> Simple Policy</h3><ul><li>Confirm product availability before payment</li><li>Check your order on delivery</li><li>Damaged or wrong item: contact us same day</li><li>Final details always confirmed on WhatsApp</li></ul></div>
     </div>
   </section>
@@ -616,11 +708,33 @@ footer a{color:var(--gold-bright)}
   <div class="checkout-box">
     <div id="checkout-form-view">
       <h2>Checkout</h2>
-      <div class="checkout-note">Delivery fee is confirmed on WhatsApp. Include size/colour for clothes and shoes.</div>
+      <div class="checkout-note">Choose your delivery zone to see the guide delivery fee in your total. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation. Include size/colour for clothes and shoes.</div>
       <div class="form-group"><label for="customer-name">Full Name *</label><input type="text" id="customer-name" autocomplete="name"><div class="field-error" id="err-customer-name">Please enter your full name.</div></div>
       <div class="form-group"><label for="customer-phone">Phone Number *</label><input type="tel" id="customer-phone" autocomplete="tel"><div class="field-error" id="err-customer-phone">Please enter your phone number.</div></div>
       <div class="form-group"><label>Email (for receipt)</label><input type="email" id="customer-email" placeholder="optional — receipt sent here"><div class="form-hint">If empty, receipt goes to the shop email</div></div>
       <div class="form-group"><label for="customer-address">Delivery Address *</label><textarea id="customer-address" autocomplete="street-address"></textarea><div class="field-error" id="err-customer-address">Please enter your delivery address.</div></div>
+      <div class="form-group"><label for="delivery-zone">Delivery zone</label>
+        <select id="delivery-zone" class="zone-select">
+          <option value="">Select your delivery zone</option>
+          <option value="cbd">Kampala CBD / City Centre — UGX 5,000 (Same-day)</option>
+          <option value="greater">Greater Kampala (Ntinda, Nakawa, Kololo…) — UGX 10,000 (Same-day)</option>
+          <option value="entebbe">Entebbe / Wakiso / Mukono — UGX 15,000 (Same-day / Next-day)</option>
+          <option value="upcountry">Upcountry Courier (nationwide) — UGX 20,000+ (confirmed on WhatsApp)</option>
+          <option value="pickup">Store Pickup / Meet-up in Kampala CBD — Free</option>
+        </select>
+        <div class="form-hint">Standard guide rates. Exact courier fees for distant upcountry towns are confirmed on WhatsApp.</div>
+      </div>
+      <div class="form-group">
+        <span class="choice-label" id="pay-method-label">Payment method</span>
+        <div class="pay-pills" id="pay-pills" role="radiogroup" aria-labelledby="pay-method-label">
+          <button type="button" class="pay-pill" role="radio" aria-checked="true" data-pay="whatsapp"><span class="pp-title"><i class="fab fa-whatsapp"></i> WhatsApp Order</span><span class="pp-sub">Confirm payment on WhatsApp</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="momo"><span class="pp-title"><i class="fas fa-mobile-screen"></i> MTN MoMo</span><span class="pp-sub">Confirm MoMo details on WhatsApp / pay on dispatch</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="airtel"><span class="pp-title"><i class="fas fa-mobile-screen"></i> Airtel Money</span><span class="pp-sub">Confirm Airtel Money details on WhatsApp / pay on dispatch</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="cod"><span class="pp-title"><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span><span class="pp-sub">Kampala & Entebbe — pay the rider upon delivery</span></button>
+          <button type="button" class="pay-pill" role="radio" aria-checked="false" data-pay="stripe"><span class="pp-title"><i class="fas fa-credit-card"></i> Card (Stripe)</span><span class="pp-sub">Pay securely online by card</span></button>
+        </div>
+        <div class="pay-detail" id="pay-detail" aria-live="polite">Send your order on WhatsApp and we confirm payment and delivery with you there.</div>
+      </div>
       <div class="form-group"><label>Size (optional)</label><input type="text" id="customer-size" placeholder="e.g. 42, M, L"><div class="form-hint">For shoes, trousers, suits, shirts, t-shirts, shorts</div></div>
       <div class="form-group"><label>Colour (optional)</label><input type="text" id="customer-color"></div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="customer-notes"></textarea></div>
@@ -681,6 +795,13 @@ footer a{color:var(--gold-bright)}
 <a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 <footer>
   <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
+  <div class="pay-badges" aria-label="Accepted payment methods">
+    <span><i class="fas fa-mobile-screen"></i> MTN MoMo</span>
+    <span><i class="fas fa-mobile-screen"></i> Airtel Money</span>
+    <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+    <span><i class="fas fa-credit-card"></i> Card (Stripe)</span>
+    <span><i class="fab fa-whatsapp"></i> WhatsApp Order</span>
+  </div>
   <p style="margin-top:10px">
     <a href="https://wa.me/256705127282" target="_blank" rel="noopener">WhatsApp</a> •
     <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a> •
@@ -743,6 +864,38 @@ let currentProduct = null;
 let currentFilter = "all";
 let currentPrice = "all";
 let searchQuery = "";
+let currentSort = "featured";
+let selectedZone = "";
+let selectedPayment = "whatsapp";
+
+const DELIVERY_ZONES = [
+  { id: "cbd", label: "Kampala CBD / City Centre", short: "Kampala CBD / City Centre", fee: 5000, feeLabel: "UGX 5,000", timing: "Same-day", plus: false },
+  { id: "greater", label: "Greater Kampala (Ntinda, Nakawa, Kololo, Muyenga, Bugolobi, Naalya, Kira, Makindye)", short: "Greater Kampala", fee: 10000, feeLabel: "UGX 10,000", timing: "Same-day", plus: false },
+  { id: "entebbe", label: "Entebbe / Wakiso / Mukono", short: "Entebbe / Wakiso / Mukono", fee: 15000, feeLabel: "UGX 15,000", timing: "Same-day / Next-day", plus: false },
+  { id: "upcountry", label: "Upcountry Courier (Gulu, Lira, Mbarara, Jinja, Mbale, Mayuge & nationwide)", short: "Upcountry Courier", fee: 20000, feeLabel: "UGX 20,000+", timing: "Confirmed on WhatsApp", plus: true },
+  { id: "pickup", label: "Store Pickup / Meet-up in Kampala CBD", short: "Store Pickup / Meet-up", fee: 0, feeLabel: "Free", timing: "By arrangement", plus: false }
+];
+
+const PAYMENT_METHODS = {
+  whatsapp: { label: "WhatsApp Order", detail: "Send your order on WhatsApp and we confirm payment and delivery with you there." },
+  momo: { label: "MTN MoMo", detail: "MTN MoMo: confirm MoMo details on WhatsApp / pay on dispatch. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation." },
+  airtel: { label: "Airtel Money", detail: "Airtel Money: confirm Airtel Money details on WhatsApp / pay on dispatch. Mobile Money payment details are confirmed right away via WhatsApp on order confirmation." },
+  cod: { label: "Cash on Delivery", detail: "Cash on Delivery: Kampala & Entebbe — pay the rider upon delivery." },
+  stripe: { label: "Card (Stripe)", detail: "Card (Stripe): pay securely online with the Pay with Card button. Your delivery zone and fee are recorded with your order." }
+};
+
+function getZone(id) {
+  return DELIVERY_ZONES.find(function(z) { return z.id === id; }) || null;
+}
+function getPayment(id) {
+  return PAYMENT_METHODS[id] || PAYMENT_METHODS.whatsapp;
+}
+function cartSubtotal() {
+  return cart.reduce(function(s, i) { return s + i.price * i.quantity; }, 0);
+}
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&").replace(/</g, "<").replace(/>/g, ">").replace(/"/g, """);
+}
 
 function setStatus(msg) {
   var el = document.getElementById("load-status");
@@ -1024,6 +1177,20 @@ function getFilteredProducts() {
     var q = searchQuery.toLowerCase();
     list = list.filter(function(p) {
       return (p.name || "").toLowerCase().indexOf(q) >= 0 || (p.category || "").toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  list = list.slice();
+  if (currentSort === "price-asc") {
+    list.sort(function(a, b) { return (Number(a.price) || 0) - (Number(b.price) || 0); });
+  } else if (currentSort === "price-desc") {
+    list.sort(function(a, b) { return (Number(b.price) || 0) - (Number(a.price) || 0); });
+  } else if (currentSort === "newest") {
+    list.sort(function(a, b) {
+      var ka = productSortKey(a), kb = productSortKey(b);
+      if (ka.ts || kb.ts) { if (ka.ts !== kb.ts) return kb.ts - ka.ts; }
+      if (ka.order !== kb.order) return ka.order - kb.order;
+      if (ka.source !== kb.source) return ka.source - kb.source;
+      return 0;
     });
   }
   return list;
@@ -1419,14 +1586,7 @@ function closeCart() {
 }
 function openCheckout() {
   if (!cart.length) { showToast("Your bag is empty"); return; }
-  var summaryHTML = "", total = 0;
-  cart.forEach(function(item) {
-    var lineTotal = item.price * item.quantity;
-    total += lineTotal;
-    summaryHTML += '<div><span>' + item.name + (item.size ? (" (" + item.size + ")") : "") + ' × ' + item.quantity + '</span><span>UGX ' + lineTotal.toLocaleString() + '</span></div>';
-  });
-  summaryHTML += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #333;font-weight:700"><span>Total</span><span>UGX ' + total.toLocaleString() + '</span></div>';
-  document.getElementById("order-summary").innerHTML = summaryHTML;
+  renderOrderSummary();
   document.getElementById("checkout-form-view").style.display = "block";
   document.getElementById("success-message").style.display = "none";
   setCheckoutError("");
@@ -1434,6 +1594,52 @@ function openCheckout() {
   document.getElementById("checkout-modal").classList.add("open");
   closeCart();
 }
+function renderOrderSummary() {
+  var box = document.getElementById("order-summary");
+  if (!box) return;
+  var summaryHTML = "", subtotal = 0;
+  cart.forEach(function(item) {
+    var lineTotal = item.price * item.quantity;
+    subtotal += lineTotal;
+    summaryHTML += '<div class="sum-row"><span>' + escapeHtml(item.name) + (item.size ? (" (" + escapeHtml(item.size) + ")") : "") + ' × ' + item.quantity + '</span><span>UGX ' + lineTotal.toLocaleString() + '</span></div>';
+  });
+  var zone = getZone(selectedZone);
+  summaryHTML += '<div class="sum-row" style="margin-top:8px"><span>Subtotal</span><span id="summary-subtotal">UGX ' + subtotal.toLocaleString() + '</span></div>';
+  if (zone) {
+    summaryHTML += '<div class="sum-row"><span>Delivery · ' + escapeHtml(zone.short) + '</span><span id="summary-delivery">' + zone.feeLabel + '</span></div>';
+    summaryHTML += '<div class="sum-row sum-total"><span>Estimated total</span><span id="summary-total">UGX ' + (subtotal + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + '</span></div>';
+    if (zone.plus) summaryHTML += '<span class="sum-note">Upcountry courier fee starts at UGX 20,000; the exact fee for distant towns is confirmed on WhatsApp.</span>';
+    else summaryHTML += '<span class="sum-note">Standard guide rate · ' + escapeHtml(zone.timing) + '. Final delivery fee is confirmed on WhatsApp.</span>';
+  } else {
+    summaryHTML += '<div class="sum-row"><span>Delivery</span><span id="summary-delivery">Select a zone</span></div>';
+    summaryHTML += '<div class="sum-row sum-total"><span>Total (items)</span><span id="summary-total">UGX ' + subtotal.toLocaleString() + '</span></div>';
+    summaryHTML += '<span class="sum-note">Choose a delivery zone above to add the guide delivery fee.</span>';
+  }
+  summaryHTML += '<div class="sum-row" style="margin-top:6px"><span>Payment</span><span id="summary-payment">' + escapeHtml(getPayment(selectedPayment).label) + '</span></div>';
+  box.innerHTML = summaryHTML;
+}
+
+function setPaymentMethod(id, announce) {
+  if (!PAYMENT_METHODS[id]) return;
+  selectedPayment = id;
+  document.querySelectorAll("#pay-pills .pay-pill").forEach(function(btn) {
+    btn.setAttribute("aria-checked", btn.getAttribute("data-pay") === id ? "true" : "false");
+  });
+  var detail = document.getElementById("pay-detail");
+  if (detail) detail.textContent = getPayment(id).detail;
+  renderOrderSummary();
+  if (announce) showToast("Payment: " + getPayment(id).label);
+}
+
+function setDeliveryZone(id) {
+  selectedZone = getZone(id) ? id : "";
+  var sel = document.getElementById("delivery-zone");
+  if (sel && sel.value !== selectedZone) sel.value = selectedZone;
+  renderOrderSummary();
+  var zone = getZone(selectedZone);
+  if (zone) showToast("Delivery: " + zone.short + " · " + zone.feeLabel);
+}
+
 function closeCheckout() { document.getElementById("checkout-modal").classList.remove("open"); }
 
 function makeOrderCode() {
@@ -1450,6 +1656,9 @@ function saveOrderLocal(code, name, phone, address) {
     code: code, name: name, phone: phone, address: address,
     items: cart.map(function(i) { return { name: i.name, qty: i.quantity, size: i.size || "", price: i.price }; }),
     total: cart.reduce(function(s, i) { return s + i.price * i.quantity; }, 0),
+    deliveryZone: selectedZone ? getZone(selectedZone).label : "",
+    deliveryFee: selectedZone ? getZone(selectedZone).feeLabel : "",
+    paymentMethod: getPayment(selectedPayment).label,
     status: "received",
     createdAt: new Date().toISOString()
   });
@@ -1502,7 +1711,26 @@ function buildOrderText(name, phone, address, size, color, notes, code) {
     total += lineTotal;
     lines.push("- " + item.name + (item.size ? (" (" + item.size + ")") : "") + " x " + item.quantity + " = UGX " + Number(lineTotal).toLocaleString());
   });
-  lines.push("", "*Total: UGX " + Number(total).toLocaleString() + "*", "", "Please confirm availability, delivery fee, and my order.");
+  var zone = getZone(selectedZone);
+  var pay = getPayment(selectedPayment);
+  lines.push("", "*Subtotal: UGX " + Number(total).toLocaleString() + "*");
+  if (zone) {
+    lines.push("*Delivery zone:* " + zone.label + " (" + zone.timing + ")");
+    lines.push("*Delivery fee:* " + zone.feeLabel + " (guide rate)");
+    lines.push("*Estimated total: UGX " + Number(total + zone.fee).toLocaleString() + (zone.plus ? "+" : "") + "*");
+  } else {
+    lines.push("*Delivery zone:* Not selected — please confirm my delivery fee");
+    lines.push("*Total: UGX " + Number(total).toLocaleString() + "*");
+  }
+  lines.push("*Payment method:* " + pay.label);
+  lines.push("");
+  if (selectedPayment === "momo" || selectedPayment === "airtel") {
+    lines.push("Please confirm availability and send me the " + pay.label + " payment details.");
+  } else if (selectedPayment === "cod") {
+    lines.push("Please confirm availability and my Cash on Delivery order.");
+  } else {
+    lines.push("Please confirm availability, delivery fee, and my order.");
+  }
   return lines.join("\n");
 }
 
@@ -1512,9 +1740,12 @@ async function placeOrderStripe() {
   var address = document.getElementById("customer-address").value.trim();
   var email = (document.getElementById("customer-email") && document.getElementById("customer-email").value.trim()) || SHOP_EMAIL;
   if (!validateCheckoutFields()) return;
+  if (selectedPayment !== "stripe") setPaymentMethod("stripe", false);
   var code = makeOrderCode();
   saveOrderLocal(code, name, phone, address);
   lastOrderCode = code;
+  var stripeZone = getZone(selectedZone);
+  showToast("Order " + code + " · Card (Stripe)" + (stripeZone ? (" · " + stripeZone.short) : ""));
   var btn = document.getElementById("place-order-btn");
   btn.disabled = true;
   btn.innerHTML = "<span>Waking server...</span>";
@@ -1576,6 +1807,8 @@ function placeOrderWhatsApp() {
   document.getElementById("feedback-wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hello AJ Scents, feedback for order " + code + ":\n");
   document.getElementById("checkout-form-view").style.display = "none";
   document.getElementById("success-message").style.display = "block";
+  var doneZone = getZone(selectedZone);
+  showToast("Order " + code + " ready · " + getPayment(selectedPayment).label + (doneZone ? (" · " + doneZone.short + " (" + doneZone.feeLabel + ")") : ""));
   window.open(waUrl, "_blank");
   cart = []; updateCartCount();
 }
@@ -1688,6 +1921,17 @@ document.addEventListener("DOMContentLoaded", function() {
   document.getElementById("close-success-btn").addEventListener("click", closeCheckout);
   document.getElementById("place-order-btn").addEventListener("click", placeOrderStripe);
   document.getElementById("whatsapp-order-btn").addEventListener("click", placeOrderWhatsApp);
+  var zoneSel = document.getElementById("delivery-zone");
+  if (zoneSel) zoneSel.addEventListener("change", function() { setDeliveryZone(this.value); });
+  document.querySelectorAll("#pay-pills .pay-pill").forEach(function(btn) {
+    btn.addEventListener("click", function() { setPaymentMethod(this.getAttribute("data-pay"), true); });
+  });
+  var sortSel = document.getElementById("sort-select");
+  if (sortSel) sortSel.addEventListener("change", function() {
+    currentSort = this.value || "featured";
+    if (document.getElementById("catalog-section").style.display !== "block") openCatalog(currentFilter || "all");
+    else renderCatalog();
+  });
   document.getElementById("copy-order-btn").addEventListener("click", copyOrderDetails);
 
   document.getElementById("pd-add").addEventListener("click", function() {
