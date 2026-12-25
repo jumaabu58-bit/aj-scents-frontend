@@ -877,6 +877,31 @@ const SITE_SHOES = [
   { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/nike-metcon-wolf-grey-white.svg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Kampala delivery available." }
 ];
 
+
+// Shirts added from the shop photos. Each is UGX 100,000.
+const SITE_SHIRTS = [
+  { id: 9201, name: "Tropical Palm Resort Shirt — Yellow & Purple", category: "shirts", price: 100000, images: [BASE + "images/shirts/palm-print-yellow-purple.svg"], description: "Tropical Palm Resort Shirt, Yellow & Purple. UGX 100,000. Kampala delivery available." },
+  { id: 9202, name: "Split Abstract Print Shirt — Black & Multicolor", category: "shirts", price: 100000, images: [BASE + "images/shirts/split-abstract-black-multi.svg"], description: "Split Abstract Print Shirt, Black & Multicolor. UGX 100,000. Kampala delivery available." },
+  { id: 9203, name: "Lime Abstract Brushstroke Shirt — Neon Green & Coral", category: "shirts", price: 100000, images: [BASE + "images/shirts/lime-abstract-brushstroke.svg"], description: "Lime Abstract Brushstroke Shirt, Neon Green & Coral. UGX 100,000. Kampala delivery available." },
+  { id: 9204, name: "Tropical Palm Resort Shirt — Yellow & Cream", category: "shirts", price: 100000, images: [BASE + "images/shirts/palm-print-yellow-cream.svg"], description: "Tropical Palm Resort Shirt, Yellow & Cream. UGX 100,000. Kampala delivery available." },
+  { id: 9205, name: "Geometric Plaid Print Shirt — Cobalt Blue & Red", category: "shirts", price: 100000, images: [BASE + "images/shirts/geometric-plaid-cobalt-red.svg"], description: "Geometric Plaid Print Shirt, Cobalt Blue & Red. UGX 100,000. Kampala delivery available." },
+  { id: 9206, name: "Paisley Patchwork Resort Shirt — Royal Blue & Lime", category: "shirts", price: 100000, images: [BASE + "images/shirts/paisley-patchwork-blue-lime.svg"], description: "Paisley Patchwork Resort Shirt, Royal Blue & Lime. UGX 100,000. Kampala delivery available." },
+  { id: 9207, name: "Gold Chain Stripe Shirt — Red, Black & Emerald", category: "shirts", price: 100000, images: [BASE + "images/shirts/gold-chain-stripe-red-black.svg"], description: "Gold Chain Stripe Shirt, Red, Black & Emerald. UGX 100,000. Kampala delivery available." },
+  { id: 9208, name: "Monochrome Snakeskin Print Shirt — Black & Silver", category: "shirts", price: 100000, images: [BASE + "images/shirts/monochrome-snakeskin-grey.svg"], description: "Monochrome Snakeskin Print Shirt, Black & Silver. UGX 100,000. Kampala delivery available." },
+  { id: 9209, name: "Tribal Geometric Print Shirt — Olive Green & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/tribal-geometric-olive.svg"], description: "Tribal Geometric Print Shirt, Olive Green & Black. UGX 100,000. Kampala delivery available." },
+  { id: 9210, name: "Vintage Bandana Print Shirt — Burgundy & White", category: "shirts", price: 100000, images: [BASE + "images/shirts/vintage-bandana-burgundy.svg"], description: "Vintage Bandana Print Shirt, Burgundy & White. UGX 100,000. Kampala delivery available." },
+  { id: 9211, name: "Paisley Patchwork Resort Shirt — Royal Blue & Coral", category: "shirts", price: 100000, images: [BASE + "images/shirts/paisley-patchwork-blue-coral.svg"], description: "Paisley Patchwork Resort Shirt, Royal Blue & Coral. UGX 100,000. Kampala delivery available." },
+  { id: 9212, name: "Dotted Botanical Print Shirt — Black & White", category: "shirts", price: 100000, images: [BASE + "images/shirts/dotted-botanical-black-white.svg"], description: "Dotted Botanical Print Shirt, Black & White. UGX 100,000. Kampala delivery available." },
+  { id: 9213, name: "Boho Paisley Patchwork Shirt — Gold & Royal Blue", category: "shirts", price: 100000, images: [BASE + "images/shirts/boho-paisley-gold-blue.svg"], description: "Boho Paisley Patchwork Shirt, Gold & Royal Blue. UGX 100,000. Kampala delivery available." },
+  { id: 9214, name: "Gold Chain Stripe Shirt — Emerald, Red & White", category: "shirts", price: 100000, images: [BASE + "images/shirts/gold-chain-stripe-emerald-white.svg"], description: "Gold Chain Stripe Shirt, Emerald, Red & White. UGX 100,000. Kampala delivery available." },
+  { id: 9215, name: "Abstract Ink Brush Print Shirt — Black & White", category: "shirts", price: 100000, images: [BASE + "images/shirts/abstract-ink-black-white.svg"], description: "Abstract Ink Brush Print Shirt, Black & White. UGX 100,000. Kampala delivery available." },
+  { id: 9216, name: "Wide Vertical Stripe Shirt — Champagne Tan & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/wide-stripe-champagne-black.svg"], description: "Wide Vertical Stripe Shirt, Champagne Tan & Black. UGX 100,000. Kampala delivery available." },
+  { id: 9217, name: "Botanical Floral Print Shirt — Sage Green & Crimson", category: "shirts", price: 100000, images: [BASE + "images/shirts/botanical-floral-sage-red.svg"], description: "Botanical Floral Print Shirt, Sage Green & Crimson. UGX 100,000. Kampala delivery available." },
+  { id: 9218, name: "Minimalist Geometric Line Shirt — Olive Green & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/minimalist-geometric-olive.svg"], description: "Minimalist Geometric Line Shirt, Olive Green & Black. UGX 100,000. Kampala delivery available." },
+  { id: 9219, name: "Tribal Geometric Print Shirt — Sand Tan & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/tribal-geometric-sand-tan.svg"], description: "Tribal Geometric Print Shirt, Sand Tan & Black. UGX 100,000. Kampala delivery available." },
+  { id: 9220, name: "Tribal Geometric Print Shirt — Wine Burgundy & Black", category: "shirts", price: 100000, images: [BASE + "images/shirts/tribal-geometric-burgundy.svg"], description: "Tribal Geometric Print Shirt, Wine Burgundy & Black. UGX 100,000. Kampala delivery available." }
+];
+
 let products = [];
 let cart = [];
 let lastOrderText = "";
@@ -929,6 +954,15 @@ function formatPrice(p) {
 function cartHasUnpriced() {
   return cart.some(function(item) { return !hasListedPrice(item); });
 }
+function mergeSiteShirts() {
+  SITE_SHIRTS.forEach(function(p) {
+    var key = String(p.name || "").toLowerCase();
+    if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteShoes() {
   SITE_SHOES.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
@@ -1380,6 +1414,7 @@ async function loadProducts() {
       products.push(p);
     });
     mergeSiteShoes();
+    mergeSiteShirts();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -1392,6 +1427,7 @@ async function loadProducts() {
       products.push(Object.assign({}, p, { source: "local", sheetOrder: 800000 }));
     });
     mergeSiteShoes();
+    mergeSiteShirts();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -1413,6 +1449,7 @@ async function loadProducts() {
         products.push(item);
       });
       mergeSiteShoes();
+    mergeSiteShirts();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
