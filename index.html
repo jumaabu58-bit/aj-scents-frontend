@@ -537,6 +537,24 @@ footer a{color:var(--gold-bright)}
   .whatsapp-btn{bottom:calc(82px + env(safe-area-inset-bottom, 0px)) !important}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
 }
+
+/* Electronics — Coming Soon / Pre-Order */
+.rail-card-electronics img{object-fit:contain;background:#fff;opacity:1}
+.rail-soon{display:inline-block;font-style:normal;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#1a1408;background:linear-gradient(135deg,#f1d99a,#c9a45c);padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;font-family:Inter,sans-serif}
+.electronics-banner{max-width:1100px;margin:6px auto 26px;padding:26px 26px 24px;border-radius:18px;background:linear-gradient(135deg,#0d0d0d 0%,#1a1712 60%,#0d0d0d 100%);border:1px solid rgba(201,164,92,.55);box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;color:#efe8dc}
+.electronics-banner .eb-badge{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#e2c27a;border:1px solid rgba(226,194,122,.6);border-radius:999px;padding:5px 14px;margin-bottom:12px;font-family:Inter,sans-serif}
+.electronics-banner h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:600;margin:0 0 10px;color:#f1d99a}
+.electronics-banner p{margin:0 auto 14px;max-width:760px;line-height:1.6;font-size:.98rem}
+.electronics-banner .eb-pay{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.electronics-banner .eb-pay span{border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:7px 14px;font-size:.88rem;background:rgba(255,255,255,.03)}
+.electronics-banner .eb-pay strong{color:#f1d99a;font-weight:600}
+.product-card.electronics-card img{object-fit:contain;background:#fff}
+.elec-badge{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#1a1408;background:linear-gradient(135deg,#f1d99a,#c9a45c);padding:4px 10px;border-radius:999px;margin:8px 0 2px;font-weight:600;font-family:Inter,sans-serif}
+.elec-deposit{font-size:.86rem;color:#8a6a2f;font-weight:600;margin:-6px 0 10px}
+.elec-reserve{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:#25D366;color:#fff!important;border:none;border-radius:10px;padding:11px 12px;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer}
+.elec-reserve:hover{filter:brightness(1.06)}
+.elec-note{font-size:.74rem;opacity:.7;margin-top:8px}
+@media (max-width:640px){.electronics-banner{padding:20px 16px}.electronics-banner h3{font-size:1.55rem}}
 </style>
 
 <style id="aj-pwa-install-style">
@@ -638,6 +656,10 @@ footer a{color:var(--gold-bright)}
       <img id="rail-img-trousers" src="images/trousers/pleated-wide-leg-tailored-trousers-slate-blue.svg" alt="Trousers" loading="lazy">
       <span>Trousers</span>
     </button>
+    <button class="rail-card rail-card-electronics" type="button" data-rail-cat="electronics" id="rail-electronics">
+      <img id="rail-img-electronics" src="images/electronics/iphone-17.svg" alt="Electronics" loading="lazy">
+      <span>Electronics <em class="rail-soon">Coming Soon</em></span>
+    </button>
   </section>
 
   <section class="section" id="categories">
@@ -677,6 +699,7 @@ footer a{color:var(--gold-bright)}
         <option value="newest">Newest</option>
       </select>
     </div>
+    <div id="electronics-banner" class="electronics-banner" style="display:none"></div>
     <div class="products" id="products"></div>
   </section>
 
@@ -965,7 +988,8 @@ const CATEGORY_META = [
   { id: "shirts", label: "Shirts", icon: "fa-shirt" },
   { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
   { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
-  { id: "watches", label: "Watches", icon: "fa-clock" }
+  { id: "watches", label: "Watches", icon: "fa-clock" },
+  { id: "electronics", label: "Electronics", icon: "fa-mobile-screen-button" }
 ];
 
 const PRICE_FILTERS = [
@@ -1107,6 +1131,28 @@ function formatPrice(p) {
 function cartHasUnpriced() {
   return cart.some(function(item) { return !hasListedPrice(item); });
 }
+const SITE_ELECTRONICS = [
+  { id: 9601, name: "iPhone 18", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: null, deposit: null, images: [BASE + "images/electronics/iphone-18.svg"], note: "Apple has released the iPhone 18 Pro (Sept 2026); the base iPhone 18 is expected in 2027. Image shows the iPhone 18 Pro." },
+  { id: 9602, name: "iPhone 17", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 3350000, deposit: 837500, images: [BASE + "images/electronics/iphone-17.svg"], note: "" },
+  { id: 9603, name: "Samsung Galaxy S23", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1760000, deposit: 440000, images: [BASE + "images/electronics/galaxy-s23.svg"], note: "" },
+  { id: 9604, name: "Samsung Galaxy A17", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a17.svg"], note: "" },
+  { id: 9605, name: "Samsung Galaxy A16", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a16.svg"], note: "" },
+  { id: 9606, name: "Samsung Galaxy A15", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 650000, deposit: 162500, images: [BASE + "images/electronics/galaxy-a15.svg"], note: "" },
+  { id: 9607, name: "Samsung Galaxy A9 (2018)", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 550000, deposit: 137500, images: [BASE + "images/electronics/galaxy-a9.svg"], note: "" },
+  { id: 9608, name: "Samsung Galaxy S7", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s7.svg"], note: "" },
+  { id: 9609, name: "Samsung Galaxy S6", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s6.svg"], note: "" },
+  { id: 9610, name: "Tecno Spark 40", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 425000, deposit: 106500, images: [BASE + "images/electronics/tecno-spark-40.svg"], note: "" },
+  { id: 9611, name: "Infinix Note 60", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1020000, deposit: 255000, images: [BASE + "images/electronics/infinix-note-60.svg"], note: "" },
+  { id: 9612, name: "Xiaomi Redmi Note 14", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 549000, deposit: 137500, images: [BASE + "images/electronics/redmi-note-14.svg"], note: "" }
+];
+
+function mergeSiteElectronics() {
+  SITE_ELECTRONICS.forEach(function(p) {
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteShirts() {
   SITE_SHIRTS.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
@@ -1174,6 +1220,7 @@ function normalizeCategory(cat) {
   if (cat.indexOf("shirt") >= 0) return "shirts";
   if (cat.indexOf("short") >= 0) return "shorts";
   if (cat.indexOf("watch") >= 0) return "watches";
+  if (cat.indexOf("electronic") >= 0 || cat.indexOf("phone") >= 0) return "electronics";
   return cat || "perfume";
 }
 
@@ -1272,7 +1319,43 @@ function mainImage(p) {
   return (p.images && p.images[0]) || FALLBACK_IMG;
 }
 
+function electronicsWaLink(p) {
+  var msg;
+  if (p.preorderPrice) {
+    msg = "Hello AJ Scents & More, I would like to reserve the " + p.name + " with a 25% deposit of UGX " + Number(p.deposit).toLocaleString() + " (pre-order price UGX " + Number(p.preorderPrice).toLocaleString() + ").";
+  } else {
+    msg = "Hello AJ Scents & More, I would like to pre-order / inquire about the " + p.name + " (Coming Soon).";
+  }
+  return "https://wa.me/256705127282?text=" + encodeURIComponent(msg);
+}
+
+function renderElectronicsCard(p) {
+  var card = document.createElement("div");
+  card.className = "product-card electronics-card";
+  card.setAttribute("data-electronics-id", p.id);
+  var img = mainImage(p);
+  var priceHtml = p.preorderPrice
+    ? '<div class="price">Pre-Order Price: UGX ' + Number(p.preorderPrice).toLocaleString() + '</div><div class="elec-deposit">25% Deposit: UGX ' + Number(p.deposit).toLocaleString() + '</div>'
+    : '<div class="price">Pre-Order Inquiry</div><div class="elec-deposit">Deposit confirmed on WhatsApp</div>';
+  card.innerHTML =
+    '<img src="' + img + '" alt="' + escapeHtml(p.name) + '" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+    '<div class="product-info">' +
+      '<div class="category">Electronics</div>' +
+      '<h3>' + escapeHtml(p.name) + '</h3>' +
+      '<div><span class="elec-badge">Coming Soon · Pre-Order</span></div>' +
+      priceHtml +
+      '<a class="elec-reserve" href="' + electronicsWaLink(p) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Reserve with Deposit</a>' +
+      (p.note ? '<div class="elec-note">' + escapeHtml(p.note) + '</div>' : '') +
+    '</div>';
+  card.addEventListener("click", function(e) {
+    if (e.target.closest && e.target.closest("a")) return;
+    window.open(electronicsWaLink(p), "_blank");
+  });
+  return card;
+}
+
 function renderProductCard(p) {
+  if (p.category === "electronics") return renderElectronicsCard(p);
   var card = document.createElement("div");
   card.className = "product-card";
   var safeName = String(p.name).replace(/"/g, "\x22");
@@ -1314,8 +1397,8 @@ function bindProductCardEvents(container) {
 
 function pickFeatured() {
   // products already sorted newest-first; keep that order within each category
-  var preferred = products.filter(isSheetPhoto);
-  var rest = products.filter(function(p) { return !isSheetPhoto(p); });
+  var preferred = products.filter(isSheetPhoto).filter(function(p) { return p.category !== "electronics"; });
+  var rest = products.filter(function(p) { return !isSheetPhoto(p); }).filter(function(p) { return p.category !== "electronics"; });
   var byCat = {};
   preferred.concat(rest).forEach(function(p) {
     if (!byCat[p.category]) byCat[p.category] = [];
@@ -1627,6 +1710,10 @@ function getFilteredProducts() {
     pinnedTrousers.sort(function(a, b) { return a.id - b.id; });
     list = pinnedTrousers.concat(restTrousers);
   }
+  // Electronics (Coming Soon) stays after the existing products on the default All view.
+  if (currentFilter === "all") {
+    list = list.filter(function(p) { return p.category !== "electronics"; }).concat(list.filter(function(p) { return p.category === "electronics"; }));
+  }
   // Lead shoe on the default All view (Featured and Newest): Triple Black (9104) first.
   if (currentFilter === "all" && currentSort !== "price-asc" && currentSort !== "price-desc") {
     var leadAll = [];
@@ -1681,6 +1768,24 @@ function renderPriceFilters() {
   });
 }
 
+function renderElectronicsBanner() {
+  var b = document.getElementById("electronics-banner");
+  if (!b) return;
+  if (currentFilter !== "electronics" || searchQuery) { b.style.display = "none"; return; }
+  b.innerHTML =
+    '<div class="eb-badge">Electronics · Coming Soon</div>' +
+    '<h3>Reserve Your Phone Early &amp; Save</h3>' +
+    '<p>Reserve Your Phone Early &amp; Save — Pay a 25% deposit via MTN MoMo (0775 256 643) or Airtel Money (0705 127 282) to lock in discounted pre-order pricing before stock lands in Kampala.</p>' +
+    '<div class="eb-pay"><span>MTN MoMo: <strong>0775 256 643</strong></span><span>Airtel Money: <strong>0705 127 282</strong></span></div>';
+  b.style.display = "block";
+  var sub = document.getElementById("catalog-sub");
+  if (sub) sub.textContent = list_electronics_count() + " phones · Coming Soon · Pre-Order";
+}
+
+function list_electronics_count() {
+  return products.filter(function(p) { return p.category === "electronics"; }).length;
+}
+
 function renderCatalog() {
   var list = getFilteredProducts();
   var container = document.getElementById("products");
@@ -1694,6 +1799,7 @@ function renderCatalog() {
   var meta = CATEGORY_META.find(function(c) { return c.id === currentFilter; });
   document.getElementById("catalog-title").textContent = searchQuery ? ('Search: "' + searchQuery + '"') : (meta ? meta.label : "Full catalog");
   document.getElementById("catalog-sub").textContent = list.length + " product" + (list.length === 1 ? "" : "s");
+  renderElectronicsBanner();
   renderFilters();
   renderPriceFilters();
 }
@@ -1776,6 +1882,8 @@ async function loadProducts() {
     mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteElectronics();
+    mergeSiteElectronics();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -1790,6 +1898,8 @@ async function loadProducts() {
     mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteElectronics();
+    mergeSiteElectronics();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -1813,6 +1923,8 @@ async function loadProducts() {
       mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteElectronics();
+    mergeSiteElectronics();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
