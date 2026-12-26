@@ -3553,7 +3553,7 @@ document.addEventListener("DOMContentLoaded", function() {
   var deferred = null;
   var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   var dismissed = false;
-  try { dismissed = localStorage.getItem("aj-install-dismissed") === "1"; } catch (e) {}
+  try { dismissed = sessionStorage.getItem("aj-install-dismissed-session") === "1"; } catch (e) {}
   function hide() {
     banner.classList.remove("show");
     banner.hidden = true;
@@ -3566,7 +3566,7 @@ document.addEventListener("DOMContentLoaded", function() {
   if (standalone || dismissed) hide();
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var tip = banner.querySelector(".aj-install-copy span");
-  if (isIOS) show();
+  if (!standalone) show();
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
@@ -3580,7 +3580,7 @@ document.addEventListener("DOMContentLoaded", function() {
   var dismiss = document.getElementById("aj-install-dismiss");
   if (go) go.addEventListener("click", function () {
     if (!deferred) {
-      if (isIOS && tip) tip.textContent = "Tap Share → Add to Home Screen to install AJ Scents & More";
+      if (tip) tip.textContent = isIOS ? "Tap Share → Add to Home Screen to install AJ Scents & More" : "Tap ⋮ menu → Add to Home screen → Install";
       return;
     }
     deferred.prompt();
@@ -3591,7 +3591,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
   if (dismiss) dismiss.addEventListener("click", function () {
     dismissed = true;
-    try { localStorage.setItem("aj-install-dismissed", "1"); } catch (e) {}
+    try { sessionStorage.setItem("aj-install-dismissed-session", "1"); } catch (e) {}
     hide();
   });
 })();
