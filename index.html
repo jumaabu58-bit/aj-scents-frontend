@@ -751,6 +751,37 @@ body.catalog-mode .see-all-banner{display:none}
   .logo-sub{font-size:.7rem!important;letter-spacing:.1em!important}
 }
 </style>
+
+<style id="aj-catalog-compact">
+/* Compact Page 2: when a category is opened, product cards sit on the first screen. */
+body.catalog-mode #catalog-section{padding-top:14px}
+body.catalog-compact #categories,
+body.catalog-compact #load-status{display:none !important}
+body.catalog-compact #catalog-section{padding-top:10px;padding-bottom:24px}
+body.catalog-compact .catalog-head{flex-wrap:nowrap;gap:10px;margin-bottom:6px}
+body.catalog-compact .catalog-head h2{font-size:1.35rem;line-height:1.2}
+body.catalog-compact #back-home-catalog{padding:7px 14px !important;min-height:38px;white-space:nowrap;font-size:.86rem}
+body.catalog-compact #catalog-sub{margin:0 0 8px;font-size:.8rem;text-align:left}
+body.catalog-compact #filters,
+body.catalog-compact #price-filters{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:8px;padding:2px 2px 4px}
+body.catalog-compact #filters::-webkit-scrollbar,
+body.catalog-compact #price-filters::-webkit-scrollbar{display:none}
+body.catalog-compact #filters .filter-btn,
+body.catalog-compact #price-filters .filter-btn{flex:0 0 auto;white-space:nowrap}
+body.catalog-compact .sort-row{justify-content:flex-start;margin:0 0 10px}
+body.catalog-compact .sort-row select{min-height:36px;padding-top:4px;padding-bottom:4px}
+body.catalog-compact .elec-subfilters{margin:0 auto 10px;justify-content:flex-start}
+body.catalog-compact .electronics-banner{padding:10px 14px;margin:4px auto 10px}
+body.catalog-compact .electronics-banner h3{font-size:1.05rem;margin:0 0 2px}
+body.catalog-compact .electronics-banner p,
+body.catalog-compact .electronics-banner .eb-pay{display:none}
+body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px 10px}
+@media (max-width:768px){
+  body.catalog-mode #catalog-section{padding-top:10px}
+  body.catalog-compact #catalog-section{padding-top:8px}
+}
+</style>
+
 </head>
 <body>
 <header>
@@ -882,7 +913,7 @@ body.catalog-mode .see-all-banner{display:none}
   <section class="section" id="catalog-section">
     <div class="catalog-head">
       <h2 id="catalog-title">Full Catalogue</h2>
-      <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px">&larr; Back to Home</button>
+      <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px">&larr; Home</button>
     </div>
     <p class="section-sub" id="catalog-sub">Browse all products or filter by category and price.</p>
     <div class="status-bar" id="load-status">Loading products from Google Sheet…</div>
@@ -1194,6 +1225,7 @@ const CATEGORY_META = [
   { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
   { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
   { id: "watches", label: "Watches", icon: "fa-clock" },
+  { id: "belts", label: "Belts", icon: "fa-grip-lines" },
   { id: "electronics", label: "Electronics", icon: "fa-mobile-screen-button" },
   { id: "energy", label: "Energy", icon: "fa-bolt" }
 ];
@@ -1523,6 +1555,40 @@ const SITE_ENERGY = [
   { id: 10041, name: "Dr Volt IQ-PG13A-DG Multipurpose Surge Protector with digital display", category: "energy", price: 65000, preorderPrice: 65000, deposit: 16250, images: [BASE + "images/energy/dr-volt-surge-protector-iq-pg13a.jpg"], description: "Dr Volt IQ-PG13A-DG Multipurpose Surge Protector with digital display. Pre-order price UGX 65,000. 25% deposit UGX 16,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
 ];
 
+// Belts from the shop photos. Each is UGX 120,000.
+const SITE_BELTS = [
+  { id: 10101, name: "Espresso Brown Genuine Suede Belt — Brushed Silver Double-Keeper Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-01.jpg"], description: "Genuine suede leather belt in rich espresso brown with a brushed silver double-keeper buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10102, name: "Pony-Hair Dark Olive Leather Belt — Sculpted Silver Buckle & Twin Metal Keepers", category: "belts", price: 120000, images: [BASE + "images/belts/belt-02.jpg"], description: "Dark olive and brown pony-hair leather belt with a sculpted silver buckle and twin metal keepers. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10103, name: "Perforated-Edge Black Genuine Leather Dress Belt — Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-03.jpg"], description: "Black genuine leather dress belt with perforated edges and a gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10104, name: "Double-Prong Mahogany Brown Stitched Leather Belt — Antique Silver Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-04.jpg"], description: "Mahogany brown stitched leather belt with a double-prong antique silver buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10105, name: "Black Croc-Embossed Genuine Leather Belt — Distressed Bronze-Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-05.jpg"], description: "Black crocodile-embossed genuine leather belt with a distressed bronze-gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10106, name: "Calvin Klein Jeans Dark Chocolate Full-Grain Leather Belt — Matte Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-06.jpg"], description: "Calvin Klein Jeans dark chocolate full-grain leather belt with a matte gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10107, name: "Chocolate Brown Croc-Embossed Automatic Ratchet Leather Belt", category: "belts", price: 120000, images: [BASE + "images/belts/belt-07.jpg"], description: "Chocolate brown crocodile-embossed leather belt with an automatic ratchet buckle for a precise fit. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10108, name: "Double-Prong Distressed Tan-Olive Stitched Leather Belt — Antique Silver Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-08.jpg"], description: "Distressed tan-olive stitched leather belt with a double-prong antique silver buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10109, name: "Classic Black Smooth Leather Belt — Leather-Wrapped Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-09.jpg"], description: "Classic smooth black leather belt with a leather-wrapped buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10110, name: "Dark Brown Pebbled-Grain Genuine Leather Belt — Brushed Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-10.jpg"], description: "Dark brown pebbled-grain genuine leather belt with a brushed gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10111, name: "Matte Black Executive Smooth Leather Belt — Sleek Gunmetal Frame Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-11.jpg"], description: "Matte black smooth leather executive belt with a sleek gunmetal frame buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10112, name: "Tobacco Tan Genuine Suede Leather Belt — Brushed Silver Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-12.jpg"], description: "Genuine suede leather belt in warm tobacco tan with a brushed silver buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10113, name: "Dark Brown Perforated-Edge Leather Dress Belt — Polished Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-13.jpg"], description: "Dark brown and black perforated-edge leather dress belt with a polished gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10114, name: "Deep Espresso Croc-Embossed Leather Belt — Burnished Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-14.jpg"], description: "Deep espresso crocodile-embossed leather belt with a burnished gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10115, name: "Classic Black Calfskin Dress Belt — Smoked Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-15.jpg"], description: "Classic black calfskin dress belt with a smoked gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10116, name: "Cognac Suede Automatic Ratchet Leather Belt — Suede-Inlay Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-16.jpg"], description: "Cognac suede leather belt with an automatic ratchet buckle and a suede-inlay gunmetal frame. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10117, name: "Classic Black Reversible Dress Leather Belt — Polished Chrome Swivel Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-17.jpg"], description: "Classic black reversible dress leather belt with a polished chrome swivel buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10118, name: "Cognac Tan Stitched Leather Belt — Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-18.jpg"], description: "Cognac tan stitched leather belt with a gunmetal buckle and contrast edge stitching. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10119, name: "Black Suede Automatic Ratchet Leather Belt", category: "belts", price: 120000, images: [BASE + "images/belts/belt-19.jpg"], description: "Black suede leather belt with an automatic ratchet buckle for a precise, hole-free fit. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10120, name: "Matte Black Smooth Leather Dress Belt — Satin Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-20.jpg"], description: "Matte black smooth leather dress belt with a satin gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10121, name: "Black Grained Leather Belt — Brushed Pewter Buckle & Stitched Keeper", category: "belts", price: 120000, images: [BASE + "images/belts/belt-21.jpg"], description: "Black grained leather belt with a brushed pewter buckle and a stitched keeper. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10122, name: "Black Double-Prong Contrast-Stitched Heavy Leather Belt", category: "belts", price: 120000, images: [BASE + "images/belts/belt-22.jpg"], description: "Black heavy leather belt with contrast stitching and a double-prong silver buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10123, name: "Calvin Klein Jeans Black Genuine Leather Belt — Dark Gunmetal Buckle", category: "belts", price: 120000, images: [BASE + "images/belts/belt-23.jpg"], description: "Calvin Klein Jeans black genuine leather belt with a dark gunmetal buckle. UGX 120,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+];
+
+function mergeSiteBelts() {
+  SITE_BELTS.forEach(function(p) {
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteEnergy() {
   SITE_ENERGY.forEach(function(p) {
     if (products.some(function(x) { return x.id === p.id; })) return;
@@ -1599,6 +1665,7 @@ function normalizeCategory(cat) {
   if (cat.indexOf("shirt") >= 0) return "shirts";
   if (cat.indexOf("short") >= 0) return "shorts";
   if (cat.indexOf("watch") >= 0) return "watches";
+  if (cat.indexOf("belt") >= 0) return "belts";
   if (cat.indexOf("electronic") >= 0 || cat.indexOf("phone") >= 0) return "electronics";
   return cat || "perfume";
 }
@@ -2305,6 +2372,14 @@ function renderCatalog() {
   renderPriceFilters();
 }
 
+function scrollCatalogTop() {
+  try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+  window.scrollTo(0, 0);
+  if (document.documentElement) document.documentElement.scrollTop = 0;
+  if (document.body) document.body.scrollTop = 0;
+  requestAnimationFrame(function() { window.scrollTo(0, 0); });
+}
+
 var catalogReturnFilter = "all";
 
 function setNavPage(page) {
@@ -2322,10 +2397,11 @@ function openCatalog(cat, opts) {
   if (currentFilter !== "kids") currentKidsSub = "all";
   showHome();
   document.body.classList.add("catalog-mode");
+  document.body.classList.toggle("catalog-compact", currentFilter !== "all" || !!searchQuery);
   document.getElementById("categories").style.display = "block";
   document.getElementById("catalog-section").style.display = "block";
   renderCatalog();
-  window.scrollTo(0, 0);
+  scrollCatalogTop();
   if (!opts.fromRoute && location.hash !== "#catalog") history.pushState({ page: "catalog" }, "", "#catalog");
   setNavPage("catalog");
   luxStop();
@@ -2334,6 +2410,7 @@ function openCatalog(cat, opts) {
 function showLandingHome(opts) {
   opts = opts || {};
   document.body.classList.remove("catalog-mode");
+  document.body.classList.remove("catalog-compact");
   document.getElementById("catalog-section").style.display = "none";
   currentFilter = "all";
   currentPrice = "all";
@@ -2394,6 +2471,7 @@ async function loadProducts() {
   mergeSiteWatches();
   mergeSiteElectronics();
   mergeSiteEnergy();
+  mergeSiteBelts();
   products.forEach(function(p) {
     usedIds[p.id] = true;
     usedNames[String(p.name || "").toLowerCase()] = true;
@@ -2422,6 +2500,7 @@ async function loadProducts() {
     mergeSiteWatches();
     mergeSiteElectronics();
   mergeSiteEnergy();
+  mergeSiteBelts();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -2445,6 +2524,7 @@ async function loadProducts() {
     mergeSiteWatches();
     mergeSiteElectronics();
   mergeSiteEnergy();
+  mergeSiteBelts();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -2473,6 +2553,7 @@ async function loadProducts() {
     mergeSiteWatches();
     mergeSiteElectronics();
   mergeSiteEnergy();
+  mergeSiteBelts();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
@@ -3023,9 +3104,9 @@ function runSearch(q) {
 
 
 // ===== Page 1 hero slider: one featured product from every active category =====
-var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
-var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
-var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901 };
+var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "belts", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
+var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", belts: "Belts", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
+var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901, belts: 10116 };
 var luxIndex = 0;
 var luxTimer = null;
 var luxKey = "";

@@ -1,5 +1,5 @@
 /* AJ Scents & More — lightweight PWA service worker */
-const CACHE = "aj-scents-pwa-v9";
+const CACHE = "aj-scents-pwa-v10";
 const SHELL = [
   "./",
   "./index.html",
