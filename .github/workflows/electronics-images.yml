@@ -1,9 +1,9 @@
-name: Write electronics images
+name: Write product JPEG images
 on:
   push:
     branches: [main]
     paths:
-      - "images/electronics/*.svg"
+      - "images/**/*.svg"
       - ".github/workflows/electronics-images.yml"
 permissions:
   contents: write
@@ -12,29 +12,54 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode JPEG images from SVG wrappers
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+      - name: Convert SVG-wrapped product photos to real JPEG
         run: |
           python3 - << 'PY'
-          import base64, re
+          import base64, re, io
           from pathlib import Path
-          for svg in sorted(Path("images/electronics").glob("*.svg")):
+          from PIL import Image
+
+          converted = 0
+          for svg in sorted(Path("images").rglob("*.svg")):
               text = svg.read_text()
-              m = re.search(r"data:image/jpeg;base64,([A-Za-z0-9+/=]+)", text)
+              m = re.search(r"data:image/([a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=\s]+)", text)
               assert m, svg
-              data = base64.b64decode(m.group(1))
-              assert data.startswith(b"\xff\xd8"), svg
+              raw = base64.b64decode(re.sub(r"\s+", "", m.group(2)))
+              im = Image.open(io.BytesIO(raw))
+              im.load()
+              if im.mode != "RGB":
+                  if im.mode in ("RGBA", "LA", "P"):
+                      im = im.convert("RGBA")
+                      bg = Image.new("RGB", im.size, (255, 255, 255))
+                      bg.paste(im, mask=im.split()[-1])
+                      im = bg
+                  else:
+                      im = im.convert("RGB")
+              w, h = im.size
+              if max(w, h) > 900:
+                  scale = 900 / max(w, h)
+                  im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.Resampling.LANCZOS)
               out = svg.with_suffix(".jpg")
-              out.write_bytes(data)
+              im.save(out, format="JPEG", quality=82, optimize=True, progressive=True)
+              data = out.read_bytes()
+              assert data.startswith(b"\xff\xd8\xff"), out
+              chk = Image.open(out)
+              chk.load()
+              assert chk.format == "JPEG", out
+              converted += 1
               print(out, len(data))
+          print("converted", converted)
           PY
       - name: Commit JPEG images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/electronics/*.jpg
+          git add images
           if git diff --cached --quiet; then
             echo "Images already written"
             exit 0
           fi
-          git commit -m "Decode electronics phone images to JPEG"
+          git commit -m "Convert SVG-wrapped product photos to real JPEG"
           git push
