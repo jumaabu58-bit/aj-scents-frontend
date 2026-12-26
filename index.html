@@ -554,6 +554,10 @@ footer a{color:var(--gold-bright)}
 .elec-reserve{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:#25D366;color:#fff!important;border:none;border-radius:10px;padding:11px 12px;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer}
 .elec-reserve:hover{filter:brightness(1.06)}
 .elec-note{font-size:.74rem;opacity:.7;margin-top:8px}
+.elec-subfilters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1100px;margin:-10px auto 22px;padding:0 12px}
+.elec-sub-btn{background:transparent;color:#efe8dc;border:1px solid rgba(201,164,92,.42);border-radius:999px;padding:7px 15px;font-size:.82rem;letter-spacing:.04em;cursor:pointer;transition:all .18s ease;font-family:Inter,sans-serif}
+.elec-sub-btn:hover{border-color:#f1d99a;color:#f1d99a}
+.elec-sub-btn.active{background:linear-gradient(135deg,#f1d99a,#c9a45c);color:#1a1408;border-color:#f1d99a;font-weight:600}
 @media (max-width:640px){.electronics-banner{padding:20px 16px}.electronics-banner h3{font-size:1.55rem}}
 </style>
 
@@ -700,6 +704,7 @@ footer a{color:var(--gold-bright)}
       </select>
     </div>
     <div id="electronics-banner" class="electronics-banner" style="display:none"></div>
+    <div id="electronics-subfilters" class="elec-subfilters" style="display:none"></div>
     <div class="products" id="products"></div>
   </section>
 
@@ -1132,18 +1137,46 @@ function cartHasUnpriced() {
   return cart.some(function(item) { return !hasListedPrice(item); });
 }
 const SITE_ELECTRONICS = [
-  { id: 9601, name: "iPhone 18", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: null, deposit: null, images: [BASE + "images/electronics/iphone-18.svg"], note: "Apple has released the iPhone 18 Pro (Sept 2026); the base iPhone 18 is expected in 2027. Image shows the iPhone 18 Pro." },
-  { id: 9602, name: "iPhone 17", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 3350000, deposit: 837500, images: [BASE + "images/electronics/iphone-17.svg"], note: "" },
-  { id: 9603, name: "Samsung Galaxy S23", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1760000, deposit: 440000, images: [BASE + "images/electronics/galaxy-s23.svg"], note: "" },
-  { id: 9604, name: "Samsung Galaxy A17", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a17.svg"], note: "" },
-  { id: 9605, name: "Samsung Galaxy A16", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a16.svg"], note: "" },
-  { id: 9606, name: "Samsung Galaxy A15", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 650000, deposit: 162500, images: [BASE + "images/electronics/galaxy-a15.svg"], note: "" },
-  { id: 9607, name: "Samsung Galaxy A9 (2018)", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 550000, deposit: 137500, images: [BASE + "images/electronics/galaxy-a9.svg"], note: "" },
-  { id: 9608, name: "Samsung Galaxy S7", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s7.svg"], note: "" },
-  { id: 9609, name: "Samsung Galaxy S6", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s6.svg"], note: "" },
-  { id: 9610, name: "Tecno Spark 40", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 425000, deposit: 106500, images: [BASE + "images/electronics/tecno-spark-40.svg"], note: "" },
-  { id: 9611, name: "Infinix Note 60", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1020000, deposit: 255000, images: [BASE + "images/electronics/infinix-note-60.svg"], note: "" },
-  { id: 9612, name: "Xiaomi Redmi Note 14", category: "electronics", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 549000, deposit: 137500, images: [BASE + "images/electronics/redmi-note-14.svg"], note: "" }
+  { id: 9601, name: "iPhone 18", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: null, deposit: null, images: [BASE + "images/electronics/iphone-18.svg"], note: "Apple has released the iPhone 18 Pro (Sept 2026); the base iPhone 18 is expected in 2027. Image shows the iPhone 18 Pro." },
+  { id: 9602, name: "iPhone 17", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 3350000, deposit: 837500, images: [BASE + "images/electronics/iphone-17.svg"], note: "" },
+  { id: 9603, name: "Samsung Galaxy S23", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1760000, deposit: 440000, images: [BASE + "images/electronics/galaxy-s23.svg"], note: "" },
+  { id: 9604, name: "Samsung Galaxy A17", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a17.svg"], note: "" },
+  { id: 9605, name: "Samsung Galaxy A16", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 625000, deposit: 156500, images: [BASE + "images/electronics/galaxy-a16.svg"], note: "" },
+  { id: 9606, name: "Samsung Galaxy A15", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 650000, deposit: 162500, images: [BASE + "images/electronics/galaxy-a15.svg"], note: "" },
+  { id: 9607, name: "Samsung Galaxy A9 (2018)", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 550000, deposit: 137500, images: [BASE + "images/electronics/galaxy-a9.svg"], note: "" },
+  { id: 9608, name: "Samsung Galaxy S7", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s7.svg"], note: "" },
+  { id: 9609, name: "Samsung Galaxy S6", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 215000, deposit: 54000, images: [BASE + "images/electronics/galaxy-s6.svg"], note: "" },
+  { id: 9610, name: "Tecno Spark 40", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 425000, deposit: 106500, images: [BASE + "images/electronics/tecno-spark-40.svg"], note: "" },
+  { id: 9611, name: "Infinix Note 60", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1020000, deposit: 255000, images: [BASE + "images/electronics/infinix-note-60.svg"], note: "" },
+  { id: 9612, name: "Xiaomi Redmi Note 14", category: "electronics", subcategory: "phones", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 549000, deposit: 137500, images: [BASE + "images/electronics/redmi-note-14.svg"], note: "" },
+  { id: 9621, name: "Hisense 32\" HD LED TV", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 315000, deposit: 79000, images: [BASE + "images/electronics/tv-hisense-32.svg"], note: "" },
+  { id: 9622, name: "Hisense 43\" QLED 4K Smart TV", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 799000, deposit: 200000, images: [BASE + "images/electronics/tv-hisense-43-qled.svg"], note: "" },
+  { id: 9623, name: "JBL Go 4 Portable Speaker (Original)", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 155000, deposit: 39000, images: [BASE + "images/electronics/jbl-go-4.svg"], note: "" },
+  { id: 9624, name: "JBL Charge 5 Portable Speaker (Original)", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 519000, deposit: 130000, images: [BASE + "images/electronics/jbl-charge-5.svg"], note: "" },
+  { id: 9625, name: "JBL Flip 6 Portable Speaker (Original)", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 529000, deposit: 132000, images: [BASE + "images/electronics/jbl-flip-6.svg"], note: "" },
+  { id: 9626, name: "JBL PartyBox Encore Essential (Original)", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1549000, deposit: 387000, images: [BASE + "images/electronics/jbl-partybox-encore.svg"], note: "" },
+  { id: 9627, name: "LG LHD627 5.1ch 1000W Home Theater", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 949000, deposit: 237000, images: [BASE + "images/electronics/lg-lhd627-home-theater.svg"], note: "" },
+  { id: 9628, name: "LG LHD687 Tall-Boy 5.1ch Home Theater", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1299000, deposit: 325000, images: [BASE + "images/electronics/lg-lhd687-tower.svg"], note: "" },
+  { id: 9629, name: "Samsung B650 3.1ch Soundbar & Subwoofer", category: "electronics", subcategory: "tv-audio", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 659000, deposit: 165000, images: [BASE + "images/electronics/samsung-b650-soundbar.svg"], note: "" },
+  { id: 9631, name: "Hisense 7kg Twin-Tub Washing Machine", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 665000, deposit: 166000, images: [BASE + "images/electronics/washer-hisense-7kg-twin.svg"], note: "" },
+  { id: 9632, name: "Hisense 9kg Top-Load Auto Washing Machine", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1099000, deposit: 275000, images: [BASE + "images/electronics/washer-hisense-9kg-top.svg"], note: "" },
+  { id: 9633, name: "Hisense 8kg Front-Load Washing Machine", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 1249000, deposit: 312000, images: [BASE + "images/electronics/washer-hisense-8kg-front.svg"], note: "" },
+  { id: 9634, name: "Philips 3000 Series 1.5L Blender", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 145000, deposit: 36000, images: [BASE + "images/electronics/blender-philips-3000.svg"], note: "" },
+  { id: 9635, name: "Philips 5000 Series ProBlend Blender", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 199000, deposit: 50000, images: [BASE + "images/electronics/blender-philips-5000.svg"], note: "" },
+  { id: 9636, name: "Philips 7000 High-Speed Commercial Blender", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 349000, deposit: 87500, images: [BASE + "images/electronics/blender-philips-7000.svg"], note: "" },
+  { id: 9637, name: "Philips Classic Heavy Dry Flat Iron", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 75000, deposit: 19000, images: [BASE + "images/electronics/iron-philips-dry.svg"], note: "" },
+  { id: 9638, name: "Philips 7000 Series Steam Flat Iron", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 95000, deposit: 24000, images: [BASE + "images/electronics/iron-philips-steam.svg"], note: "" },
+  { id: 9639, name: "50x50cm 3 Gas + 1 Electric Standing Cooker", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 465000, deposit: 116500, images: [BASE + "images/electronics/cooker-50x50-4burner.svg"], note: "" },
+  { id: 9640, name: "SPJ 60x60cm Stainless Steel Standing Cooker", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 749000, deposit: 187500, images: [BASE + "images/electronics/cooker-spj-60x60-inox.svg"], note: "" },
+  { id: 9641, name: "Digital Air Fryer 4.5L–5L", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 245000, deposit: 61500, images: [BASE + "images/electronics/air-fryer-digital-5l.svg"], note: "" },
+  { id: 9642, name: "Saachi 1.8L–2.8L Rice Cooker with Steamer", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 125000, deposit: 31500, images: [BASE + "images/electronics/rice-cooker-saachi.svg"], note: "" },
+  { id: 9643, name: "Hoffmans 2-Slice Stainless Steel Toaster", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 58000, deposit: 14500, images: [BASE + "images/electronics/toaster-2slice.svg"], note: "" },
+  { id: 9644, name: "2-Slice Non-Stick Electric Sandwich Maker", category: "electronics", subcategory: "kitchen-laundry", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 75000, deposit: 19000, images: [BASE + "images/electronics/sandwich-maker-2slice.svg"], note: "" },
+  { id: 9651, name: "Hisense 120L Single-Door Refrigerator", category: "electronics", subcategory: "fridges-cooling", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 399000, deposit: 100000, images: [BASE + "images/electronics/fridge-hisense-120l.svg"], note: "" },
+  { id: 9652, name: "Hisense 200L Double-Door Refrigerator", category: "electronics", subcategory: "fridges-cooling", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 879000, deposit: 220000, images: [BASE + "images/electronics/fridge-hisense-200l.svg"], note: "" },
+  { id: 9653, name: "Hisense / Roch 180L–200L Chest Freezer", category: "electronics", subcategory: "fridges-cooling", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 639000, deposit: 160000, images: [BASE + "images/electronics/chest-freezer-200l.svg"], note: "" },
+  { id: 9654, name: "Roch Hot & Cold Floor Water Dispenser", category: "electronics", subcategory: "fridges-cooling", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 235000, deposit: 59000, images: [BASE + "images/electronics/water-dispenser-roch.svg"], note: "" },
+  { id: 9655, name: "Saachi 16\" Standing Fan with Remote", category: "electronics", subcategory: "fridges-cooling", price: 0, priceOnRequest: true, comingSoon: true, preorderPrice: 135000, deposit: 34000, images: [BASE + "images/electronics/standing-fan-saachi-16.svg"], note: "" }
 ];
 
 function mergeSiteElectronics() {
@@ -1638,9 +1671,21 @@ function scoreProductSearch(p, query) {
   return total;
 }
 
+var currentElectronicsSub = "all";
+var ELECTRONICS_SUBCATS = [
+  { id: "all", label: "All Electronics" },
+  { id: "phones", label: "Phones" },
+  { id: "tv-audio", label: "TVs & Audio" },
+  { id: "kitchen-laundry", label: "Kitchen & Laundry" },
+  { id: "fridges-cooling", label: "Fridges & Cooling" }
+];
+
 function getFilteredProducts() {
   var list = products;
   if (currentFilter !== "all") list = list.filter(function(p) { return p.category === currentFilter; });
+  if (currentFilter === "electronics" && currentElectronicsSub !== "all") {
+    list = list.filter(function(p) { return (p.subcategory || "phones") === currentElectronicsSub; });
+  }
   list = list.filter(priceMatch);
   var searchScores = null;
   if (searchQuery) {
@@ -1770,16 +1815,39 @@ function renderPriceFilters() {
 
 function renderElectronicsBanner() {
   var b = document.getElementById("electronics-banner");
+  var sf = document.getElementById("electronics-subfilters");
   if (!b) return;
-  if (currentFilter !== "electronics" || searchQuery) { b.style.display = "none"; return; }
+  if (currentFilter !== "electronics" || searchQuery) {
+    b.style.display = "none";
+    if (sf) sf.style.display = "none";
+    return;
+  }
   b.innerHTML =
-    '<div class="eb-badge">Electronics · Coming Soon</div>' +
-    '<h3>Reserve Your Phone Early &amp; Save</h3>' +
-    '<p>Reserve Your Phone Early &amp; Save — Pay a 25% deposit via MTN MoMo (0775 256 643) or Airtel Money (0705 127 282) to lock in discounted pre-order pricing before stock lands in Kampala.</p>' +
+    '<div class="eb-badge">Electronics &amp; Appliances · Coming Soon</div>' +
+    '<h3>Reserve Your Electronics &amp; Appliances Early &amp; Save</h3>' +
+    '<p>Pay a 25% deposit via MTN MoMo (0775 256 643) or Airtel Money (0705 127 282) to lock in discounted pre-order pricing before stock lands in Kampala.</p>' +
     '<div class="eb-pay"><span>MTN MoMo: <strong>0775 256 643</strong></span><span>Airtel Money: <strong>0705 127 282</strong></span></div>';
   b.style.display = "block";
+  if (sf) {
+    var allElec = products.filter(function(p) { return p.category === "electronics"; });
+    sf.innerHTML = "";
+    ELECTRONICS_SUBCATS.forEach(function(sc) {
+      var cnt = sc.id === "all" ? allElec.length : allElec.filter(function(p) { return (p.subcategory || "phones") === sc.id; }).length;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "elec-sub-btn" + (currentElectronicsSub === sc.id ? " active" : "");
+      btn.textContent = sc.label + " (" + cnt + ")";
+      btn.addEventListener("click", function() {
+        currentElectronicsSub = sc.id;
+        renderCatalog();
+      });
+      sf.appendChild(btn);
+    });
+    sf.style.display = "flex";
+  }
   var sub = document.getElementById("catalog-sub");
-  if (sub) sub.textContent = list_electronics_count() + " phones · Coming Soon · Pre-Order";
+  var shownCount = getFilteredProducts().length;
+  if (sub) sub.textContent = shownCount + " of " + list_electronics_count() + " items · Coming Soon · Pre-Order";
 }
 
 function list_electronics_count() {
@@ -1806,6 +1874,7 @@ function renderCatalog() {
 
 function openCatalog(cat) {
   currentFilter = cat || "all";
+  if (currentFilter !== "electronics") currentElectronicsSub = "all";
   showHome();
   document.getElementById("featured-section").style.display = "none";
   document.getElementById("categories").style.display = "none";
