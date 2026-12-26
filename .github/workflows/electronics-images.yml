@@ -1,0 +1,40 @@
+name: Write electronics images
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/electronics/*.svg"
+      - ".github/workflows/electronics-images.yml"
+permissions:
+  contents: write
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode JPEG images from SVG wrappers
+        run: |
+          python3 - << 'PY'
+          import base64, re
+          from pathlib import Path
+          for svg in sorted(Path("images/electronics").glob("*.svg")):
+              text = svg.read_text()
+              m = re.search(r"data:image/jpeg;base64,([A-Za-z0-9+/=]+)", text)
+              assert m, svg
+              data = base64.b64decode(m.group(1))
+              assert data.startswith(b"\xff\xd8"), svg
+              out = svg.with_suffix(".jpg")
+              out.write_bytes(data)
+              print(out, len(data))
+          PY
+      - name: Commit JPEG images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/electronics/*.jpg
+          if git diff --cached --quiet; then
+            echo "Images already written"
+            exit 0
+          fi
+          git commit -m "Decode electronics phone images to JPEG"
+          git push
