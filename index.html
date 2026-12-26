@@ -1105,7 +1105,8 @@ const CATEGORY_META = [
   { id: "tshirts", label: "T-Shirts", icon: "fa-shirt" },
   { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
   { id: "watches", label: "Watches", icon: "fa-clock" },
-  { id: "electronics", label: "Electronics", icon: "fa-mobile-screen-button" }
+  { id: "electronics", label: "Electronics", icon: "fa-mobile-screen-button" },
+  { id: "energy", label: "Energy", icon: "fa-bolt" }
 ];
 
 const PRICE_FILTERS = [
@@ -1388,6 +1389,58 @@ function mergeSiteElectronics() {
   });
 }
 
+// Energy: 41 Kampala-stocked solar, backup power and water-pump products. 25% deposit pre-order.
+const SITE_ENERGY = [
+  { id: 10001, name: "Sollatek Fridge Guard 13A", category: "energy", price: 32000, preorderPrice: 32000, deposit: 8000, images: [BASE + "images/energy/sollatek-fridge-guard-13a.jpg"], description: "Sollatek Fridge Guard 13A. Pre-order price UGX 32,000. 25% deposit UGX 8,000. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10002, name: "Roch 1500W Automatic Voltage Stabilizer", category: "energy", price: 229000, preorderPrice: 229000, deposit: 57250, images: [BASE + "images/energy/roch-1500w-stabilizer.jpg"], description: "Roch 1500W Automatic Voltage Stabilizer. Pre-order price UGX 229,000. 25% deposit UGX 57,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10003, name: "Star ST-5000A 5kVA Automatic Voltage Stabilizer", category: "energy", price: 529000, preorderPrice: 529000, deposit: 132250, images: [BASE + "images/energy/star-5000va-stabilizer.jpg"], description: "Star ST-5000A 5kVA Automatic Voltage Stabilizer. Pre-order price UGX 529,000. 25% deposit UGX 132,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10004, name: "Alltop 200W Solar LED Security Floodlight with solar panel", category: "energy", price: 195000, preorderPrice: 195000, deposit: 48750, images: [BASE + "images/energy/alltop-200w-solar-floodlight.jpg"], description: "Alltop 200W Solar LED Security Floodlight with solar panel. Pre-order price UGX 195,000. 25% deposit UGX 48,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10005, name: "Alltop 300W Solar LED Security Floodlight with solar panel", category: "energy", price: 255000, preorderPrice: 255000, deposit: 63750, images: [BASE + "images/energy/alltop-300w-solar-floodlight.jpg"], description: "Alltop 300W Solar LED Security Floodlight with solar panel. Pre-order price UGX 255,000. 25% deposit UGX 63,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10006, name: "Sun King HomePlus Pro Solar Home Lighting System", category: "energy", price: 199000, preorderPrice: 199000, deposit: 49750, images: [BASE + "images/energy/sun-king-homeplus-pro.jpg"], description: "Sun King HomePlus Pro Solar Home Lighting System. Pre-order price UGX 199,000. 25% deposit UGX 49,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10007, name: "Felicity HOPE1000 1kWh LiFePO4 Portable Power Station (250W)", category: "energy", price: 829000, preorderPrice: 829000, deposit: 207250, images: [BASE + "images/energy/felicity-hope1000-power-station.jpg"], description: "Felicity HOPE1000 1kWh LiFePO4 Portable Power Station (250W). Pre-order price UGX 829,000. 25% deposit UGX 207,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10008, name: "550W Monocrystalline Solar Panel (IET / Luminous class)", category: "energy", price: 419000, preorderPrice: 419000, deposit: 104750, images: [BASE + "images/energy/solar-panel-550w.jpg"], description: "550W Monocrystalline Solar Panel (IET / Luminous class). Pre-order price UGX 419,000. 25% deposit UGX 104,750. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10009, name: "SRNE HF1215S60-108 1.5kVA 12V Hybrid/Off-grid Inverter", category: "energy", price: 729000, preorderPrice: 729000, deposit: 182250, images: [BASE + "images/energy/srne-1-5kva-inverter.jpg"], description: "SRNE HF1215S60-108 1.5kVA 12V Hybrid/Off-grid Inverter. Pre-order price UGX 729,000. 25% deposit UGX 182,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10010, name: "Felicity IVEM3024 3kVA 24V Hybrid Inverter", category: "energy", price: 1549000, preorderPrice: 1549000, deposit: 387250, images: [BASE + "images/energy/felicity-3kva-inverter.jpg"], description: "Felicity IVEM3024 3kVA 24V Hybrid Inverter. Pre-order price UGX 1,549,000. 25% deposit UGX 387,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10011, name: "Felicity IVEM5048 5kVA 48V Hybrid Inverter", category: "energy", price: 1929000, preorderPrice: 1929000, deposit: 482250, images: [BASE + "images/energy/felicity-5kva-inverter.jpg"], description: "Felicity IVEM5048 5kVA 48V Hybrid Inverter. Pre-order price UGX 1,929,000. 25% deposit UGX 482,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10012, name: "Felicity G12V100AH 100Ah 12V Gel Solar Battery", category: "energy", price: 509000, preorderPrice: 509000, deposit: 127250, images: [BASE + "images/energy/felicity-100ah-gel-battery.jpg"], description: "Felicity G12V100AH 100Ah 12V Gel Solar Battery. Pre-order price UGX 509,000. 25% deposit UGX 127,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10013, name: "Ritar / Felicity 200Ah 12V Gel Solar Battery", category: "energy", price: 1069000, preorderPrice: 1069000, deposit: 267250, images: [BASE + "images/energy/ritar-200ah-gel-battery.jpg"], description: "Ritar / Felicity 200Ah 12V Gel Solar Battery. Pre-order price UGX 1,069,000. 25% deposit UGX 267,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10014, name: "Felicity FLA12200 2.56kWh 12V 200Ah LiFePO4 Battery", category: "energy", price: 1329000, preorderPrice: 1329000, deposit: 332250, images: [BASE + "images/energy/felicity-2-56kwh-lithium.jpg"], description: "Felicity FLA12200 2.56kWh 12V 200Ah LiFePO4 Battery. Pre-order price UGX 1,329,000. 25% deposit UGX 332,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10015, name: "Felicity FLA48100 / LPBF48100-M 5kWh LiFePO4 Battery", category: "energy", price: 2849000, preorderPrice: 2849000, deposit: 712250, images: [BASE + "images/energy/felicity-5kwh-lithium.jpg"], description: "Felicity FLA48100 / LPBF48100-M 5kWh LiFePO4 Battery. Pre-order price UGX 2,849,000. 25% deposit UGX 712,250. Kampala stock and delivery available. Kampala installation can be arranged. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10016, name: "Launtop LT3000CL 2.5kVA Petrol Generator", category: "energy", price: 1275000, preorderPrice: 1275000, deposit: 318750, images: [BASE + "images/energy/launtop-2-5kva-generator.jpg"], description: "Launtop LT3000CL 2.5kVA Petrol Generator. Pre-order price UGX 1,275,000. 25% deposit UGX 318,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10017, name: "Launtop LT6500CL 5.5kW-class Petrol Generator (about 5kVA)", category: "energy", price: 1790000, preorderPrice: 1790000, deposit: 447500, images: [BASE + "images/energy/launtop-5kva-generator.jpg"], description: "Launtop LT6500CL 5.5kW-class Petrol Generator (about 5kVA). Pre-order price UGX 1,790,000. 25% deposit UGX 447,500. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10018, name: "Samking DC Solar Submersible Borehole Pump (about 300W–600W, 48V class)", category: "energy", price: 1649000, preorderPrice: 1649000, deposit: 412250, images: [BASE + "images/energy/samking-solar-submersible-pump.jpg"], description: "Samking DC Solar Submersible Borehole Pump (about 300W–600W, 48V class). Pre-order price UGX 1,649,000. 25% deposit UGX 412,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10019, name: "Pedrollo PKm 60 0.5HP Peripheral Booster Pump", category: "energy", price: 329000, preorderPrice: 329000, deposit: 82250, images: [BASE + "images/energy/pedrollo-pkm60-booster-pump.jpg"], description: "Pedrollo PKm 60 0.5HP Peripheral Booster Pump. Pre-order price UGX 329,000. 25% deposit UGX 82,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10020, name: "Launtop LTP50C 2-inch Petrol Water Pump", category: "energy", price: 829000, preorderPrice: 829000, deposit: 207250, images: [BASE + "images/energy/launtop-ltp50c-petrol-pump.jpg"], description: "Launtop LTP50C 2-inch Petrol Water Pump. Pre-order price UGX 829,000. 25% deposit UGX 207,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10021, name: "Edon WP-30 3-inch Petrol Water Pump", category: "energy", price: 689000, preorderPrice: 689000, deposit: 172250, images: [BASE + "images/energy/edon-wp30-petrol-pump.jpg"], description: "Edon WP-30 3-inch Petrol Water Pump. Pre-order price UGX 689,000. 25% deposit UGX 172,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10022, name: "30A 12V/24V PWM Solar Charge Controller (LCD, dual USB)", category: "energy", price: 95000, preorderPrice: 95000, deposit: 23750, images: [BASE + "images/energy/pwm-30a-solar-charge-controller.jpg"], description: "30A 12V/24V PWM Solar Charge Controller (LCD, dual USB). Pre-order price UGX 95,000. 25% deposit UGX 23,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10023, name: "Felicity SCCM3024-III 30A 12V/24V MPPT Solar Charge Controller", category: "energy", price: 289000, preorderPrice: 289000, deposit: 72250, images: [BASE + "images/energy/felicity-30a-mppt-sccm3024-iii.jpg"], description: "Felicity SCCM3024-III 30A 12V/24V MPPT Solar Charge Controller. Pre-order price UGX 289,000. 25% deposit UGX 72,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10024, name: "Felicity SCCM4524-III 45A 12V/24V MPPT Solar Charge Controller", category: "energy", price: 409000, preorderPrice: 409000, deposit: 102250, images: [BASE + "images/energy/felicity-45a-mppt-sccm4524-iii.jpg"], description: "Felicity SCCM4524-III 45A 12V/24V MPPT Solar Charge Controller. Pre-order price UGX 409,000. 25% deposit UGX 102,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10025, name: "Felicity SCCM6048-III 60A 12V/24V/48V MPPT Solar Charge Controller", category: "energy", price: 549000, preorderPrice: 549000, deposit: 137250, images: [BASE + "images/energy/felicity-60a-mppt-sccm6048-iii.jpg"], description: "Felicity SCCM6048-III 60A 12V/24V/48V MPPT Solar Charge Controller. Pre-order price UGX 549,000. 25% deposit UGX 137,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10026, name: "Green Lion Mini DC UPS 10000mAh (5V/9V/12V/24V, router/ONU/CCTV backup)", category: "energy", price: 195000, preorderPrice: 195000, deposit: 48750, images: [BASE + "images/energy/green-lion-mini-dc-ups-10000mah.jpg"], description: "Green Lion Mini DC UPS 10000mAh (5V/9V/12V/24V, router/ONU/CCTV backup). Pre-order price UGX 195,000. 25% deposit UGX 48,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10027, name: "Yesido Mini DC UPS 8800mAh (YP74K/YP74E, 5V/9V/12V + PoE)", category: "energy", price: 179000, preorderPrice: 179000, deposit: 44750, images: [BASE + "images/energy/yesido-mini-dc-ups-8800mah.jpg"], description: "Yesido Mini DC UPS 8800mAh (YP74K/YP74E, 5V/9V/12V + PoE). Pre-order price UGX 179,000. 25% deposit UGX 44,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10028, name: "APC Easy UPS BV650I-MSX 650VA / 375W Line-Interactive UPS", category: "energy", price: 369000, preorderPrice: 369000, deposit: 92250, images: [BASE + "images/energy/apc-easy-ups-bv650-650va.jpg"], description: "APC Easy UPS BV650I-MSX 650VA / 375W Line-Interactive UPS. Pre-order price UGX 369,000. 25% deposit UGX 92,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10029, name: "APC Easy UPS BV1000I-MSX 1000VA / 600W UPS", category: "energy", price: 485000, preorderPrice: 485000, deposit: 121250, images: [BASE + "images/energy/apc-easy-ups-bv1000-1000va.jpg"], description: "APC Easy UPS BV1000I-MSX 1000VA / 600W UPS. Pre-order price UGX 485,000. 25% deposit UGX 121,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10030, name: "Giganet GN-UPS-DGL1 1000VA / 600W Line-Interactive UPS", category: "energy", price: 369000, preorderPrice: 369000, deposit: 92250, images: [BASE + "images/energy/giganet-1kva-ups.jpg"], description: "Giganet GN-UPS-DGL1 1000VA / 600W Line-Interactive UPS. Pre-order price UGX 369,000. 25% deposit UGX 92,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10031, name: "Blue Carbon 50W All-in-One Solar Street Light (Crossbow Light 2.0)", category: "energy", price: 569000, preorderPrice: 569000, deposit: 142250, images: [BASE + "images/energy/blue-carbon-50w-street-light.jpg"], description: "Blue Carbon 50W All-in-One Solar Street Light (Crossbow Light 2.0). Pre-order price UGX 569,000. 25% deposit UGX 142,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10032, name: "Alltop 200W Solar LED Street Light (15W LED, separate polycrystalline panel, LiFePO4)", category: "energy", price: 175000, preorderPrice: 175000, deposit: 43750, images: [BASE + "images/energy/alltop-200w-solar-street-light.jpg"], description: "Alltop 200W Solar LED Street Light (15W LED, separate polycrystalline panel, LiFePO4). Pre-order price UGX 175,000. 25% deposit UGX 43,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10033, name: "Sun King Pro (Pro 400) Solar Lamp with panel and USB phone charging", category: "energy", price: 49000, preorderPrice: 49000, deposit: 12250, images: [BASE + "images/energy/sun-king-pro-solar-lamp.jpg"], description: "Sun King Pro (Pro 400) Solar Lamp with panel and USB phone charging. Pre-order price UGX 49,000. 25% deposit UGX 12,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10034, name: "16-inch Rechargeable Solar Standing Fan with solar panel, remote and charger", category: "energy", price: 209000, preorderPrice: 209000, deposit: 52250, images: [BASE + "images/energy/solar-stand-fan-16-inch.jpg"], description: "16-inch Rechargeable Solar Standing Fan with solar panel, remote and charger. Pre-order price UGX 209,000. 25% deposit UGX 52,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10035, name: "Blackark 18-inch Solar/Rechargeable Standing Fan with panel, remote, LED bulbs", category: "energy", price: 235000, preorderPrice: 235000, deposit: 58750, images: [BASE + "images/energy/blackark-18-inch-solar-stand-fan.jpg"], description: "Blackark 18-inch Solar/Rechargeable Standing Fan with panel, remote, LED bulbs. Pre-order price UGX 235,000. 25% deposit UGX 58,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10036, name: "Chloride 100L Evacuated-Tube Solar Water Heater", category: "energy", price: 2649000, preorderPrice: 2649000, deposit: 662250, images: [BASE + "images/energy/chloride-100l-solar-water-heater.jpg"], description: "Chloride 100L Evacuated-Tube Solar Water Heater. Pre-order price UGX 2,649,000. 25% deposit UGX 662,250. Kampala stock and delivery available. Installation is quoted separately. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10037, name: "Chloride 200L Evacuated-Tube Solar Water Heater", category: "energy", price: 2899000, preorderPrice: 2899000, deposit: 724750, images: [BASE + "images/energy/chloride-200l-solar-water-heater.jpg"], description: "Chloride 200L Evacuated-Tube Solar Water Heater. Pre-order price UGX 2,899,000. 25% deposit UGX 724,750. Kampala stock and delivery available. Installation is quoted separately. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10038, name: "EcoFlow River 2 Portable Power Station 256Wh / 300W", category: "energy", price: 769000, preorderPrice: 769000, deposit: 192250, images: [BASE + "images/energy/ecoflow-river-2-256wh.jpg"], description: "EcoFlow River 2 Portable Power Station 256Wh / 300W. Pre-order price UGX 769,000. 25% deposit UGX 192,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10039, name: "EcoFlow River 2 Max Portable Power Station 512Wh / 500W", category: "energy", price: 1249000, preorderPrice: 1249000, deposit: 312250, images: [BASE + "images/energy/ecoflow-river-2-max-512wh.jpg"], description: "EcoFlow River 2 Max Portable Power Station 512Wh / 500W. Pre-order price UGX 1,249,000. 25% deposit UGX 312,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10040, name: "EcoFlow Delta 3 Classic Portable Power Station 1024Wh / 1800W (10ms UPS)", category: "energy", price: 2099000, preorderPrice: 2099000, deposit: 524750, images: [BASE + "images/energy/ecoflow-delta-3-classic-1024wh.jpg"], description: "EcoFlow Delta 3 Classic Portable Power Station 1024Wh / 1800W (10ms UPS). Pre-order price UGX 2,099,000. 25% deposit UGX 524,750. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+  { id: 10041, name: "Dr Volt IQ-PG13A-DG Multipurpose Surge Protector with digital display", category: "energy", price: 65000, preorderPrice: 65000, deposit: 16250, images: [BASE + "images/energy/dr-volt-surge-protector-iq-pg13a.jpg"], description: "Dr Volt IQ-PG13A-DG Multipurpose Surge Protector with digital display. Pre-order price UGX 65,000. 25% deposit UGX 16,250. Kampala stock and delivery available. Reserve on WhatsApp with a 25% deposit." },
+];
+
+function mergeSiteEnergy() {
+  SITE_ENERGY.forEach(function(p) {
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteShirts() {
   SITE_SHIRTS.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
@@ -1591,8 +1644,38 @@ function renderElectronicsCard(p, idx) {
   return card;
 }
 
+
+function energyWaLink(p) {
+  var msg = "Hello AJ Scents & More, I would like to reserve the " + p.name + " with a 25% deposit of UGX " + Number(p.deposit).toLocaleString() + " (pre-order price UGX " + Number(p.preorderPrice || p.price).toLocaleString() + "). Kampala stock and installation.";
+  return "https://wa.me/256705127282?text=" + encodeURIComponent(msg);
+}
+
+function renderEnergyCard(p, idx) {
+  var card = document.createElement("div");
+  card.className = "product-card electronics-card energy-card";
+  card.setAttribute("data-energy-id", p.id);
+  var img = mainImage(p);
+  var price = p.preorderPrice || p.price;
+  card.innerHTML =
+    '<img src="' + img + '" alt="' + escapeHtml(p.name) + '" loading="' + ((typeof idx === "number" && idx < 12) ? "eager" : "lazy") + '" decoding="async" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'">' +
+    '<div class="product-info">' +
+      '<div class="category">Energy</div>' +
+      '<h3>' + escapeHtml(p.name) + '</h3>' +
+      '<div><span class="elec-badge">Kampala Stock · 25% Deposit</span></div>' +
+      '<div class="price">Pre-Order Price: UGX ' + Number(price).toLocaleString() + '</div>' +
+      '<div class="elec-deposit">25% Deposit: UGX ' + Number(p.deposit).toLocaleString() + '</div>' +
+      '<a class="elec-reserve" href="' + energyWaLink(p) + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Reserve with Deposit</a>' +
+    '</div>';
+  card.addEventListener("click", function(e) {
+    if (e.target.closest && e.target.closest("a")) return;
+    window.open(energyWaLink(p), "_blank");
+  });
+  return card;
+}
+
 function renderProductCard(p, idx) {
   if (p.category === "electronics") return renderElectronicsCard(p, idx);
+  if (p.category === "energy") return renderEnergyCard(p, idx);
   var card = document.createElement("div");
   card.className = "product-card";
   var safeName = String(p.name).replace(/"/g, "\x22");
@@ -2035,6 +2118,16 @@ function renderElectronicsBanner() {
   var b = document.getElementById("electronics-banner");
   var sf = document.getElementById("electronics-subfilters");
   if (!b) return;
+  if (currentFilter === "energy" && !searchQuery) {
+    b.innerHTML =
+      '<div class="eb-badge">Energy · Kampala Stock</div>' +
+      '<h3>Reserve Solar, Backup Power &amp; Pumps with a 25% Deposit</h3>' +
+      '<p>Pay a 25% deposit via MTN MoMo (0775 256 643) or Airtel Money (0705 127 282) to reserve Kampala-stocked energy products. Installation can be arranged in Kampala.</p>' +
+      '<div class="eb-pay"><span>MTN MoMo: <strong>0775 256 643</strong></span><span>Airtel Money: <strong>0705 127 282</strong></span></div>';
+    b.style.display = "block";
+    if (sf) sf.style.display = "none";
+    return;
+  }
   if (currentFilter !== "electronics" || searchQuery) {
     b.style.display = "none";
     if (sf) sf.style.display = "none";
@@ -2211,6 +2304,7 @@ async function loadProducts() {
   mergeSiteKids();
   mergeSiteWatches();
   mergeSiteElectronics();
+  mergeSiteEnergy();
   products.forEach(function(p) {
     usedIds[p.id] = true;
     usedNames[String(p.name || "").toLowerCase()] = true;
@@ -2238,6 +2332,7 @@ async function loadProducts() {
     mergeSiteKids();
     mergeSiteWatches();
     mergeSiteElectronics();
+  mergeSiteEnergy();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -2260,6 +2355,7 @@ async function loadProducts() {
     mergeSiteKids();
     mergeSiteWatches();
     mergeSiteElectronics();
+  mergeSiteEnergy();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -2287,6 +2383,7 @@ async function loadProducts() {
     mergeSiteKids();
     mergeSiteWatches();
     mergeSiteElectronics();
+  mergeSiteEnergy();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
@@ -2319,7 +2416,11 @@ function openProduct(id) {
   });
   document.getElementById("pd-category").textContent = p.category;
   document.getElementById("pd-name").textContent = p.name;
-  document.getElementById("pd-price").textContent = formatPrice(p);
+  document.getElementById("pd-price").textContent = p.category === "energy"
+    ? ("Pre-Order Price: UGX " + Number(p.preorderPrice || p.price).toLocaleString() + " · 25% Deposit: UGX " + Number(p.deposit).toLocaleString())
+    : formatPrice(p);
+  var pdAdd = document.getElementById("pd-add");
+  if (pdAdd) pdAdd.style.display = (p.category === "energy" || p.category === "electronics") ? "none" : "";
   document.getElementById("pd-desc").textContent = p.description || (
     p.name + " from AJ Scents & More. Category: " + p.category +
     ". Kampala delivery available. Choose size if needed, then add to cart or order on WhatsApp."
@@ -2833,9 +2934,9 @@ function runSearch(q) {
 
 
 // ===== Page 1 hero slider: one featured product from every active category =====
-var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "watches", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
-var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", watches: "Watches", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
-var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901 };
+var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
+var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
+var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901 };
 var luxIndex = 0;
 var luxTimer = null;
 var luxKey = "";
@@ -2867,6 +2968,10 @@ function luxPick(cat) {
 }
 
 function luxPriceText(p) {
+  if (p.category === "energy") {
+    var ep = p.preorderPrice || p.price;
+    return "Pre-Order Price: UGX " + Number(ep).toLocaleString() + " · 25% Deposit: UGX " + Number(p.deposit).toLocaleString();
+  }
   if (p.category === "electronics") {
     if (p.preorderPrice) return "Pre-Order Price: UGX " + Number(p.preorderPrice).toLocaleString();
     return "Pre-Order · Price on WhatsApp";
@@ -3147,6 +3252,10 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!currentProduct) return;
     var size = document.getElementById("pd-size").value;
     var sizeBit = size ? ("%0ASize: " + encodeURIComponent(size)) : "";
+    if (currentProduct.category === "energy" || (currentProduct.category === "electronics" && currentProduct.preorderPrice)) {
+      window.open(currentProduct.category === "energy" ? energyWaLink(currentProduct) : electronicsWaLink(currentProduct), "_blank");
+      return;
+    }
     var msg = "Hello AJ Scents & More,%0A%0AI want to order:%0A*" + encodeURIComponent(currentProduct.name) +
       "* — " + encodeURIComponent(formatPrice(currentProduct)) + sizeBit +
       "%0A%0AProduct link: " + encodeURIComponent(SITE_URL + "#product-" + currentProduct.id);
