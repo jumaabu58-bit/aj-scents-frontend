@@ -3568,5 +3568,64 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 })();
 </script>
+<!-- GoatCounter visitor analytics (privacy-friendly, no cookies) -->
+<script data-goatcounter="https://ajscents.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Log a virtual pageview when a visitor opens a category (Kids, Belts, Shirts, ...). */
+(function () {
+  try {
+    if (typeof openCatalog !== "function") return;
+    var originalOpenCatalog = openCatalog;
+    var lastSlug = null;
+    var queue = [];
+    function flush() {
+      if (!(window.goatcounter && typeof window.goatcounter.count === "function")) return false;
+      while (queue.length) {
+        try { window.goatcounter.count(queue.shift()); } catch (e) {}
+      }
+      return true;
+    }
+    function track(evt) {
+      queue.push(evt);
+      if (flush()) return;
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        if (flush() || tries > 40) clearInterval(timer);
+      }, 250);
+    }
+    function labelFor(slug) {
+      try {
+        if (typeof CATEGORY_META !== "undefined") {
+          for (var i = 0; i < CATEGORY_META.length; i++) {
+            if (CATEGORY_META[i].id === slug) return CATEGORY_META[i].label;
+          }
+        }
+      } catch (e) {}
+      return slug.charAt(0).toUpperCase() + slug.slice(1);
+    }
+    if (typeof showLandingHome === "function") {
+      var originalShowLandingHome = showLandingHome;
+      showLandingHome = function () {
+        lastSlug = null;
+        return originalShowLandingHome.apply(this, arguments);
+      };
+    }
+    openCatalog = function (cat, opts) {
+      var result = originalOpenCatalog.apply(this, arguments);
+      try {
+        var slug = String(cat || "all").toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
+        if (slug === "all") {
+          lastSlug = null;
+        } else if (slug !== lastSlug) {
+          lastSlug = slug;
+          track({ path: "/category/" + slug, title: "Category: " + labelFor(slug) });
+        }
+      } catch (e) {}
+      return result;
+    };
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
