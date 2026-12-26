@@ -3537,7 +3537,7 @@ document.addEventListener("DOMContentLoaded", function() {
     <strong>Install App</strong>
     <span>Add AJ Scents &amp; More to your home screen</span>
   </div>
-  <button type="button" id="aj-install-go">Install</button>
+  <button type="button" id="aj-install-go">Install App</button>
   <button type="button" id="aj-install-dismiss" aria-label="Dismiss install prompt">&times;</button>
 </div>
 
@@ -3564,6 +3564,9 @@ document.addEventListener("DOMContentLoaded", function() {
     banner.classList.add("show");
   }
   if (standalone || dismissed) hide();
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var tip = banner.querySelector(".aj-install-copy span");
+  if (isIOS) show();
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
@@ -3576,7 +3579,10 @@ document.addEventListener("DOMContentLoaded", function() {
   var go = document.getElementById("aj-install-go");
   var dismiss = document.getElementById("aj-install-dismiss");
   if (go) go.addEventListener("click", function () {
-    if (!deferred) return;
+    if (!deferred) {
+      if (isIOS && tip) tip.textContent = "Tap Share → Add to Home Screen to install AJ Scents & More";
+      return;
+    }
     deferred.prompt();
     deferred.userChoice.finally(function () {
       deferred = null;
