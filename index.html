@@ -648,6 +648,10 @@ footer a{color:var(--gold-bright)}
       <img id="rail-img-shoes" src="images/shoes/adidas-terrex-goretex-triple-black.svg" alt="Shoes" loading="lazy">
       <span>Shoes</span>
     </button>
+    <button class="rail-card" type="button" data-rail-cat="sandals" id="rail-sandals">
+      <img id="rail-img-sandals" src="images/sandals/hermes-izmir-leather-slide-navy-taupe.svg" alt="Sandals" loading="lazy">
+      <span>Sandals</span>
+    </button>
     <button class="rail-card" type="button" data-rail-cat="bags" id="rail-bags">
       <img id="rail-img-bags" src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg" alt="Bags" loading="lazy">
       <span>Bags</span>
@@ -987,6 +991,7 @@ const SIZE_OPTIONS = {
 const CATEGORY_META = [
   { id: "perfume", label: "Perfumes", icon: "fa-spray-can-sparkles" },
   { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
+  { id: "sandals", label: "Sandals", icon: "fa-shoe-prints" },
   { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
   { id: "trousers", label: "Trousers", icon: "fa-person" },
   { id: "suits", label: "Suits", icon: "fa-user-tie" },
@@ -1083,6 +1088,38 @@ const SITE_TROUSERS = [
   { id: 9505, name: "Pleated Wide-Leg Tailored Trousers — Olive Brown", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-olive-brown.svg"], description: "Pleated Wide-Leg Tailored Trousers, Olive Brown. UGX 100,000. Kampala delivery available." },
   { id: 9506, name: "Pleated Wide-Leg Tailored Trousers — Light Grey", category: "trousers", price: 100000, images: [BASE + "images/trousers/pleated-wide-leg-tailored-trousers-light-grey.svg"], description: "Pleated Wide-Leg Tailored Trousers, Light Grey. UGX 100,000. Kampala delivery available." }
 ];
+
+// Luxury sandals and slides from the shop photos. Each is UGX 150,000, in stock.
+const SITE_SANDALS = [
+  { id: 9701, name: "Hermès Izmir Leather Slide — Navy & Taupe", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-navy-taupe.svg"], description: "Hermès Izmir Leather Slide, Navy & Taupe. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9702, name: "Hermès Izmir Leather Slide — Taupe & Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-taupe-black.svg"], description: "Hermès Izmir Leather Slide, Taupe & Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9703, name: "Hermès Izmir Leather Slide — Triple Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-triple-black.svg"], description: "Hermès Izmir Leather Slide, Triple Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9704, name: "Hermès Izmir Leather Slide — White & Cognac Tan", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-white-cognac-tan.svg"], description: "Hermès Izmir Leather Slide, White & Cognac Tan. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9705, name: "Hermès Izmir Leather Slide — Crisp White & Navy", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-crisp-white-navy.svg"], description: "Hermès Izmir Leather Slide, Crisp White & Navy. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9706, name: "Zara Leather Buckle Slide — Jet Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-leather-buckle-slide-jet-black.svg"], description: "Zara Leather Buckle Slide, Jet Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9707, name: "Billionaire Woven Crest Slide — White", category: "sandals", price: 150000, images: [BASE + "images/sandals/billionaire-woven-crest-slide-white.svg"], description: "Billionaire Woven Crest Slide, White. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9708, name: "Zara Dual-Strap Leather Slide — White & Tan Sole", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-dual-strap-leather-slide-white-tan-sole.svg"], description: "Zara Dual-Strap Leather Slide, White & Tan Sole. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9709, name: "Ferragamo Crossover Leather Slide — Pure White", category: "sandals", price: 150000, images: [BASE + "images/sandals/ferragamo-crossover-leather-slide-pure-white.svg"], description: "Ferragamo Crossover Leather Slide, Pure White. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9710, name: "Hermès Izmir Leather Slide — Black & Royal Blue", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-izmir-leather-slide-black-royal-blue.svg"], description: "Hermès Izmir Leather Slide, Black & Royal Blue. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9711, name: "Pedro Stripe Thong Sandal — Black & White", category: "sandals", price: 150000, images: [BASE + "images/sandals/pedro-stripe-thong-sandal-black-white.svg"], description: "Pedro Stripe Thong Sandal, Black & White. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9712, name: "Zara Ribbed Leather Slide — Navy & Tan Footbed", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-ribbed-leather-slide-navy-tan-footbed.svg"], description: "Zara Ribbed Leather Slide, Navy & Tan Footbed. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9713, name: "Valentino Garavani VLTN Thong Sandal — All Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/valentino-garavani-vltn-thong-sandal-all-black.svg"], description: "Valentino Garavani VLTN Thong Sandal, All Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9714, name: "Pedro Stripe Thong Sandal — Olive & Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/pedro-stripe-thong-sandal-olive-black.svg"], description: "Pedro Stripe Thong Sandal, Olive & Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9715, name: "Zara Ribbed Leather Slide — White & Tan Footbed", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-ribbed-leather-slide-white-tan-footbed.svg"], description: "Zara Ribbed Leather Slide, White & Tan Footbed. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9716, name: "Hermès Oran Crystal-Studded Slide — White", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-oran-crystal-studded-slide-white.svg"], description: "Hermès Oran Crystal-Studded Slide, White. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9717, name: "Givenchy Paris Embossed Slide — Matte Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/givenchy-paris-embossed-slide-matte-black.svg"], description: "Givenchy Paris Embossed Slide, Matte Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9718, name: "Hermès Embossed-H Leather Slide — All Black", category: "sandals", price: 150000, images: [BASE + "images/sandals/hermes-embossed-h-leather-slide-all-black.svg"], description: "Hermès Embossed-H Leather Slide, All Black. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9719, name: "Zara Ribbed Leather Slide — Black & Tan Footbed", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-ribbed-leather-slide-black-tan-footbed.svg"], description: "Zara Ribbed Leather Slide, Black & Tan Footbed. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." }
+];
+
+function mergeSiteSandals() {
+  SITE_SANDALS.forEach(function(p) {
+    var key = String(p.name || "").toLowerCase();
+    if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
 
 let products = [];
 let cart = [];
@@ -1244,6 +1281,7 @@ function parseCSV(text) {
 
 function normalizeCategory(cat) {
   cat = (cat || "").toLowerCase().trim();
+  if (cat.indexOf("sandal") >= 0 || cat.indexOf("slide") >= 0) return "sandals";
   if (cat.indexOf("shoe") >= 0) return "shoes";
   if (cat.indexOf("bag") >= 0) return "bags";
   if (cat.indexOf("perfume") >= 0 || cat.indexOf("scent") >= 0) return "perfume";
@@ -1465,7 +1503,7 @@ function renderFeatured() {
 
 function updateRailImages() {
   try {
-    var map = { perfume: "rail-img-perfume", shoes: "rail-img-shoes", bags: "rail-img-bags", shirts: "rail-img-shirts", trousers: "rail-img-trousers" };
+    var map = { perfume: "rail-img-perfume", shoes: "rail-img-shoes", sandals: "rail-img-sandals", bags: "rail-img-bags", shirts: "rail-img-shirts", trousers: "rail-img-trousers" };
     Object.keys(map).forEach(function(cat) {
       var p = products.find(function(x) { return x.category === cat; });
       if (cat === "shoes") {
@@ -1603,6 +1641,7 @@ function productSearchBlob(p) {
   if (Array.isArray(p.tags)) bits.push(p.tags.join(" "));
   var cat = String(p.category || "").toLowerCase();
   if (cat === "shoes") bits.push("sneakers sneaker shoe");
+  if (cat === "sandals") bits.push("sandal sandals slide slides slippers");
   if (cat === "trousers") bits.push("pants slacks trouser");
   if (cat === "perfume") bits.push("perfumes cologne fragrance scent scents");
   if (cat === "bags") bits.push("bag backpack handbag");
@@ -1951,6 +1990,7 @@ async function loadProducts() {
     mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteSandals();
     mergeSiteElectronics();
     mergeSiteElectronics();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
@@ -1967,6 +2007,7 @@ async function loadProducts() {
     mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteSandals();
     mergeSiteElectronics();
     mergeSiteElectronics();
     setStatus("Showing backup products (sheet unavailable)");
@@ -1992,6 +2033,7 @@ async function loadProducts() {
       mergeSiteShoes();
     mergeSiteShirts();
     mergeSiteTrousers();
+    mergeSiteSandals();
     mergeSiteElectronics();
     mergeSiteElectronics();
       setStatus(products.length + " products (sheet + more)");
