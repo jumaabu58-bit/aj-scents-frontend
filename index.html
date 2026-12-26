@@ -590,6 +590,89 @@ footer a{color:var(--gold-bright)}
   #aj-install-banner{bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
 }
 </style>
+<style id="aj-two-page-style">
+/* ===== Two-page layout: Page 1 landing (hero slider + category tabs) and Page 2 Full Catalogue ===== */
+.nav-links{display:flex}
+.nav-links a.nav-page{padding:6px 2px;border-bottom:1px solid transparent;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}
+.nav-links a.nav-page.active{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-catalog-btn{display:none}
+#landing-page{display:block;background:#0c0c0e}
+body.catalog-mode #landing-page{display:none}
+body:not(.catalog-mode) #home-view > .hero-band,
+body:not(.catalog-mode) #home-view > #category-rail,
+body:not(.catalog-mode) #home-view > #featured-section,
+body:not(.catalog-mode) #home-view > #recent-section{display:none !important}
+body.catalog-mode #home-view > .hero-band,
+body.catalog-mode #home-view > #category-rail,
+body.catalog-mode #home-view > #featured-section,
+body.catalog-mode #home-view > #recent-section{display:none !important}
+body:not(.catalog-mode) #home-view > .section-wide{display:none}
+.lux-hero{position:relative;max-width:1240px;margin:0 auto;padding:104px 5% 18px;overflow:hidden;touch-action:pan-y}
+.lux-slides{position:relative;min-height:560px}
+.lux-slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s;pointer-events:none}
+.lux-slide.active{position:relative;opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease;pointer-events:auto}
+.lux-frame{position:relative;background:linear-gradient(160deg,#141416,#0c0c0e);border:1px solid rgba(212,175,55,.55);padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.lux-frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,74,.28);pointer-events:none}
+.lux-frame img{display:block;width:100%;height:520px;object-fit:contain;background:#fff;cursor:pointer}
+.lux-copy{padding:10px 0}
+.lux-eyebrow{display:inline-block;color:#d4af37;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+.lux-brand{font-family:'Cormorant Garamond',Georgia,serif;color:#c8a24a;font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
+.lux-copy h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.05;color:#f6f1e9;margin:12px 0 14px;text-transform:capitalize}
+.lux-price{color:#d4af37;font-size:1.35rem;letter-spacing:.04em;margin-bottom:10px;font-weight:500}
+.lux-tag{color:#bdb5a8;font-size:.95rem;max-width:440px;margin-bottom:26px}
+.lux-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lux-btn{appearance:none;cursor:pointer;border-radius:0;padding:14px 26px;font-family:Inter,sans-serif;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;min-height:48px;transition:background .2s,color .2s}
+.lux-btn-gold{background:linear-gradient(135deg,#e6c878,#d4af37 55%,#c8a24a);color:#0c0c0e;border:1px solid #d4af37}
+.lux-btn-gold:hover{background:#f1d99a}
+.lux-btn-ghost{background:transparent;color:#f1d99a;border:1px solid rgba(212,175,55,.7)}
+.lux-btn-ghost:hover{background:rgba(212,175,55,.12)}
+.lux-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(212,175,55,.6);background:rgba(12,12,14,.75);color:#d4af37;cursor:pointer;font-size:1rem}
+.lux-arrow:hover{background:#d4af37;color:#0c0c0e}
+.lux-prev{left:1.2%}
+.lux-next{right:1.2%}
+.lux-dots{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.lux-dot{width:9px;height:9px;border-radius:50%;border:1px solid #d4af37;background:transparent;padding:0;cursor:pointer;transition:all .25s}
+.lux-dot.active{background:#d4af37;width:28px;border-radius:999px}
+.home-cats{max-width:1240px;margin:0 auto;padding:34px 5% 10px;border-top:1px solid rgba(212,175,55,.22)}
+.home-cats-head{text-align:center;margin-bottom:20px}
+.home-cats-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2rem;color:#f6f1e9;margin-top:4px}
+.home-cat-tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.home-cat-tab{appearance:none;cursor:pointer;background:#101012;border:1px solid rgba(212,175,55,.38);color:#f3eee6;padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:Inter,sans-serif;transition:border-color .2s,background .2s,transform .2s;min-height:92px;justify-content:center}
+.home-cat-tab:hover,.home-cat-tab:focus-visible{border-color:#d4af37;background:#16150f;transform:translateY(-2px);outline:none}
+.home-cat-tab i{color:#d4af37;font-size:1.15rem}
+.home-cat-tab .tab-label{font-size:.86rem;letter-spacing:.06em}
+.home-cat-tab .tab-count{font-size:.72rem;color:#a89f90;letter-spacing:.04em}
+.trust-strip{max-width:1240px;margin:26px auto 0;padding:16px 5%;border-top:1px solid rgba(212,175,55,.28);border-bottom:1px solid rgba(212,175,55,.28);display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;color:#d8cfbf;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.trust-strip i{color:#d4af37;margin-right:6px}
+.trust-dot{color:#d4af37}
+.catalog-cat-grid{margin:6px 0 22px}
+body.catalog-mode #catalog-section{padding-top:96px}
+@media (max-width:900px){
+  .lux-slide{grid-template-columns:1fr;gap:22px}
+  .lux-frame img{height:400px}
+  .lux-slides{min-height:0}
+  .lux-copy{text-align:center}
+  .lux-tag{margin-left:auto;margin-right:auto}
+  .lux-actions{justify-content:center}
+  .lux-arrow{top:230px}
+}
+@media (max-width:768px){
+  .nav-links{display:flex !important;gap:12px}
+  .nav-links a.nav-page{font-size:.7rem;letter-spacing:.08em}
+  .lux-hero{padding:118px 4% 10px}
+  .lux-frame{padding:8px}
+  .lux-frame img{height:340px}
+  .lux-arrow{width:38px;height:38px;top:190px}
+  .lux-prev{left:2px}.lux-next{right:2px}
+  .home-cat-tabs{grid-template-columns:repeat(3,1fr);gap:8px}
+  .home-cat-tab{padding:12px 6px;min-height:84px}
+  .home-cat-tab .tab-label{font-size:.76rem}
+  .trust-strip{font-size:.7rem;gap:8px;letter-spacing:.05em}
+  body.catalog-mode #catalog-section{padding-top:112px}
+}
+@media (max-width:420px){.home-cat-tabs{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.lux-slide{transition:none}}
+</style>
 </head>
 <body>
 <header>
@@ -600,31 +683,47 @@ footer a{color:var(--gold-bright)}
       <i class="fas fa-search"></i>
     </div>
     <div class="nav-links">
-      <a href="#categories" id="nav-shop">Shop</a>
-      <a href="#how-to-order">How to order</a>
-      <a href="#delivery">Delivery</a>
-      <a href="#tracker">Track</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@empireshoesandgarments" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" id="nav-home" class="nav-page active">Home</a>
+      <a href="#catalog" id="nav-catalog" class="nav-page">See Everything</a>
     </div>
     <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
     <div class="cart-icon" id="cart-icon" role="button" tabindex="0" aria-label="Open shopping bag"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></div>
   </div>
 </header>
 <div class="mobile-nav" id="mobile-nav">
-  <a href="#categories" data-nav="shop">Shop</a>
+  <a href="#" data-nav="home">Home</a>
+  <a href="#catalog" data-nav="catalog">See Everything</a>
   <a href="#how-to-order">How to order</a>
   <a href="#delivery">Delivery</a>
-  <a href="#tracker">Track order</a>
-  <a href="#about">About</a>
   <a href="#contact">Contact</a>
-  <a href="https://www.instagram.com/juma.abu.79/" target="_blank" rel="noopener">Instagram</a>
-  <a href="https://www.tiktok.com/@empireshoesandgarments" target="_blank" rel="noopener">TikTok</a>
 </div>
 
 <div id="home-view">
+  <div id="landing-page">
+    <section class="lux-hero" id="lux-hero" aria-roledescription="carousel" aria-label="Featured pieces from every category">
+      <div class="lux-slides" id="lux-slides"></div>
+      <button type="button" class="lux-arrow lux-prev" id="lux-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+      <button type="button" class="lux-arrow lux-next" id="lux-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+      <div class="lux-dots" id="lux-dots" role="tablist" aria-label="Slides"></div>
+    </section>
+
+    <section class="home-cats" id="home-cats" aria-label="Shop by category">
+      <div class="home-cats-head">
+        <span class="lux-eyebrow">Shop by category</span>
+        <h2>The Collection</h2>
+      </div>
+      <div class="home-cat-tabs" id="home-cat-tabs"></div>
+    </section>
+
+    <div class="trust-strip" id="trust-strip" aria-label="Delivery and payment">
+      <span><i class="fas fa-truck"></i> Kampala Same-Day Delivery</span>
+      <span class="trust-dot">&middot;</span>
+      <span><i class="fas fa-mobile-screen"></i> MTN MoMo / Airtel Money / Cash on Delivery</span>
+      <span class="trust-dot">&middot;</span>
+      <span><i class="fas fa-store"></i> Bombo Road Pickup</span>
+    </div>
+  </div>
+
   <div class="hero-band">
   <section class="hero">
     <div class="hero-copy">
@@ -679,13 +778,6 @@ footer a{color:var(--gold-bright)}
     </button>
   </section>
 
-  <section class="section" id="categories">
-    <h2>The house</h2>
-    <p class="section-sub">Categories and pieces from the collection.</p>
-    <div class="status-bar" id="load-status">Loading products from Google Sheet…</div>
-    <div class="cat-grid" id="cat-grid"></div>
-  </section>
-
   <section class="section" id="featured-section">
     <h2>Selected for the house</h2>
     <p class="section-sub">Selected pieces from the house collection.</p>
@@ -701,10 +793,12 @@ footer a{color:var(--gold-bright)}
 
   <section class="section" id="catalog-section">
     <div class="catalog-head">
-      <h2 id="catalog-title">Full catalog</h2>
-      <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px">Back to home</button>
+      <h2 id="catalog-title">Full Catalogue</h2>
+      <button class="btn btn-outline" id="back-home-catalog" style="border-radius:10px;padding:10px 16px">&larr; Back to Home</button>
     </div>
     <p class="section-sub" id="catalog-sub">Browse all products or filter by category and price.</p>
+    <div class="status-bar" id="load-status">Loading products from Google Sheet…</div>
+    <div id="categories"><div class="cat-grid catalog-cat-grid" id="cat-grid"></div></div>
     <div class="filters" id="filters"></div>
     <div class="price-filters" id="price-filters"></div>
     <div class="sort-row">
@@ -1143,6 +1237,30 @@ function mergeSiteKids() {
     products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
   });
 }
+// Watches from the shop photos. Each is UGX 150,000.
+const SITE_WATCHES = [
+  { id: 9911, name: "Winstar Luxury Watch Duo Set", category: "watches", price: 150000, images: [BASE + "images/watches/01-winstar-duo.jpg"], description: "Winstar Luxury Watch Duo Set. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9912, name: "SKMEI Classic Gold Watch", category: "watches", price: 150000, images: [BASE + "images/watches/02-skmei-gold.jpg"], description: "SKMEI Classic Gold Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9913, name: "Mattluri Executive Watch Duo Set", category: "watches", price: 150000, images: [BASE + "images/watches/03-mattluri-duo.jpg"], description: "Mattluri Executive Watch Duo Set. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9914, name: "Winstar Luxury Watch Trio Set", category: "watches", price: 150000, images: [BASE + "images/watches/04-winstar-trio.jpg"], description: "Winstar Luxury Watch Trio Set. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9915, name: "Mattluri Gold & Black Watch", category: "watches", price: 150000, images: [BASE + "images/watches/05-mattluri-gold-black.jpg"], description: "Mattluri Gold & Black Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9916, name: "SKMEI Rose Gold Watch", category: "watches", price: 150000, images: [BASE + "images/watches/06-skmei-rosegold.jpg"], description: "SKMEI Rose Gold Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9917, name: "SKMEI Classic Silver Watch", category: "watches", price: 150000, images: [BASE + "images/watches/07-skmei-silver.jpg"], description: "SKMEI Classic Silver Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9918, name: "SKMEI Wheel Dial Black Watch", category: "watches", price: 150000, images: [BASE + "images/watches/08-skmei-wheel-black.jpg"], description: "SKMEI Wheel Dial Black Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9919, name: "SKMEI Zoomlens Black Watch", category: "watches", price: 150000, images: [BASE + "images/watches/09-skmei-zoomlens-black.jpg"], description: "SKMEI Zoomlens Black Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9920, name: "SKMEI Classic Leather Strap Watch", category: "watches", price: 150000, images: [BASE + "images/watches/10-skmei-classic-leather.jpg"], description: "SKMEI Classic Leather Strap Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9921, name: "Fossil Silver & Black Watch", category: "watches", price: 150000, images: [BASE + "images/watches/11-fossil-silver-black.jpg"], description: "Fossil Silver & Black Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." }
+];
+
+function mergeSiteWatches() {
+  SITE_WATCHES.forEach(function(p) {
+    var key = String(p.name || "").toLowerCase();
+    if (products.some(function(x) { return String(x.name || "").toLowerCase() === key; })) return;
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteSandals() {
   SITE_SANDALS.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
@@ -1997,7 +2115,7 @@ function renderCatalog() {
     bindProductCardEvents(container);
   }
   var meta = CATEGORY_META.find(function(c) { return c.id === currentFilter; });
-  document.getElementById("catalog-title").textContent = searchQuery ? ('Search: "' + searchQuery + '"') : (meta ? meta.label : "Full catalog");
+  document.getElementById("catalog-title").textContent = searchQuery ? ('Search: "' + searchQuery + '"') : (meta ? meta.label : "Full Catalogue");
   document.getElementById("catalog-sub").textContent = list.length + " product" + (list.length === 1 ? "" : "s");
   renderElectronicsBanner();
   renderKidsSubfilters();
@@ -2005,22 +2123,35 @@ function renderCatalog() {
   renderPriceFilters();
 }
 
-function openCatalog(cat) {
+var catalogReturnFilter = "all";
+
+function setNavPage(page) {
+  var h = document.getElementById("nav-home");
+  var c = document.getElementById("nav-catalog");
+  if (h) h.classList.toggle("active", page === "home");
+  if (c) c.classList.toggle("active", page === "catalog");
+}
+
+function openCatalog(cat, opts) {
+  opts = opts || {};
   currentFilter = cat || "all";
+  catalogReturnFilter = currentFilter;
   if (currentFilter !== "electronics") currentElectronicsSub = "all";
   if (currentFilter !== "kids") currentKidsSub = "all";
   showHome();
-  document.getElementById("featured-section").style.display = "none";
-  document.getElementById("categories").style.display = "none";
-  document.getElementById("recent-section").style.display = "none";
+  document.body.classList.add("catalog-mode");
+  document.getElementById("categories").style.display = "block";
   document.getElementById("catalog-section").style.display = "block";
   renderCatalog();
-  document.getElementById("catalog-section").scrollIntoView({ behavior: "smooth" });
+  window.scrollTo(0, 0);
+  if (!opts.fromRoute && location.hash !== "#catalog") history.pushState({ page: "catalog" }, "", "#catalog");
+  setNavPage("catalog");
+  luxStop();
 }
 
-function showLandingHome() {
-  document.getElementById("featured-section").style.display = "block";
-  document.getElementById("categories").style.display = "block";
+function showLandingHome(opts) {
+  opts = opts || {};
+  document.body.classList.remove("catalog-mode");
   document.getElementById("catalog-section").style.display = "none";
   currentFilter = "all";
   currentPrice = "all";
@@ -2028,8 +2159,10 @@ function showLandingHome() {
   var si = document.getElementById("global-search");
   if (si) si.value = "";
   showHome();
-  renderRecent();
+  if (!opts.fromRoute && location.hash === "#catalog") history.pushState({ page: "home" }, "", location.pathname + location.search);
+  setNavPage("home");
   window.scrollTo(0, 0);
+  luxStart();
 }
 
 function productSortKey(p) {
@@ -2059,6 +2192,8 @@ function refreshUI() {
     return 0;
   });
   renderCategoryCards();
+  renderHomeCategoryTabs();
+  renderLuxSlider();
   renderFeatured();
   renderRecent();
   if (document.getElementById("catalog-section").style.display === "block") renderCatalog();
@@ -2074,6 +2209,7 @@ async function loadProducts() {
   mergeSiteTrousers();
   mergeSiteSandals();
   mergeSiteKids();
+  mergeSiteWatches();
   mergeSiteElectronics();
   products.forEach(function(p) {
     usedIds[p.id] = true;
@@ -2100,6 +2236,7 @@ async function loadProducts() {
     mergeSiteTrousers();
     mergeSiteSandals();
     mergeSiteKids();
+    mergeSiteWatches();
     mergeSiteElectronics();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
@@ -2121,6 +2258,7 @@ async function loadProducts() {
     mergeSiteTrousers();
     mergeSiteSandals();
     mergeSiteKids();
+    mergeSiteWatches();
     mergeSiteElectronics();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
@@ -2147,6 +2285,7 @@ async function loadProducts() {
     mergeSiteTrousers();
     mergeSiteSandals();
     mergeSiteKids();
+    mergeSiteWatches();
     mergeSiteElectronics();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
@@ -2220,7 +2359,13 @@ function handleRoute() {
   if (hash.indexOf("#product-") === 0) {
     var id = parseInt(hash.replace("#product-", ""), 10);
     if (id) openProduct(id);
-  } else showHome();
+  } else if (hash.indexOf("#catalog") === 0) {
+    showHome();
+    if (!document.body.classList.contains("catalog-mode")) openCatalog(catalogReturnFilter || "all", { fromRoute: true });
+  } else {
+    showHome();
+    if (document.body.classList.contains("catalog-mode")) showLandingHome({ fromRoute: true });
+  }
 }
 
 function showToast(text) {
@@ -2686,8 +2831,177 @@ function runSearch(q) {
   openCatalog("all");
 }
 
+
+// ===== Page 1 hero slider: one featured product from every active category =====
+var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "watches", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
+var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", watches: "Watches", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
+var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901 };
+var luxIndex = 0;
+var luxTimer = null;
+var luxKey = "";
+var luxPaused = false;
+
+function luxPick(cat) {
+  var list = products.filter(function(p) { return p.category === cat; });
+  if (!list.length) return null;
+  if (cat === "shoes") {
+    var lead = list.find(function(p) { return p.id === 9104; });
+    if (lead) return lead;
+  }
+  if (cat === "electronics") {
+    var phone = list.find(function(p) { return p.id === 9602; });
+    if (phone) return phone;
+    var anyPhone = list.find(function(p) { return p.subcategory === "phones"; });
+    if (anyPhone) return anyPhone;
+  }
+  var pref = LUX_PREFERRED[cat];
+  if (typeof pref === "number") {
+    var byId = list.find(function(p) { return p.id === pref; });
+    if (byId) return byId;
+  } else if (typeof pref === "string") {
+    var byName = list.find(function(p) { return String(p.name || "").trim().toLowerCase() === pref; });
+    if (byName) return byName;
+  }
+  var withPhoto = list.find(function(p) { return mainImage(p) !== FALLBACK_IMG; });
+  return withPhoto || list[0];
+}
+
+function luxPriceText(p) {
+  if (p.category === "electronics") {
+    if (p.preorderPrice) return "Pre-Order Price: UGX " + Number(p.preorderPrice).toLocaleString();
+    return "Pre-Order · Price on WhatsApp";
+  }
+  return formatPrice(p);
+}
+
+function renderLuxSlider() {
+  var wrap = document.getElementById("lux-slides");
+  var dots = document.getElementById("lux-dots");
+  if (!wrap || !dots) return;
+  var slides = [];
+  LUX_ORDER.forEach(function(cat) {
+    var p = luxPick(cat);
+    if (p) slides.push({ cat: cat, p: p });
+  });
+  var key = slides.map(function(s) { return s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
+  if (key === luxKey) return;
+  luxKey = key;
+  wrap.innerHTML = "";
+  dots.innerHTML = "";
+  slides.forEach(function(s, i) {
+    var p = s.p;
+    var slide = document.createElement("div");
+    slide.className = "lux-slide" + (i === 0 ? " active" : "");
+    slide.setAttribute("data-cat", s.cat);
+    slide.setAttribute("role", "group");
+    slide.setAttribute("aria-roledescription", "slide");
+    slide.innerHTML =
+      '<div class="lux-frame"><img src="' + mainImage(p) + '" alt="' + escapeHtml(p.name) + '" loading="eager" decoding="async" data-id="' + p.id + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"></div>' +
+      '<div class="lux-copy">' +
+        '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
+        '<span class="lux-eyebrow">' + escapeHtml(LUX_EYEBROW[s.cat] || s.cat) + '</span>' +
+        '<h1>' + escapeHtml(String(p.name || "").trim()) + '</h1>' +
+        '<div class="lux-price">' + luxPriceText(p) + '</div>' +
+        '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
+        '<div class="lux-actions">' +
+          '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="' + p.id + '">View Item</button>' +
+          '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+        '</div>' +
+      '</div>';
+    wrap.appendChild(slide);
+    var dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "lux-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (LUX_EYEBROW[s.cat] || s.cat));
+    dot.addEventListener("click", function() { luxGo(i); luxStart(); });
+    dots.appendChild(dot);
+  });
+  wrap.querySelectorAll(".lux-view, .lux-frame img").forEach(function(el) {
+    el.addEventListener("click", function() { openProduct(parseInt(this.getAttribute("data-id"), 10)); });
+  });
+  wrap.querySelectorAll(".lux-all").forEach(function(btn) {
+    btn.addEventListener("click", function() { openCatalog("all"); });
+  });
+  if (luxIndex >= slides.length) luxIndex = 0;
+  luxGo(luxIndex);
+  luxStart();
+}
+
+function luxGo(i) {
+  var slides = document.querySelectorAll("#lux-slides .lux-slide");
+  var dots = document.querySelectorAll("#lux-dots .lux-dot");
+  if (!slides.length) return;
+  luxIndex = (i + slides.length) % slides.length;
+  slides.forEach(function(el, k) { el.classList.toggle("active", k === luxIndex); });
+  dots.forEach(function(el, k) { el.classList.toggle("active", k === luxIndex); });
+}
+
+function luxStop() {
+  if (luxTimer) { clearInterval(luxTimer); luxTimer = null; }
+}
+
+function luxStart() {
+  luxStop();
+  if (luxPaused) return;
+  if (document.body.classList.contains("catalog-mode")) return;
+  if (document.querySelectorAll("#lux-slides .lux-slide").length < 2) return;
+  luxTimer = setInterval(function() { luxGo(luxIndex + 1); }, 4500);
+}
+
+function renderHomeCategoryTabs() {
+  var box = document.getElementById("home-cat-tabs");
+  if (!box) return;
+  var counts = countByCategory();
+  box.innerHTML = "";
+  var all = document.createElement("button");
+  all.type = "button";
+  all.className = "home-cat-tab";
+  all.innerHTML = '<i class="fas fa-border-all"></i><span class="tab-label">All Products</span><span class="tab-count">' + products.length + ' items</span>';
+  all.addEventListener("click", function() { openCatalog("all"); });
+  box.appendChild(all);
+  CATEGORY_META.forEach(function(c) {
+    var n = counts[c.id] || 0;
+    if (n === 0) return;
+    var label = c.id === "electronics" ? "Phones & Electronics" : c.label;
+    var tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "home-cat-tab";
+    tab.setAttribute("data-home-cat", c.id);
+    tab.innerHTML = '<i class="fas ' + c.icon + '"></i><span class="tab-label">' + escapeHtml(label) + '</span><span class="tab-count">' + n + ' item' + (n === 1 ? "" : "s") + '</span>';
+    tab.addEventListener("click", function() { openCatalog(c.id); });
+    box.appendChild(tab);
+  });
+}
+
+function initLuxSlider() {
+  var hero = document.getElementById("lux-hero");
+  if (!hero) return;
+  var prev = document.getElementById("lux-prev");
+  var next = document.getElementById("lux-next");
+  if (prev) prev.addEventListener("click", function() { luxGo(luxIndex - 1); luxStart(); });
+  if (next) next.addEventListener("click", function() { luxGo(luxIndex + 1); luxStart(); });
+  hero.addEventListener("mouseenter", function() { luxPaused = true; luxStop(); });
+  hero.addEventListener("mouseleave", function() { luxPaused = false; luxStart(); });
+  var startX = null, startY = null;
+  hero.addEventListener("touchstart", function(e) {
+    luxPaused = true; luxStop();
+    if (e.touches && e.touches[0]) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }
+  }, { passive: true });
+  hero.addEventListener("touchend", function(e) {
+    var t = e.changedTouches && e.changedTouches[0];
+    if (t && startX !== null) {
+      var dx = t.clientX - startX, dy = t.clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) luxGo(luxIndex + (dx < 0 ? 1 : -1));
+    }
+    startX = null; startY = null;
+    luxPaused = false; luxStart();
+  }, { passive: true });
+  document.addEventListener("visibilitychange", function() { if (document.hidden) luxStop(); else luxStart(); });
+}
+
 document.addEventListener("DOMContentLoaded", function() {
   loadProducts();
+  initLuxSlider();
   handleRoute();
   window.addEventListener("hashchange", handleRoute);
   window.addEventListener("popstate", handleRoute);
@@ -2700,20 +3014,20 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
   document.getElementById("back-home-catalog").addEventListener("click", showLandingHome);
-  document.getElementById("nav-shop").addEventListener("click", function(e) {
+  document.getElementById("nav-home").addEventListener("click", function(e) {
     e.preventDefault();
     showLandingHome();
-    document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
   });
-  document.getElementById("shop-now-btn").addEventListener("click", function() {
-    showLandingHome();
-    document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("nav-catalog").addEventListener("click", function(e) {
+    e.preventDefault();
+    openCatalog("all");
   });
+  var shopNowBtn = document.getElementById("shop-now-btn");
+  if (shopNowBtn) shopNowBtn.addEventListener("click", function() { openCatalog("all"); });
   var browseHouse = document.getElementById("browse-house-btn");
   if (browseHouse) {
     browseHouse.addEventListener("click", function() {
-      showLandingHome();
-      document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
+      openCatalog("all");
     });
   }
   document.querySelectorAll("[data-rail-cat]").forEach(function(btn) {
@@ -2740,9 +3054,13 @@ document.addEventListener("DOMContentLoaded", function() {
   document.querySelectorAll("#mobile-nav a").forEach(function(a) {
     a.addEventListener("click", function() {
       document.getElementById("mobile-nav").classList.remove("open");
-      if (this.getAttribute("data-nav") === "shop") {
+      var navKind = this.getAttribute("data-nav");
+      if (navKind === "home") {
         showLandingHome();
-        setTimeout(function() { document.getElementById("categories").scrollIntoView({ behavior: "smooth" }); }, 50);
+      } else if (navKind === "catalog") {
+        openCatalog("all");
+      } else if (this.getAttribute("href") && this.getAttribute("href").charAt(0) === "#") {
+        if (!document.body.classList.contains("catalog-mode")) openCatalog(catalogReturnFilter || "all");
       }
     });
   });
@@ -2760,10 +3078,9 @@ document.addEventListener("DOMContentLoaded", function() {
         var which = btn.getAttribute("data-bottom-nav");
         setBottomNavActive(which);
         if (which === "home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          showLandingHome();
         } else if (which === "categories") {
-          var target = document.getElementById("category-rail") || document.getElementById("catalog-section");
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          openCatalog("all");
         } else if (which === "bag") {
           openCart();
         } else if (which === "contact") {
