@@ -7,18 +7,18 @@
 <meta name="description" content="AJ Scents & More — premium perfumes, shoes, bags, clothes and watches delivered in Kampala, Uganda. Order on WhatsApp or pay by card.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="keywords" content="AJ Scents, perfume Kampala, shoes Uganda, bags, watches, WhatsApp shop">
-<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AJ Scents">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <meta property="og:title" content="AJ Scents & More | Premium Lifestyle">
 <meta property="og:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
-<meta property="og:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg">
+<meta property="og:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg?v=2">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
 <meta property="og:site_name" content="AJ Scents & More">
@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AJ Scents & More | Premium Lifestyle">
 <meta name="twitter:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
-<meta name="twitter:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg">
+<meta name="twitter:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg?v=2">
 <link rel="canonical" href="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
@@ -701,11 +701,25 @@ body.catalog-mode #catalog-section{padding-top:96px}
   .logo-sub{font-size:.46rem;letter-spacing:.08em}
 }
 </style>
+
+<style id="aj-see-all-cta-style">
+.see-all-banner{display:flex;justify-content:center;padding:12px 5% 4px;background:#0c0c0e}
+.see-all-below{padding:8px 5% 18px}
+.see-all-cta{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:min(100%,420px);min-height:52px;padding:14px 28px;border:1px solid #f1d99a;border-radius:0;background:linear-gradient(135deg,#f6e2a0,#d4af37 55%,#c8a24a);color:#140f06;font-family:Inter,sans-serif;font-size:1rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px rgba(212,175,55,.28)}
+.see-all-cta:hover,.see-all-cta:focus-visible{filter:brightness(1.06);outline:2px solid #f7d774;outline-offset:3px}
+header .nav-links a.nav-see-all{background:linear-gradient(135deg,#f6e2a0,#d4af37 60%,#c8a24a)!important;color:#140f06!important;border:1px solid #f1d99a!important;border-bottom:1px solid #f1d99a!important;border-radius:999px;padding:8px 14px!important;font-weight:800!important;letter-spacing:.08em!important;min-height:40px}
+body.catalog-mode .see-all-banner{display:none}
+@media (max-width:768px){
+  .see-all-banner{padding:10px 4% 2px}
+  .see-all-cta{min-height:50px;font-size:.95rem;letter-spacing:.1em}
+  header .nav-links a.nav-see-all{font-size:.72rem!important;padding:8px 12px!important}
+}
+</style>
 </head>
 <body>
 <header>
   <div class="brand-lockup" id="logo-home">
-    <img src="images/aj-logo-emblem.jpg" alt="AJ Scents & More logo" class="logo-emblem" width="360" height="360">
+    <img src="images/aj-logo-emblem.jpg?v=2" alt="AJ Scents & More logo" class="logo-emblem" width="360" height="360">
     <div class="logo">AJ SCENTS &amp; MORE<span class="logo-sub">HOUSE COLLECTION · KAMPALA</span></div>
   </div>
   <div class="header-right">
@@ -715,7 +729,7 @@ body.catalog-mode #catalog-section{padding-top:96px}
     </div>
     <div class="nav-links">
       <a href="#" id="nav-home" class="nav-page active">Home</a>
-      <a href="#catalog" id="nav-catalog" class="nav-page">See Everything</a>
+      <a href="#catalog" id="nav-catalog" class="nav-page nav-see-all">See Everything →</a>
     </div>
     <button class="menu-toggle" id="menu-toggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
     <div class="cart-icon" id="cart-icon" role="button" tabindex="0" aria-label="Open shopping bag"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></div>
@@ -731,12 +745,19 @@ body.catalog-mode #catalog-section{padding-top:96px}
 
 <div id="home-view">
   <div id="landing-page">
+    <div class="see-all-banner">
+      <button type="button" class="see-all-cta" id="see-all-top">See Everything →</button>
+    </div>
     <section class="lux-hero" id="lux-hero" aria-roledescription="carousel" aria-label="Featured pieces from every category">
       <div class="lux-slides" id="lux-slides"></div>
       <button type="button" class="lux-arrow lux-prev" id="lux-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
       <button type="button" class="lux-arrow lux-next" id="lux-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
       <div class="lux-dots" id="lux-dots" role="tablist" aria-label="Slides"></div>
     </section>
+
+    <div class="see-all-banner see-all-below">
+      <button type="button" class="see-all-cta" id="see-all-below">See Everything →</button>
+    </div>
 
     <section class="home-cats" id="home-cats" aria-label="Shop by category">
       <div class="home-cats-head">
@@ -1085,7 +1106,7 @@ body.catalog-mode #catalog-section{padding-top:96px}
 
 <a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 <footer>
-  <img src="images/aj-logo-full.jpg" alt="AJ Scents & More — House Collection · Kampala" class="footer-logo" width="600" height="600">
+  <img src="images/aj-logo-full.jpg?v=2" alt="AJ Scents & More — House Collection · Kampala" class="footer-logo" width="600" height="600">
   <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
   <div class="pay-badges" aria-label="Accepted payment methods">
     <span><i class="fas fa-mobile-screen"></i> MTN MoMo</span>
@@ -3154,6 +3175,11 @@ document.addEventListener("DOMContentLoaded", function() {
   document.getElementById("nav-home").addEventListener("click", function(e) {
     e.preventDefault();
     showLandingHome();
+  });
+
+  ["see-all-top", "see-all-below"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function() { openCatalog("all"); });
   });
   document.getElementById("nav-catalog").addEventListener("click", function(e) {
     e.preventDefault();
