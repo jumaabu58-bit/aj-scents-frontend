@@ -559,6 +559,11 @@ footer a{color:var(--gold-bright)}
 .elec-sub-btn:hover{border-color:#f1d99a;color:#f1d99a}
 .elec-sub-btn.active{background:linear-gradient(135deg,#f1d99a,#c9a45c);color:#1a1408;border-color:#f1d99a;font-weight:600}
 @media (max-width:640px){.electronics-banner{padding:20px 16px}.electronics-banner h3{font-size:1.55rem}}
+.kids-soon{grid-column:1/-1;text-align:center;padding:42px 22px;border-radius:18px;background:linear-gradient(135deg,#0d0d0d 0%,#1a1712 60%,#0d0d0d 100%);border:1px solid rgba(201,164,92,.55);color:#efe8dc}
+.kids-soon h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:600;margin:0 0 10px;color:#f1d99a}
+.kids-soon p{margin:0 auto 18px;max-width:640px;line-height:1.6}
+.kids-soon .elec-reserve{width:auto;display:inline-flex;padding:12px 22px}
+.rail-card#rail-kids img{object-fit:contain;background:#fff}
 </style>
 
 <style id="aj-pwa-install-style">
@@ -625,7 +630,7 @@ footer a{color:var(--gold-bright)}
     <div class="hero-copy">
       <div class="eyebrow">House collection · Kampala</div>
       <h1>Scent, leather, and the bag you keep</h1>
-      <p>Luxury perfumes, shoes, bags, shirts &amp; tailored trousers — same-day delivery in Kampala, plus cross-border dispatch to South Sudan (Juba) &amp; DR Congo (Goma).</p>
+      <p>Luxury perfumes, shoes, bags, shirts & tailored trousers — same-day delivery in Kampala, plus cross-border dispatch to South Sudan (Juba) & DR Congo (Goma).</p>
       <div class="hero-actions">
         <button class="btn" id="shop-now-btn">Shop now</button>
         <button class="text-link" id="browse-house-btn" type="button">Browse the house</button>
@@ -651,6 +656,10 @@ footer a{color:var(--gold-bright)}
     <button class="rail-card" type="button" data-rail-cat="sandals" id="rail-sandals">
       <img id="rail-img-sandals" src="images/sandals/hermes-izmir-leather-slide-navy-taupe.svg" alt="Sandals" loading="lazy">
       <span>Sandals</span>
+    </button>
+    <button class="rail-card" type="button" data-rail-cat="kids" id="rail-kids">
+      <img id="rail-img-kids" src="images/kids-shoes/crabkids-01.svg" alt="Kids" loading="lazy">
+      <span>Kids</span>
     </button>
     <button class="rail-card" type="button" data-rail-cat="bags" id="rail-bags">
       <img id="rail-img-bags" src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg" alt="Bags" loading="lazy">
@@ -709,6 +718,7 @@ footer a{color:var(--gold-bright)}
     </div>
     <div id="electronics-banner" class="electronics-banner" style="display:none"></div>
     <div id="electronics-subfilters" class="elec-subfilters" style="display:none"></div>
+    <div id="kids-subfilters" class="elec-subfilters" style="display:none"></div>
     <div class="products" id="products"></div>
   </section>
 
@@ -978,20 +988,22 @@ const AIRTEL_MONEY_NUMBER = "0705 127 282";
 const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
 const FEATURED_LIMIT = 8;
 const SHOP_EMAIL = "jumaabu58@gmail.com";
-const SIZE_CATS = ["shoes","trousers","suits","shirts","tshirts","shorts"];
+const SIZE_CATS = ["shoes","trousers","suits","shirts","tshirts","shorts","kids"];
 const SIZE_OPTIONS = {
   shoes: ["36","37","38","39","40","41","42","43","44","45","46"],
   trousers: ["28","30","32","34","36","38","40","S","M","L","XL"],
   suits: ["S","M","L","XL","XXL","46","48","50","52","54"],
   shirts: ["S","M","L","XL","XXL"],
   tshirts: ["S","M","L","XL","XXL"],
-  shorts: ["S","M","L","XL","28","30","32","34"]
+  shorts: ["S","M","L","XL","28","30","32","34"],
+  kids: ["25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42"]
 };
 
 const CATEGORY_META = [
   { id: "perfume", label: "Perfumes", icon: "fa-spray-can-sparkles" },
   { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
   { id: "sandals", label: "Sandals", icon: "fa-shoe-prints" },
+  { id: "kids", label: "Kids", icon: "fa-child" },
   { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
   { id: "trousers", label: "Trousers", icon: "fa-person" },
   { id: "suits", label: "Suits", icon: "fa-user-tie" },
@@ -1112,6 +1124,25 @@ const SITE_SANDALS = [
   { id: 9719, name: "Zara Ribbed Leather Slide — Black & Tan Footbed", category: "sandals", price: 150000, images: [BASE + "images/sandals/zara-ribbed-leather-slide-black-tan-footbed.svg"], description: "Zara Ribbed Leather Slide, Black & Tan Footbed. UGX 150,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." }
 ];
 
+
+// Crabkids genuine leather kids' school shoes. Each is UGX 130,000, sizes 25–42.
+const SITE_KIDS = [
+  { id: 9901, name: "Crabkids Boys' Patent Leather Velcro School Shoe — Blue-Line Sole (P617301)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-01.svg"], description: "Crabkids Boys' Patent Leather Velcro School Shoe — Blue-Line Sole (P617301). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9902, name: "Crabkids Boys' Patent Leather Strap & Lace School Shoe — Lightweight EVA Sole (P618106)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-02.svg"], description: "Crabkids Boys' Patent Leather Strap & Lace School Shoe — Lightweight EVA Sole (P618106). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9903, name: "Crabkids Boys' Matte Genuine Leather Lace-Up School Shoe — Lightweight EVA Sole (809146)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-03.svg"], description: "Crabkids Boys' Matte Genuine Leather Lace-Up School Shoe — Lightweight EVA Sole (809146). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9904, name: "Crabkids Girls' Patent Leather T-Bar Buckle School Shoe — Pink-Line Sole (P617648)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-04.svg"], description: "Crabkids Girls' Patent Leather T-Bar Buckle School Shoe — Pink-Line Sole (P617648). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9905, name: "Crabkids Girls' Patent Leather Mary Jane Strap School Shoe (P617416)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-05.svg"], description: "Crabkids Girls' Patent Leather Mary Jane Strap School Shoe (P617416). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9906, name: "Crabkids Girls' Matte Leather Floral Buckle Mary Jane School Shoe — Pink-Line Sole (617615)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-06.svg"], description: "Crabkids Girls' Matte Leather Floral Buckle Mary Jane School Shoe — Pink-Line Sole (617615). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9907, name: "Crabkids Boys' Patent Leather Double-Fit Velcro School Shoe with Box (P617106)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-07.svg"], description: "Crabkids Boys' Patent Leather Double-Fit Velcro School Shoe with Box (P617106). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+  { id: 9908, name: "Crabkids Girls' Classic Patent-Cap Mary Jane Velcro School Shoe — Pink-Line Sole (617881)", category: "kids", subcategory: "kids-shoes", price: 130000, sizes: "Sizes 25–42", images: [BASE + "images/kids-shoes/crabkids-08.svg"], description: "Crabkids Girls' Classic Patent-Cap Mary Jane Velcro School Shoe — Pink-Line Sole (617881). Genuine leather kids' school shoe. Sizes 25–42. UGX 130,000. In stock. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery. Kampala delivery available." },
+];
+
+function mergeSiteKids() {
+  SITE_KIDS.forEach(function(p) {
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
 function mergeSiteSandals() {
   SITE_SANDALS.forEach(function(p) {
     var key = String(p.name || "").toLowerCase();
@@ -1297,6 +1328,7 @@ function parseCSV(text) {
 
 function normalizeCategory(cat) {
   cat = (cat || "").toLowerCase().trim();
+  if (cat.indexOf("kid") >= 0) return "kids";
   if (cat.indexOf("sandal") >= 0 || cat.indexOf("slide") >= 0) return "sandals";
   if (cat.indexOf("shoe") >= 0) return "shoes";
   if (cat.indexOf("bag") >= 0) return "bags";
@@ -1658,6 +1690,7 @@ function productSearchBlob(p) {
   var cat = String(p.category || "").toLowerCase();
   if (cat === "shoes") bits.push("sneakers sneaker shoe");
   if (cat === "sandals") bits.push("sandal sandals slide slides slippers");
+  if (cat === "kids") bits.push("kids kid children school shoes crabkids");
   if (cat === "trousers") bits.push("pants slacks trouser");
   if (cat === "perfume") bits.push("perfumes cologne fragrance scent scents");
   if (cat === "bags") bits.push("bag backpack handbag");
@@ -1727,6 +1760,12 @@ function scoreProductSearch(p, query) {
 }
 
 var currentElectronicsSub = "all";
+var currentKidsSub = "all";
+var KIDS_SUBCATS = [
+  { id: "all", label: "All Kids" },
+  { id: "kids-shoes", label: "Kids Shoes" },
+  { id: "kids-clothing", label: "Kids Clothing" }
+];
 var ELECTRONICS_SUBCATS = [
   { id: "all", label: "All Electronics" },
   { id: "phones", label: "Phones" },
@@ -1741,6 +1780,11 @@ function getFilteredProducts() {
   if (currentFilter !== "all") list = list.filter(function(p) { return p.category === currentFilter; });
   if (currentFilter === "electronics" && currentElectronicsSub !== "all") {
     list = list.filter(function(p) { return (p.subcategory || "phones") === currentElectronicsSub; });
+  }
+  if (currentFilter === "kids" && currentKidsSub === "kids-clothing") {
+    list = [];
+  } else if (currentFilter === "kids" && currentKidsSub === "kids-shoes") {
+    list = list.filter(function(p) { return (p.subcategory || "kids-shoes") === "kids-shoes"; });
   }
   list = list.filter(priceMatch);
   var searchScores = null;
@@ -1879,8 +1923,8 @@ function renderElectronicsBanner() {
     return;
   }
   b.innerHTML =
-    '<div class="eb-badge">Electronics &amp; Appliances · Coming Soon</div>' +
-    '<h3>Reserve Your Electronics &amp; Appliances Early &amp; Save</h3>' +
+    '<div class="eb-badge">Electronics & Appliances · Coming Soon</div>' +
+    '<h3>Reserve Your Electronics & Appliances Early & Save</h3>' +
     '<p>Pay a 25% deposit via MTN MoMo (0775 256 643) or Airtel Money (0705 127 282) to lock in discounted pre-order pricing before stock lands in Kampala.</p>' +
     '<div class="eb-pay"><span>MTN MoMo: <strong>0775 256 643</strong></span><span>Airtel Money: <strong>0705 127 282</strong></span></div>';
   b.style.display = "block";
@@ -1910,11 +1954,43 @@ function list_electronics_count() {
   return products.filter(function(p) { return p.category === "electronics"; }).length;
 }
 
+
+function renderKidsSubfilters() {
+  var sf = document.getElementById("kids-subfilters");
+  if (!sf) return;
+  if (currentFilter !== "kids" || searchQuery) {
+    sf.style.display = "none";
+    return;
+  }
+  var allKids = products.filter(function(p) { return p.category === "kids"; });
+  sf.innerHTML = "";
+  KIDS_SUBCATS.forEach(function(sc) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "elec-sub-btn" + (currentKidsSub === sc.id ? " active" : "");
+    if (sc.id === "kids-clothing") {
+      btn.textContent = sc.label;
+    } else {
+      var cnt = sc.id === "all" ? allKids.length : allKids.filter(function(p) { return (p.subcategory || "kids-shoes") === sc.id; }).length;
+      btn.textContent = sc.label + " (" + cnt + ")";
+    }
+    btn.addEventListener("click", function() {
+      currentKidsSub = sc.id;
+      renderCatalog();
+    });
+    sf.appendChild(btn);
+  });
+  sf.style.display = "flex";
+}
+
 function renderCatalog() {
   var list = getFilteredProducts();
   var container = document.getElementById("products");
   container.innerHTML = "";
-  if (!list.length) {
+  if (currentFilter === "kids" && currentKidsSub === "kids-clothing" && !searchQuery) {
+    var waMsg = encodeURIComponent("Hello AJ Scents & More, I would like to inquire about Kids Clothing — New Arrivals Coming Soon.");
+    container.innerHTML = '<div class="kids-soon"><h3>Kids Clothing — New Arrivals Coming Soon</h3><p>Kids clothing is on the way. Message us on WhatsApp and we will let you know as soon as the new arrivals land.</p><a class="elec-reserve" href="https://wa.me/256705127282?text=' + waMsg + '" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp inquiry</a></div>';
+  } else if (!list.length) {
     container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#888">No products match your filters</div>';
   } else {
     list.forEach(function(p) { container.appendChild(renderProductCard(p)); });
@@ -1924,6 +2000,7 @@ function renderCatalog() {
   document.getElementById("catalog-title").textContent = searchQuery ? ('Search: "' + searchQuery + '"') : (meta ? meta.label : "Full catalog");
   document.getElementById("catalog-sub").textContent = list.length + " product" + (list.length === 1 ? "" : "s");
   renderElectronicsBanner();
+  renderKidsSubfilters();
   renderFilters();
   renderPriceFilters();
 }
@@ -1931,6 +2008,7 @@ function renderCatalog() {
 function openCatalog(cat) {
   currentFilter = cat || "all";
   if (currentFilter !== "electronics") currentElectronicsSub = "all";
+  if (currentFilter !== "kids") currentKidsSub = "all";
   showHome();
   document.getElementById("featured-section").style.display = "none";
   document.getElementById("categories").style.display = "none";
@@ -2008,6 +2086,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
     mergeSiteSandals();
+    mergeSiteKids();
     mergeSiteElectronics();
     mergeSiteElectronics();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
@@ -2025,6 +2104,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
     mergeSiteSandals();
+    mergeSiteKids();
     mergeSiteElectronics();
     mergeSiteElectronics();
     setStatus("Showing backup products (sheet unavailable)");
@@ -2051,6 +2131,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
     mergeSiteSandals();
+    mergeSiteKids();
     mergeSiteElectronics();
     mergeSiteElectronics();
       setStatus(products.length + " products (sheet + more)");
@@ -2783,7 +2864,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <div id="aj-install-banner" role="dialog" aria-label="Install AJ Scents app" hidden>
   <div class="aj-install-copy">
     <strong>Install App</strong>
-    <span>Add AJ Scents &amp; More to your home screen</span>
+    <span>Add AJ Scents & More to your home screen</span>
   </div>
   <button type="button" id="aj-install-go">Install</button>
   <button type="button" id="aj-install-dismiss" aria-label="Dismiss install prompt">&times;</button>
