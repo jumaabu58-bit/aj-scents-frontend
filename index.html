@@ -716,6 +716,16 @@ body.catalog-mode .see-all-banner{display:none}
 }
 </style>
 
+<style id="aj-motto-style">
+.logo-motto{display:block;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;font-size:.78rem;letter-spacing:.06em;color:#e6c875;line-height:1.2;margin-top:2px;opacity:.95;text-transform:none}
+@media (max-width:900px){
+  .logo-motto{font-size:.8rem;letter-spacing:.05em;margin-top:2px}
+}
+@media (max-width:380px){
+  .logo-motto{font-size:.74rem}
+}
+</style>
+
 <style id="aj-mobile-brand-size">
 @media (max-width:900px){
   header{flex-wrap:wrap;justify-content:center;align-items:center;row-gap:8px;padding:12px 4% 8px}
@@ -787,7 +797,7 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
 <header>
   <div class="brand-lockup" id="logo-home">
     <img src="images/aj-logo-emblem.jpg?v=2" alt="AJ Scents & More logo" class="logo-emblem" width="360" height="360">
-    <div class="logo">AJ SCENTS &amp; MORE<span class="logo-sub">HOUSE COLLECTION · KAMPALA</span></div>
+    <div class="logo">AJ SCENTS &amp; MORE<span class="logo-sub">HOUSE COLLECTION · KAMPALA</span><span class="logo-motto">Shopping Simplified</span></div>
   </div>
   <div class="header-right">
     <div class="search-wrap">
@@ -1285,6 +1295,27 @@ const SITE_SHOES = [
 
 // Shirts added from the shop photos. Each is UGX 100,000.
 const SITE_SHIRTS = [
+  // Executive dress shirts added from the shop photos. Each is UGX 150,000.
+  { id: 10201, name: "Thomas Mason Boxed Dress Shirt — Midnight Navy", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-01.jpg"], description: "Thomas Mason Boxed Dress Shirt — Midnight Navy. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10202, name: "Oxford Tailored Striped Shirt — Slate Blue", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-02.jpg"], description: "Oxford Tailored Striped Shirt — Slate Blue. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10203, name: "Oxford Tailored Dress Shirt — Blush Pink", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-03.jpg"], description: "Oxford Tailored Dress Shirt — Blush Pink. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10204, name: "Thomas Mason Boxed Dress Shirt — Jet Black", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-04.jpg"], description: "Thomas Mason Boxed Dress Shirt — Jet Black. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10205, name: "Oxford Contrast Collar Shirt — Sky Blue Stripe", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-05.jpg"], description: "Oxford Contrast Collar Shirt — Sky Blue Stripe. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10206, name: "Oxford Geometric Print Shirt — Deep Navy", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-06.jpg"], description: "Oxford Geometric Print Shirt — Deep Navy. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10207, name: "Oxford Tailored Striped Shirt — Ice Blue", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-07.jpg"], description: "Oxford Tailored Striped Shirt — Ice Blue. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10208, name: "Oxford Tailored Dress Shirt — Sage Mint", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-08.jpg"], description: "Oxford Tailored Dress Shirt — Sage Mint. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10209, name: "Oxford Tailored Dress Shirt — Silver Grey", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-09.jpg"], description: "Oxford Tailored Dress Shirt — Silver Grey. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10210, name: "Oxford Micro-Stripe Dress Shirt — Sky Blue", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-10.jpg"], description: "Oxford Micro-Stripe Dress Shirt — Sky Blue. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10211, name: "Oxford Tailored Striped Shirt — Forest Green", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-11.jpg"], description: "Oxford Tailored Striped Shirt — Forest Green. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10212, name: "Oxford Bold Stripe Shirt — Royal Blue", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-12.jpg"], description: "Oxford Bold Stripe Shirt — Royal Blue. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10213, name: "Oxford Tailored Striped Shirt — Dove Grey", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-13.jpg"], description: "Oxford Tailored Striped Shirt — Dove Grey. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10214, name: "Oxford Contrast Collar Shirt — Tangerine Stripe", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-14.jpg"], description: "Oxford Contrast Collar Shirt — Tangerine Stripe. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10215, name: "Oxford Contrast Collar Shirt — Emerald Stripe", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-15.jpg"], description: "Oxford Contrast Collar Shirt — Emerald Stripe. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10216, name: "Oxford Tailored Striped Shirt — Cobalt Blue", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-16.jpg"], description: "Oxford Tailored Striped Shirt — Cobalt Blue. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10217, name: "Oxford Tailored Dress Shirt — Soft Lilac", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-17.jpg"], description: "Oxford Tailored Dress Shirt — Soft Lilac. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10218, name: "Oxford Tailored Dress Shirt — Butter Yellow", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-18.jpg"], description: "Oxford Tailored Dress Shirt — Butter Yellow. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10219, name: "Hugo & Victor Paris Slim Fit Shirt — Charcoal", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-19.jpg"], description: "Hugo & Victor Paris Slim Fit Shirt — Charcoal. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10220, name: "Manschett By Quesste Premium Slim Fit Shirt — Crisp White", category: "shirts", price: 150000, images: [BASE + "images/shirts-150k/shirt-20.jpg"], description: "Manschett By Quesste Premium Slim Fit Shirt — Crisp White. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 9201, name: "Tropical Palm Resort Shirt — Yellow & Purple", category: "shirts", price: 100000, images: [BASE + "images/shirts/palm-print-yellow-purple.jpg"], description: "Tropical Palm Resort Shirt, Yellow & Purple. UGX 100,000. Kampala delivery available." },
   { id: 9202, name: "Split Abstract Print Shirt — Black & Multicolor", category: "shirts", price: 100000, images: [BASE + "images/shirts/split-abstract-black-multi.jpg"], description: "Split Abstract Print Shirt, Black & Multicolor. UGX 100,000. Kampala delivery available." },
   { id: 9203, name: "Lime Abstract Brushstroke Shirt — Neon Green & Coral", category: "shirts", price: 100000, images: [BASE + "images/shirts/lime-abstract-brushstroke.jpg"], description: "Lime Abstract Brushstroke Shirt, Neon Green & Coral. UGX 100,000. Kampala delivery available." },
@@ -2176,16 +2207,19 @@ function getFilteredProducts() {
       return 0;
     });
   }
-  // Keep the 20 new site shirts first inside the Shirts category (Featured and Newest).
+  // Keep the 20 new executive shirts (UGX 150,000) first, then the 20 site shirts, inside the Shirts category (Featured and Newest).
   if (currentFilter === "shirts" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var pinnedExec = [];
     var pinned = [];
     var rest = [];
     list.forEach(function(p) {
-      if (p.id >= 9201 && p.id <= 9220 && p.category === "shirts") pinned.push(p);
+      if (p.id >= 10201 && p.id <= 10220 && p.category === "shirts") pinnedExec.push(p);
+      else if (p.id >= 9201 && p.id <= 9220 && p.category === "shirts") pinned.push(p);
       else rest.push(p);
     });
+    pinnedExec.sort(function(a, b) { return a.id - b.id; });
     pinned.sort(function(a, b) { return a.id - b.id; });
-    list = pinned.concat(rest);
+    list = pinnedExec.concat(pinned, rest);
   }
   // Keep the 6 site sneakers, then the 8 new 250k boots, then the 20 studio shoes, first inside the Shoes category (Featured and Newest).
   // A low sheetOrder cannot do this: dated sheet shoes sort ahead of undated items.
