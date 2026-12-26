@@ -63,3 +63,4 @@ jobs:
           fi
           git commit -m "Convert SVG-wrapped product photos to real JPEG"
           git push
+# Retrigger conversion so logo SVG wrappers become real JPEG files.
