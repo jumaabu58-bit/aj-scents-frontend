@@ -715,6 +715,42 @@ body.catalog-mode .see-all-banner{display:none}
   header .nav-links a.nav-see-all{font-size:.72rem!important;padding:8px 12px!important}
 }
 </style>
+
+<style id="aj-mobile-brand-size">
+@media (max-width:900px){
+  header{flex-wrap:wrap;justify-content:center;align-items:center;row-gap:8px;padding:12px 4% 8px}
+  .brand-lockup{flex:1 0 100%;width:100%;justify-content:center;gap:12px;margin-right:0}
+  .logo-emblem{width:56px;height:56px}
+  .brand-lockup .logo{
+    font-size:clamp(1.65rem,6.2vw,2.15rem)!important;
+    font-weight:800!important;
+    letter-spacing:.06em!important;
+    color:#ffe082!important;
+    line-height:1.05!important;
+    align-items:flex-start;
+    white-space:nowrap;
+  }
+  .logo-sub{
+    font-size:.74rem!important;
+    letter-spacing:.14em!important;
+    color:#e6c875!important;
+    font-weight:600;
+    opacity:1;
+    margin-top:3px;
+  }
+  .header-right{display:contents}
+  header .nav-links{order:2;display:flex!important;align-items:center;gap:12px}
+  header .menu-toggle{order:2}
+  header .cart-icon{order:2}
+  .search-wrap{order:3;flex:1 0 100%;max-width:none}
+}
+@media (max-width:380px){
+  .logo-emblem{width:52px;height:52px}
+  .brand-lockup{gap:8px}
+  .brand-lockup .logo{font-size:1.58rem!important;letter-spacing:.045em!important}
+  .logo-sub{font-size:.7rem!important;letter-spacing:.1em!important}
+}
+</style>
 </head>
 <body>
 <header>
