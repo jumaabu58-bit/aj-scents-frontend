@@ -7,9 +7,8 @@
 <meta name="description" content="AJ Scents & More — premium perfumes, shoes, bags, clothes and watches delivered in Kampala, Uganda. Order on WhatsApp or pay by card.">
 <meta name="theme-color" content="#0B0B0C">
 <meta name="keywords" content="AJ Scents, perfume Kampala, shoes Uganda, bags, watches, WhatsApp shop">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f0f0f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23d4af37'%3EAJ%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="apple-touch-icon" href="https://jumaabu58-bit.github.io/aj-scents-frontend/IMG-20261117-WA0178.jpg">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,15 +18,15 @@
 <meta property="og:url" content="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <meta property="og:title" content="AJ Scents & More | Premium Lifestyle">
 <meta property="og:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
-<meta property="og:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/IMG-20261117-WA0178.jpg">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="800">
+<meta property="og:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 <meta property="og:site_name" content="AJ Scents & More">
 <meta property="og:locale" content="en_UG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AJ Scents & More | Premium Lifestyle">
 <meta name="twitter:description" content="Premium perfumes, shoes, bags, clothes and watches — delivered in Kampala. Pay with MTN MoMo, Airtel Money, Cash on Delivery or card, and order on WhatsApp.">
-<meta name="twitter:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/IMG-20261117-WA0178.jpg">
+<meta name="twitter:image" content="https://jumaabu58-bit.github.io/aj-scents-frontend/images/aj-logo-full.jpg">
 <link rel="canonical" href="https://jumaabu58-bit.github.io/aj-scents-frontend/">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 <style>
@@ -677,10 +676,38 @@ body.catalog-mode #catalog-section{padding-top:96px}
 @media (max-width:420px){.home-cat-tabs{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){.lux-slide{transition:none}}
 </style>
+
+<style id="aj-official-logo-style">
+.brand-lockup{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0;flex-shrink:1}
+.logo-emblem{width:58px;height:58px;object-fit:contain;flex-shrink:0;display:block;background:#000;mix-blend-mode:lighten;filter:drop-shadow(0 0 8px rgba(212,175,55,.35));border-radius:50%}
+.brand-lockup .logo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;white-space:nowrap}
+.brand-lockup .logo::after{display:none}
+.logo-sub{display:block;font-family:Inter,sans-serif;font-size:.58rem;font-weight:600;letter-spacing:.16em;color:#d4af37;text-transform:uppercase;line-height:1.2;opacity:.92}
+.footer-logo{display:block;width:132px;height:132px;object-fit:contain;margin:0 auto 14px;background:#000;mix-blend-mode:lighten}
+@media (max-width:900px){
+  .brand-lockup{margin-right:auto}
+  .logo-emblem{width:46px;height:46px}
+  .logo-sub{font-size:.52rem;letter-spacing:.12em}
+}
+@media (max-width:768px){
+  .logo-emblem{width:44px;height:44px}
+  .brand-lockup .logo{font-size:1.28rem!important;letter-spacing:.05em!important}
+  header .nav-links a.nav-page{font-size:.64rem;letter-spacing:.04em}
+}
+@media (max-width:420px){
+  .logo-emblem{width:42px;height:42px}
+  .brand-lockup{gap:7px}
+  .brand-lockup .logo{font-size:1.12rem!important;letter-spacing:.03em!important}
+  .logo-sub{font-size:.46rem;letter-spacing:.08em}
+}
+</style>
 </head>
 <body>
 <header>
-  <div class="logo" id="logo-home">AJ SCENTS & MORE</div>
+  <div class="brand-lockup" id="logo-home">
+    <img src="images/aj-logo-emblem.jpg" alt="AJ Scents & More logo" class="logo-emblem" width="360" height="360">
+    <div class="logo">AJ SCENTS &amp; MORE<span class="logo-sub">HOUSE COLLECTION · KAMPALA</span></div>
+  </div>
   <div class="header-right">
     <div class="search-wrap">
       <input type="search" id="global-search" placeholder="Search products..." autocomplete="off">
@@ -1058,6 +1085,7 @@ body.catalog-mode #catalog-section{padding-top:96px}
 
 <a href="https://wa.me/256705127282?text=Hello%20AJ%20Scents%20%26%20More%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." class="whatsapp-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
 <footer>
+  <img src="images/aj-logo-full.jpg" alt="AJ Scents & More — House Collection · Kampala" class="footer-logo" width="600" height="600">
   <p>© 2026 AJ Scents & More • Kampala, Uganda</p>
   <div class="pay-badges" aria-label="Accepted payment methods">
     <span><i class="fas fa-mobile-screen"></i> MTN MoMo</span>
