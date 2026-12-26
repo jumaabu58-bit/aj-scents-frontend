@@ -614,8 +614,8 @@ body:not(.catalog-mode) #home-view > .section-wide{display:none}
 .lux-slides{position:relative;min-height:560px}
 .lux-slide{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s;pointer-events:none}
 .lux-slide.active{position:relative;opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease;pointer-events:auto}
-.lux-frame{position:relative;background:linear-gradient(160deg,#141416,#0c0c0e);border:1px solid rgba(212,175,55,.55);padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.lux-frame:before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,74,.28);pointer-events:none}
+.lux-frame{position:relative;background:transparent;border:none;padding:0;box-shadow:none}
+.lux-frame:before{content:none;display:none;border:none}
 .lux-frame img{display:block;width:100%;height:520px;object-fit:contain;background:#fff;cursor:pointer}
 .lux-copy{padding:10px 0}
 .lux-eyebrow{display:inline-block;color:#d4af37;font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
@@ -663,7 +663,7 @@ body.catalog-mode #catalog-section{padding-top:96px}
   .nav-links{display:flex !important;gap:12px}
   .nav-links a.nav-page{font-size:.7rem;letter-spacing:.08em}
   .lux-hero{padding:118px 4% 10px}
-  .lux-frame{padding:8px}
+  .lux-frame{padding:0;border:none}
   .lux-frame img{height:340px}
   .lux-arrow{width:38px;height:38px;top:190px}
   .lux-prev{left:2px}.lux-next{right:2px}
