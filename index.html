@@ -885,6 +885,10 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
       <img id="rail-img-sandals" src="images/sandals/hermes-izmir-leather-slide-navy-taupe.jpg" alt="Sandals" loading="eager">
       <span>Sandals</span>
     </button>
+    <button class="rail-card" type="button" data-rail-cat="glasses" id="rail-glasses">
+      <img id="rail-img-glasses" src="images/glasses/emporio-armani-square-aviator-black-gold.jpg" alt="Glasses" loading="eager">
+      <span>Glasses</span>
+    </button>
     <button class="rail-card" type="button" data-rail-cat="kids" id="rail-kids">
       <img id="rail-img-kids" src="images/kids-shoes/crabkids-01.jpg" alt="Kids" loading="eager">
       <span>Kids</span>
@@ -1236,6 +1240,7 @@ const CATEGORY_META = [
   { id: "shorts", label: "Shorts", icon: "fa-person-walking" },
   { id: "watches", label: "Watches", icon: "fa-clock" },
   { id: "belts", label: "Belts", icon: "fa-grip-lines" },
+  { id: "glasses", label: "Glasses", icon: "fa-glasses" },
   { id: "electronics", label: "Electronics", icon: "fa-mobile-screen-button" },
   { id: "energy", label: "Energy", icon: "fa-bolt" }
 ];
@@ -1640,6 +1645,27 @@ function mergeSiteBelts() {
   });
 }
 
+// Glasses and sunglasses from the shop photos. Each is UGX 50,000.
+const SITE_GLASSES = [
+  { id: 10301, name: "Emporio Armani Square Aviator Shades — Black & Gold", category: "glasses", price: 50000, images: [BASE + "images/glasses/emporio-armani-square-aviator-black-gold.jpg"], description: "Emporio Armani square aviator sunglasses with a black frame, gold accents and dark lenses. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10302, name: "Emporio Armani Square Aviator Shades — Navy Blue Gradient", category: "glasses", price: 50000, images: [BASE + "images/glasses/emporio-armani-square-aviator-navy-blue-gradient.jpg"], description: "Emporio Armani square aviator sunglasses with a navy frame and blue gradient lenses. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10303, name: "Emporio Armani Square Aviator Shades — Brown & Gold", category: "glasses", price: 50000, images: [BASE + "images/glasses/emporio-armani-square-aviator-brown-gold.jpg"], description: "Emporio Armani square aviator sunglasses with a brown frame, gold accents and brown lenses. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10304, name: "Emporio Armani Square Aviator Shades — Matte Black Gradient", category: "glasses", price: 50000, images: [BASE + "images/glasses/emporio-armani-square-aviator-matte-black-gradient.jpg"], description: "Emporio Armani square aviator sunglasses with a matte black frame and gradient lenses. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10305, name: "Ray-Ban G-15 Double-Bridge Square Aviators", category: "glasses", price: 50000, images: [BASE + "images/glasses/rb-double-bridge-square-aviators.jpg"], description: "Ray-Ban G-15 double-bridge square aviator sunglasses. Available colorways: Black, Black/Green, Gold/Green and Brown/Amber. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10306, name: "Ray-Ban G-15 Brow-Bar Navigator Shades", category: "glasses", price: 50000, images: [BASE + "images/glasses/rb-brow-bar-navigator.jpg"], description: "Ray-Ban G-15 brow-bar navigator sunglasses. Available colorways: Blue, Black, Green, Gunmetal, Gold/Black and Amber. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10307, name: "Ray-Ban G-15 Classic Wire Aviators", category: "glasses", price: 50000, images: [BASE + "images/glasses/rb-classic-wire-aviators.jpg"], description: "Ray-Ban G-15 classic wire aviator sunglasses. Available colorways: Green lenses and Amber lenses. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10308, name: "Ray-Ban G-15 Square Aviator Shades", category: "glasses", price: 50000, images: [BASE + "images/glasses/rb-square-aviator-shades.jpg"], description: "Ray-Ban G-15 square aviator sunglasses. Available colorways: Black/Green, Navy/Gold and Brown/Amber. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10309, name: "Ray-Ban G-15 Octagonal Geometric Shades", category: "glasses", price: 50000, images: [BASE + "images/glasses/rb-octagonal-geometric-shades.jpg"], description: "Ray-Ban G-15 octagonal geometric sunglasses. Available colorways: Clear/Blue, Smoke Grey, Brown/Amber and Jet Black. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10310, name: "Louis Vuitton Cat-Eye Metal Shades", category: "glasses", price: 50000, images: [BASE + "images/glasses/lv-cat-eye-metal-shades.jpg"], description: "Louis Vuitton cat-eye metal sunglasses. Available colorways: Purple-Gold Gradient, Gold/Brown, Silver/Burgundy and Black/Gold. Tell us your preferred color when ordering. UGX 50,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+];
+
+function mergeSiteGlasses() {
+  SITE_GLASSES.forEach(function(p) {
+    if (products.some(function(x) { return x.id === p.id; })) return;
+    products.push(Object.assign({}, p, { source: "site", sheetOrder: 700000 }));
+  });
+}
+
 function mergeSiteEnergy() {
   SITE_ENERGY.forEach(function(p) {
     if (products.some(function(x) { return x.id === p.id; })) return;
@@ -1717,6 +1743,7 @@ function normalizeCategory(cat) {
   if (cat.indexOf("short") >= 0) return "shorts";
   if (cat.indexOf("watch") >= 0) return "watches";
   if (cat.indexOf("belt") >= 0) return "belts";
+  if (cat.indexOf("glass") >= 0 || cat.indexOf("sunglass") >= 0 || cat.indexOf("shade") >= 0) return "glasses";
   if (cat.indexOf("electronic") >= 0 || cat.indexOf("phone") >= 0) return "electronics";
   return cat || "perfume";
 }
@@ -2103,6 +2130,7 @@ function productSearchBlob(p) {
   if (cat === "perfume") bits.push("perfumes cologne fragrance scent scents");
   if (cat === "bags") bits.push("bag backpack handbag");
   if (cat === "shirts") bits.push("shirt");
+  if (cat === "glasses") bits.push("glasses glass sunglasses shades eyewear");
   return normalizeSearchText(bits.filter(Boolean).join(" "));
 }
 
@@ -2528,6 +2556,7 @@ async function loadProducts() {
   mergeSiteElectronics();
   mergeSiteEnergy();
   mergeSiteBelts();
+  mergeSiteGlasses();
   products.forEach(function(p) {
     usedIds[p.id] = true;
     usedNames[String(p.name || "").toLowerCase()] = true;
@@ -2557,6 +2586,7 @@ async function loadProducts() {
     mergeSiteElectronics();
   mergeSiteEnergy();
   mergeSiteBelts();
+  mergeSiteGlasses();
     setStatus(products.length + " products loaded (newest at top of sheet first)");
     refreshUI();
     handleRoute();
@@ -2581,6 +2611,7 @@ async function loadProducts() {
     mergeSiteElectronics();
   mergeSiteEnergy();
   mergeSiteBelts();
+  mergeSiteGlasses();
     setStatus("Showing backup products (sheet unavailable)");
     refreshUI();
   }
@@ -2610,6 +2641,7 @@ async function loadProducts() {
     mergeSiteElectronics();
   mergeSiteEnergy();
   mergeSiteBelts();
+  mergeSiteGlasses();
       setStatus(products.length + " products (sheet + more)");
       refreshUI();
       handleRoute();
@@ -3160,9 +3192,9 @@ function runSearch(q) {
 
 
 // ===== Page 1 hero slider: one featured product from every active category =====
-var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "belts", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
-var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", belts: "Belts", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
-var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901, belts: 10116 };
+var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "belts", "glasses", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
+var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", belts: "Belts", glasses: "Glasses", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
+var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901, belts: 10116, glasses: 10301 };
 var luxIndex = 0;
 var luxTimer = null;
 var luxKey = "";
