@@ -594,6 +594,12 @@ footer a{color:var(--gold-bright)}
 }
 </style>
 <style id="aj-two-page-style">
+/* Compact welcome message above the opening hero slides */
+.welcome-bar{max-width:1240px;margin:0 auto;padding:14px 5% 0;text-align:center;background:#0c0c0e}
+.welcome-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.25rem,2.4vw,1.8rem);letter-spacing:.04em;color:#d4af37;margin:0 0 4px}
+.welcome-sub{font-family:Inter,sans-serif;font-size:.86rem;line-height:1.45;color:#c8c2b8;margin:0 auto;max-width:720px}
+@media (max-width:768px){.welcome-bar{padding:10px 4% 0}.welcome-title{font-size:1.15rem}.welcome-sub{font-size:.76rem}}
+
 /* ===== Two-page layout: Page 1 landing (hero slider + category tabs) and Page 2 Full Catalogue ===== */
 .nav-links{display:flex}
 .nav-links a.nav-page{padding:6px 2px;border-bottom:1px solid transparent;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}
@@ -824,6 +830,10 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
   <div id="landing-page">
     <div class="see-all-banner">
       <button type="button" class="see-all-cta" id="see-all-top">See Everything →</button>
+    </div>
+    <div class="welcome-bar">
+      <p class="welcome-title">Welcome to AJ Scents &amp; More — House Collection, Kampala</p>
+      <p class="welcome-sub">Luxury fragrances, footwear, tailored menswear &amp; everyday essentials — same-day Kampala delivery &amp; Bombo Road pickup.</p>
     </div>
     <section class="lux-hero" id="lux-hero" aria-roledescription="carousel" aria-label="Featured pieces from every category">
       <div class="lux-slides" id="lux-slides"></div>
@@ -2327,11 +2337,11 @@ function getFilteredProducts() {
     var pinnedShoes = [];
     var restShoes = [];
     list.forEach(function(p) {
-      if (((p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
+      if ((p.id === 10422 || (p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
       else restShoes.push(p);
     });
     // Lead shoe: Adidas Terrex Gore-Tex — Triple Black (9104) first, then the other site shoes by id.
-    var shoeRank = function(p) { if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
+    var shoeRank = function(p) { if (p.id === 10422) return -2; if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
     pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
     list = pinnedShoes.concat(restShoes);
   }
