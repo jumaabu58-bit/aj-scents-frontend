@@ -3295,7 +3295,9 @@ function renderLuxSlider() {
     var p = luxPick(cat);
     if (p) slides.push({ cat: cat, p: p });
   });
-  var key = slides.map(function(s) { return s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
+  // On-feet sneaker editorial photo, shown as the second opening slide.
+  slides.splice(Math.min(1, slides.length), 0, { cat: "shoes", editorial: true });
+  var key = slides.map(function(s) { return s.editorial ? "editorial" : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
   if (key === luxKey) return;
   luxKey = key;
   wrap.innerHTML = "";
@@ -3307,6 +3309,20 @@ function renderLuxSlider() {
     slide.setAttribute("data-cat", s.cat);
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
+    if (s.editorial) {
+      slide.innerHTML =
+        '<div class="lux-frame"><img class="lux-editorial-img" src="images/hero/sneaker-on-feet-editorial.jpg" alt="Sneakers worn on feet, with three more colourways beside him" loading="eager" decoding="async"></div>' +
+        '<div class="lux-copy">' +
+          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
+          '<span class="lux-eyebrow">Sneakers</span>' +
+          '<h1>Sneakers, Styled On Feet</h1>' +
+          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
+          '<div class="lux-actions">' +
+            '<button type="button" class="lux-btn lux-btn-ghost lux-editorial-view">View Shoes</button>' +
+            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+          '</div>' +
+        '</div>';
+    } else
     slide.innerHTML =
       '<div class="lux-frame"><img src="' + mainImage(p) + '" alt="' + escapeHtml(p.name) + '" loading="eager" decoding="async" data-id="' + p.id + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"></div>' +
       '<div class="lux-copy">' +
@@ -3324,7 +3340,7 @@ function renderLuxSlider() {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "lux-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (LUX_EYEBROW[s.cat] || s.cat));
+    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.editorial ? "Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
     dot.addEventListener("click", function() { luxGo(i); luxStart(); });
     dots.appendChild(dot);
   });
@@ -3333,6 +3349,9 @@ function renderLuxSlider() {
   });
   wrap.querySelectorAll(".lux-all").forEach(function(btn) {
     btn.addEventListener("click", function() { openCatalog("all"); });
+  });
+  wrap.querySelectorAll(".lux-editorial-view, .lux-editorial-img").forEach(function(el) {
+    el.addEventListener("click", function() { openCatalog("shoes"); });
   });
   if (luxIndex >= slides.length) luxIndex = 0;
   luxGo(luxIndex);
