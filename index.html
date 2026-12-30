@@ -1274,6 +1274,7 @@ const LOCAL_PRODUCTS = [
 
 // Shoes added from the shop photos. Each is UGX 150,000.
 const SITE_SHOES = [
+  { id: 10432, name: "Nike ZoomX Running Sneakers — White / Black / Orange", category: "shoes", price: 170000, images: [BASE + "images/shoes/nike-zoomx-running-sneakers-walking.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-seated-steps.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-orange-sole-close-up.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-back-view.jpg"], description: "Nike ZoomX running sneakers in white and black, with a cushioned midsole and an orange outsole. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 10423, name: "Timberland Knit Trail Sneakers — Cream / Tan", category: "shoes", price: 180000, images: [BASE + "images/shoes/timberland-knit-trail-sneaker-editorial.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-on-foot-close-up.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-outsole-traction.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-front-view.jpg"], description: "Timberland knit trail sneakers in cream and tan, with a breathable knit upper, cushioned midsole and a grippy trail outsole. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 10422, name: "Adidas Terrex Lightstrike Pro — White & Red Trail Running Shoes", category: "shoes", price: 170000, images: [BASE + "images/shoes/adidas-terrex-lightstrike-pro-on-foot-close-up.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-trail-runner.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-outsole-traction.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-front-view.jpg"], description: "Adidas Terrex Lightstrike Pro trail running shoes in white and red, with a Lightstrike Pro midsole and a grippy trail outsole. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-triple-black.jpg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Kampala delivery available." },
@@ -2349,11 +2350,11 @@ function getFilteredProducts() {
     var pinnedShoes = [];
     var restShoes = [];
     list.forEach(function(p) {
-      if ((p.id === 10423 || p.id === 10422 || (p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
+      if ((p.id === 10432 || p.id === 10423 || p.id === 10422 || (p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
       else restShoes.push(p);
     });
     // Lead shoe: Adidas Terrex Gore-Tex — Triple Black (9104) first, then the other site shoes by id.
-    var shoeRank = function(p) { if (p.id === 10423) return -3; if (p.id === 10422) return -2; if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
+    var shoeRank = function(p) { if (p.id === 10432) return -4; if (p.id === 10423) return -3; if (p.id === 10422) return -2; if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
     pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
     list = pinnedShoes.concat(restShoes);
   }
@@ -3320,6 +3321,12 @@ function luxPriceText(p) {
   return formatPrice(p);
 }
 
+var NIKE_ZOOMX_SLIDES = [
+  { img: "images/shoes/nike-zoomx-running-sneakers-walking.jpg", alt: "Woman walking outdoors in Nike ZoomX white, black and orange running sneakers" },
+  { img: "images/shoes/nike-zoomx-running-sneakers-seated-steps.jpg", alt: "Woman seated on steps wearing Nike ZoomX white, black and orange running sneakers" },
+  { img: "images/shoes/nike-zoomx-running-sneakers-orange-sole-close-up.jpg", alt: "Close-up of Nike ZoomX white and black running sneakers showing the orange sole" }
+];
+
 var TIMBERLAND_SLIDES = [
   { img: "images/shoes/timberland-knit-trail-sneaker-editorial.jpg", alt: "Man walking a mountain trail in Timberland cream and tan knit trail sneakers" },
   { img: "images/shoes/timberland-knit-trail-sneaker-on-foot-close-up.jpg", alt: "Timberland cream and tan knit trail sneakers on foot on a rocky trail" },
@@ -3351,7 +3358,9 @@ function renderLuxSlider() {
   // Timberland Knit Trail Sneakers photos, right after the Adidas Terrex Lightstrike Pro slides.
   var timberlandAt = terrexAt + TERREX_SLIDES.length;
   TIMBERLAND_SLIDES.forEach(function(t, k) { slides.splice(timberlandAt + k, 0, { cat: "shoes", timberland: t }); });
-  var key = slides.map(function(s) { return s.editorial ? "editorial" : s.terrex ? "terrex:" + s.terrex.img : s.timberland ? "timberland:" + s.timberland.img : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
+  // Nike ZoomX Running Sneakers photos, right after the sneaker editorial slide.
+  NIKE_ZOOMX_SLIDES.forEach(function(t, k) { slides.splice(terrexAt + k, 0, { cat: "shoes", nikeZoomX: t }); });
+  var key = slides.map(function(s) { return s.editorial ? "editorial" : s.terrex ? "terrex:" + s.terrex.img : s.nikeZoomX ? "nikeZoomX:" + s.nikeZoomX.img : s.timberland ? "timberland:" + s.timberland.img : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
   if (key === luxKey) return;
   luxKey = key;
   wrap.innerHTML = "";
@@ -3363,7 +3372,21 @@ function renderLuxSlider() {
     slide.setAttribute("data-cat", s.cat);
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
-    if (s.timberland) {
+    if (s.nikeZoomX) {
+      slide.innerHTML =
+        '<div class="lux-frame"><img class="lux-view" src="' + s.nikeZoomX.img + '" alt="' + escapeHtml(s.nikeZoomX.alt) + '" loading="eager" decoding="async" data-id="10432"></div>' +
+        '<div class="lux-copy">' +
+          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
+          '<span class="lux-eyebrow">Running Sneakers</span>' +
+          '<h1>Nike ZoomX Running Sneakers</h1>' +
+          '<div class="lux-price">White / Black / Orange — UGX 170,000</div>' +
+          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
+          '<div class="lux-actions">' +
+            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="10432">View Item</button>' +
+            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+          '</div>' +
+        '</div>';
+    } else if (s.timberland) {
       slide.innerHTML =
         '<div class="lux-frame"><img class="lux-view" src="' + s.timberland.img + '" alt="' + escapeHtml(s.timberland.alt) + '" loading="eager" decoding="async" data-id="10423"></div>' +
         '<div class="lux-copy">' +
@@ -3422,7 +3445,7 @@ function renderLuxSlider() {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "lux-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.editorial ? "Sneakers" : s.terrex ? "Adidas Terrex Lightstrike Pro" : s.timberland ? "Timberland Knit Trail Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
+    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.editorial ? "Sneakers" : s.terrex ? "Adidas Terrex Lightstrike Pro" : s.nikeZoomX ? "Nike ZoomX Running Sneakers" : s.timberland ? "Timberland Knit Trail Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
     dot.addEventListener("click", function() { luxGo(i); luxStart(); });
     dots.appendChild(dot);
   });
