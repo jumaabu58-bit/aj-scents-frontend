@@ -1453,6 +1453,14 @@ function mergeSiteKids() {
 }
 // Watches from the shop photos. Each is UGX 150,000.
 const SITE_WATCHES = [
+  { id: 10424, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Silver Steel / White Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-01-silver-white.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Silver Steel / White Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10425, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Royal Blue Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-02-two-tone-blue.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Royal Blue Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10426, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Emerald Green Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-03-two-tone-green.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Emerald Green Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10427, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — All-Blue Steel / Royal Blue Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-04-blue-blue.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — All-Blue Steel / Royal Blue Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10428, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — All-Black Steel / Black & Gold Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-05-black-black-gold.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — All-Black Steel / Black & Gold Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10429, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / White Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-06-two-tone-white.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / White Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10430, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Black Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-07-two-tone-black.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Two-Tone Silver & Gold / Black Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10431, name: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Full Gold Steel / Champagne Gold Dial", category: "watches", price: 150000, images: [BASE + "images/watches/poedagar-faceted-08-gold-champagne.jpg"], description: "Poedagar Day-Date Faceted Bezel Stainless Steel Watch — Full Gold Steel / Champagne Gold Dial. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 9911, name: "Winstar Luxury Watch Duo Set", category: "watches", price: 150000, images: [BASE + "images/watches/01-winstar-duo.jpg"], description: "Winstar Luxury Watch Duo Set. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 9912, name: "SKMEI Classic Gold Watch", category: "watches", price: 150000, images: [BASE + "images/watches/02-skmei-gold.jpg"], description: "SKMEI Classic Gold Watch. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 9913, name: "Mattluri Executive Watch Duo Set", category: "watches", price: 150000, images: [BASE + "images/watches/03-mattluri-duo.jpg"], description: "Mattluri Executive Watch Duo Set. UGX 150,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
@@ -2359,6 +2367,17 @@ function getFilteredProducts() {
     });
     pinnedTrousers.sort(function(a, b) { return a.id - b.id; });
     list = pinnedTrousers.concat(restTrousers);
+  }
+  // Keep the 8 new Poedagar watches first inside the Watches category (Featured and Newest).
+  if (currentFilter === "watches" && currentSort !== "price-asc" && currentSort !== "price-desc") {
+    var pinnedWatches = [];
+    var restWatches = [];
+    list.forEach(function(p) {
+      if (p.id >= 10424 && p.id <= 10431 && p.category === "watches") pinnedWatches.push(p);
+      else restWatches.push(p);
+    });
+    pinnedWatches.sort(function(a, b) { return a.id - b.id; });
+    list = pinnedWatches.concat(restWatches);
   }
   // Electronics (Coming Soon) stays after the existing products on the default All view.
   if (currentFilter === "all") {
