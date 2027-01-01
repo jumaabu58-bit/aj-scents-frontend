@@ -72,7 +72,7 @@
     wrap.className = "aju-share-wrap aju-share-wrap-" + kind;
     wrap.appendChild(card);
     card = wrap;
-    addCardShare(card, p, "spot");
+    // No Share button on spotlight cards; Share is only in the opened product view.
     rail.appendChild(wrap);
   }
   function canShareFiles() {
@@ -257,10 +257,7 @@
         img.addEventListener("load", function () { img.classList.remove("aju-loading"); }, { once: true });
         img.addEventListener("error", function () { img.classList.remove("aju-loading"); }, { once: true });
       }
-      var shareControl = card.querySelector(".view-btn, .add-to-cart");
-      var shareId = shareControl ? shareControl.getAttribute("data-id") : (card.getAttribute("data-electronics-id") || card.getAttribute("data-energy-id"));
-      var shareItem = shareId ? findP(shareId) : null;
-      if (shareItem) addCardShare(card, shareItem, "card");
+      // Share lives only inside the opened product view (bottom right), never on outer product cards.
       if (card.querySelector(".aju-heart")) { paintHeart(card.querySelector(".aju-heart")); return; }
       var vb = card.querySelector(".view-btn, .add-to-cart");
       var id = vb ? vb.getAttribute("data-id") : (card.getAttribute("data-electronics-id") || card.getAttribute("data-energy-id"));
@@ -279,7 +276,6 @@
     });
     (root || document).querySelectorAll(".lux-slide").forEach(function (slide) {
       var p = findP(slide.getAttribute("data-id"));
-      if (p && !slide.querySelector(".aju-share")) addCardShare(slide.querySelector(".lux-frame"), p, "hero");
     });
   }
   function paintHeart(b) {
@@ -426,7 +422,6 @@
           '<h2 id="aju-qv-name"></h2>' +
           '<div class="aju-qv-price" id="aju-qv-price"></div>' +
           '<div class="aju-qv-sku" id="aju-qv-sku"></div>' +
-          '<button type="button" class="aju-share-detail" id="aju-qv-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button>' +
           '<p class="aju-qv-desc" id="aju-qv-desc"></p>' +
           '<div class="aju-qv-sizes" id="aju-qv-sizes" style="display:none"><div class="aju-size-label"><span>Select size *</span><em id="aju-qv-sizehint"></em></div><div class="aju-size-grid" id="aju-qv-sizegrid"></div><div class="aju-size-error">Please select a size.</div></div>' +
           '<div class="aju-qv-actions">' +
@@ -439,6 +434,7 @@
             '<a href="#" id="aju-qv-full">Open full product page</a>' +
           '</div>' +
           '<div class="aju-qv-perks"><span><i class="fas fa-truck"></i> Kampala same-day delivery</span><span><i class="fas fa-store"></i> Bombo Road pickup</span><span><i class="fas fa-mobile-screen"></i> MoMo / Airtel Money / COD</span></div>' +
+          '<div class="aju-qv-share-row"><button type="button" class="aju-share-detail" id="aju-qv-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(q);
@@ -1131,7 +1127,7 @@
       });
       var detailShare = document.querySelector(".share-row");
       if (detailShare && !$("pd-share")) {
-        detailShare.insertAdjacentHTML("afterbegin", '<button type="button" class="aju-share-detail" id="pd-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button>');
+        detailShare.insertAdjacentHTML("beforeend", '<button type="button" class="aju-share-detail" id="pd-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button>');
       }
       // Deep link #product-ID opened before products finished loading.
       if (location.hash.indexOf("#product-") === 0 && allProducts().length) handleRoute();

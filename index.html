@@ -33,7 +33,7 @@
 <meta name="robots" content="index, follow">
 <meta property="og:image:alt" content="AJ Scents &amp; More — House Collection · Kampala">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link rel="stylesheet" href="aj-upgrade.css?v=23">
+<link rel="stylesheet" href="aj-upgrade.css?v=24">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 :root{--gold:#d4af37;--dark:#0a0a0a;--card:#141414;--muted:#8a8a8a;--line:#2a2a2a}
@@ -1081,7 +1081,7 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
       </div>
       <button class="btn" id="pd-add" style="width:100%;border-radius:10px;margin-bottom:10px">Add to Cart</button>
       <button class="btn-pay" id="pd-whatsapp" style="background:#25D366"><i class="fab fa-whatsapp"></i><span>Order this on WhatsApp</span></button>
-      <div class="share-row"><button type="button" class="aju-share-detail" id="pd-share" title="Share this product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button><button class="btn btn-outline" id="pd-copy-link" style="border-radius:10px">Copy product link</button></div>
+      <div class="share-row"><button class="btn btn-outline" id="pd-copy-link" style="border-radius:10px">Copy product link</button><button type="button" class="aju-share-detail" id="pd-share" title="Share this product"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Share</span></button></div>
     </div>
   </div>
 </div>
@@ -1232,6 +1232,7 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
 
 <script src="ladies-catalog.js?v=1"></script>
 <script src="shoes-2027-catalog.js?v=1"></script>
+<script src="shoes-jan2027-catalog.js?v=24"></script>
 <script>
 const API_BASE = "https://aj-scents-backend-simple-api.onrender.com";
 const SHEET_CSV = "https://docs.google.com/spreadsheets/d/1wQVYVhrrL0S0QHQTxndJ9Hc6YHLf9ZGuHq68x2D91Tg/export?format=csv&gid=0";
@@ -2074,10 +2075,16 @@ function renderFeatured() {
   box.innerHTML = "";
   var list = pickFeatured();
   if (!list.length) list = products.slice(0, FEATURED_LIMIT);
-  var leadFeaturedShoe = products.find(function(p) { return p.id === 9104 && p.category === "shoes"; });
-  if (leadFeaturedShoe) {
-    list = [leadFeaturedShoe].concat(list.filter(function(p) { return p.id !== 9104; })).slice(0, Math.max(list.length, 1));
-  }
+  // Newest postings first: lead Featured with the newest products (Jan 2, 2027 drop), keeping the category mix after them.
+  var newestFirst = products.filter(function(p) { return p.category !== "electronics"; }).slice().sort(function(a, b) {
+    var ka = productSortKey(a), kb = productSortKey(b);
+    if (ka.ts || kb.ts) { if (ka.ts !== kb.ts) return kb.ts - ka.ts; }
+    return ka.order - kb.order;
+  });
+  var newestLead = newestFirst.slice(0, FEATURED_LIMIT);
+  var newestIds = {};
+  newestLead.forEach(function(p) { newestIds[p.id] = true; });
+  list = newestLead.concat(list.filter(function(p) { return !newestIds[p.id]; })).slice(0, Math.max(FEATURED_LIMIT, newestLead.length));
   list.forEach(function(p, idx) { box.appendChild(renderProductCard(p, idx)); });
   bindProductCardEvents(box);
   updateHeroImages();
@@ -2371,20 +2378,8 @@ function getFilteredProducts() {
     pinned.sort(function(a, b) { return a.id - b.id; });
     list = pinnedExec.concat(pinned, rest);
   }
-  // Keep the 6 site sneakers, then the 8 new 250k boots, then the 20 studio shoes, first inside the Shoes category (Featured and Newest).
-  // A low sheetOrder cannot do this: dated sheet shoes sort ahead of undated items.
-  if (currentFilter === "shoes" && currentSort !== "price-asc" && currentSort !== "price-desc") {
-    var pinnedShoes = [];
-    var restShoes = [];
-    list.forEach(function(p) {
-      if ((p.id === 10433 || p.id === 10434 || p.id === 10435 || p.id === 10436 || p.id === 10437 || p.id === 10438 || p.id === 10432 || p.id === 10423 || p.id === 10422 || (p.id >= 9101 && p.id <= 9106) || (p.id >= 9301 && p.id <= 9320) || (p.id >= 9401 && p.id <= 9408)) && p.category === "shoes") pinnedShoes.push(p);
-      else restShoes.push(p);
-    });
-    // Lead shoe: Adidas Terrex Gore-Tex — Triple Black (9104) first, then the other site shoes by id.
-    var shoeRank = function(p) { if (p.id >= 10433 && p.id <= 10438) return -10 + (p.id - 10433); if (p.id === 10432) return -4; if (p.id === 10423) return -3; if (p.id === 10422) return -2; if (p.id === 9104) return -1; if (p.id >= 9401 && p.id <= 9408) return 9200 + (p.id - 9400); return p.id; };
-    pinnedShoes.sort(function(a, b) { return shoeRank(a) - shoeRank(b); });
-    list = pinnedShoes.concat(restShoes);
-  }
+  // Shoes category (Featured and Newest): newest postings first. The Jan 2, 2027 drop carries the newest
+  // `updated` timestamps, so the global newest-first order from refreshUI() is kept as-is (no old lead-shoe pinning).
   // Keep the 6 new pleated wide-leg trousers first inside the Trousers category (Featured and Newest).
   if (currentFilter === "trousers" && currentSort !== "price-asc" && currentSort !== "price-desc") {
     var pinnedTrousers = [];
@@ -2411,16 +2406,7 @@ function getFilteredProducts() {
   if (currentFilter === "all") {
     list = list.filter(function(p) { return p.category !== "electronics"; }).concat(list.filter(function(p) { return p.category === "electronics"; }));
   }
-  // Lead shoe on the default All view (Featured and Newest): Triple Black (9104) first.
-  if (currentFilter === "all" && currentSort !== "price-asc" && currentSort !== "price-desc") {
-    var leadAll = [];
-    var restAll = [];
-    list.forEach(function(p) {
-      if (p.id === 9104 && p.category === "shoes") leadAll.push(p);
-      else restAll.push(p);
-    });
-    list = leadAll.concat(restAll);
-  }
+  // Default All view (Featured and Newest): newest postings first (Jan 2, 2027 drop at the very top); no old lead-shoe pinning.
   if (searchQuery && searchScores) {
     list = list.map(function(p, idx) { return { p: p, idx: idx, sc: searchScores[String(p.id) + "|" + String(p.category)] || 0 }; });
     list.sort(function(a, b) {
@@ -2663,6 +2649,7 @@ async function loadProducts() {
   mergeSiteTrousers();
   mergeSiteLadies();
   mergeSiteShoes2027();
+  mergeSiteShoesJan2027();
   mergeSiteSandals();
   mergeSiteKids();
   mergeSiteWatches();
@@ -2695,6 +2682,7 @@ async function loadProducts() {
     mergeSiteTrousers();
   mergeSiteLadies();
   mergeSiteShoes2027();
+  mergeSiteShoesJan2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -2722,6 +2710,7 @@ async function loadProducts() {
     mergeSiteTrousers();
   mergeSiteLadies();
   mergeSiteShoes2027();
+  mergeSiteShoesJan2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -2754,6 +2743,7 @@ async function loadProducts() {
     mergeSiteTrousers();
   mergeSiteLadies();
   mergeSiteShoes2027();
+  mergeSiteShoesJan2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -3383,6 +3373,15 @@ function renderLuxSlider() {
   var slides = [];
   var seenShoeIds = {};
 
+  // Jan 2, 2027 drop (new shoes + sandals), newest first, as the very first slides of the hero slider
+  products.filter(function(p) {
+    return p && p.newDrop === "jan2027" && (p.category === "shoes" || p.category === "sandals");
+  }).slice().sort(function(a, b) {
+    var ka = productSortKey(a), kb = productSortKey(b);
+    if (ka.ts || kb.ts) { if (ka.ts !== kb.ts) return kb.ts - ka.ts; }
+    return ka.order - kb.order;
+  }).forEach(pushShoeSlide);
+
   // 1. Lead house highlight (Suits) if present
   var suitsLead = luxPick("suits");
   if (suitsLead) slides.push({ cat: "suits", p: suitsLead, isShoe: false });
@@ -3869,7 +3868,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 })();
 </script>
-<script src="aj-upgrade.js?v=23" defer></script>
+<script src="aj-upgrade.js?v=24" defer></script>
 <!-- GoatCounter visitor analytics (privacy-friendly, no cookies) -->
 <script data-goatcounter="https://ajscents.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>

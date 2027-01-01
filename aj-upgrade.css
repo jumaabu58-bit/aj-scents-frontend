@@ -287,3 +287,15 @@
 }
 @media (min-width:800px){.aju-share-wrap-ladies{flex-basis:176px}}
 @media (prefers-reduced-motion:reduce){.aju-share{transition:none;transform:none!important}}
+
+/* ---------- Share button: only inside opened product views, bottom right (v24) ---------- */
+.product-card .aju-share,.lux-slide .aju-share,.aju-share-wrap .aju-share,.aju-share-row{display:none!important}
+.aju-qv-info .aju-qv-share-row{display:flex;justify-content:flex-end;align-items:center;width:100%;box-sizing:border-box;margin-top:2px}
+.aju-qv-info .aju-qv-share-row #aju-qv-share{align-self:auto;margin:0 0 0 auto;min-height:40px;padding:8px 18px}
+#product-view .share-row{justify-content:flex-end;align-items:center}
+#product-view .share-row #pd-share{order:2;flex:0 0 auto;align-self:auto;margin-left:auto}
+#product-view .share-row #pd-copy-link{order:1;flex:0 1 auto}
+@media (max-width:600px){
+  .aju-qv-info .aju-qv-share-row #aju-qv-share{min-height:42px}
+  #product-view .share-row #pd-share,#product-view .share-row #pd-copy-link{min-height:42px}
+}
