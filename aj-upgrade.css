@@ -162,3 +162,102 @@
 /* Vibram FiveFingers use cases */
 .vibram-uses{margin:4px 0 8px;font-size:.78rem;line-height:1.35;color:#6b5420}
 #pd-desc,.aju-qv-desc{white-space:pre-line}
+
+/* ===== 2027 Ladies Collection ===== */
+.product-card { transition: transform .22s ease, box-shadow .22s ease; }
+@media (hover: hover) {
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(120, 40, 80, .16); }
+}
+.product-card.ladies-new { position: relative; }
+.ladies-badge {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font: 700 .62rem/1.2 Inter, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, #e11d74, #f59e0b);
+}
+.ladies-spot-card .ladies-badge { position: absolute; top: 8px; left: 8px; z-index: 1; margin: 0; }
+.ladies-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #128c7e;
+  color: #fff !important;
+  font: 600 .78rem/1.2 Inter, sans-serif;
+  text-decoration: none;
+}
+.ladies-wa:hover { background: #0e7368; }
+.ladies-spot { margin: 8px 0 18px; }
+.ladies-ribbon {
+  overflow: hidden;
+  background: linear-gradient(90deg, #7c1d4f, #e11d74 45%, #f59e0b);
+  color: #fff;
+  font: 700 .78rem/1 Inter, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ladies-ribbon-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 10px 0;
+  animation: ladies-marquee 28s linear infinite;
+}
+.ladies-ribbon-track span { white-space: nowrap; }
+@keyframes ladies-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ladies-ribbon-track { animation: none; }
+  .product-card { transition: none; }
+}
+.ladies-spot-inner { max-width: 1280px; margin: 0 auto; padding: 22px 4% 8px; }
+.ladies-spot-eyebrow { color: #e11d74; font: 700 .72rem/1 Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.ladies-spot-head h2 { margin: 8px 0 8px; font-size: clamp(1.6rem, 4vw, 2.4rem); color: #7c1d4f; }
+.ladies-spot-head p { max-width: 62ch; color: #5c534c; margin: 0 0 14px; }
+.ladies-spot-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.ladies-spot-btn {
+  border: 1px solid #e11d74;
+  background: #fff;
+  color: #7c1d4f;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: 600 .86rem/1 Inter, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ladies-spot-btn.primary { background: linear-gradient(90deg, #e11d74, #f59e0b); color: #fff; border-color: transparent; }
+.ladies-spot-btn.wa { background: #128c7e; color: #fff; border-color: transparent; }
+.ladies-spot-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.ladies-spot-card {
+  position: relative;
+  flex: 0 0 148px;
+  scroll-snap-align: start;
+  border: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(80, 30, 50, .12);
+  cursor: pointer;
+  text-align: left;
+}
+.ladies-spot-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; background: #f6efe8; }
+.ladies-spot-meta { display: block; padding: 8px 8px 10px; }
+.ladies-spot-meta strong { display: block; font: 600 .78rem/1.25 Inter, sans-serif; color: #2a211c; }
+.ladies-spot-meta em { display: block; margin-top: 4px; font: 700 .76rem/1.2 Inter, sans-serif; color: #c2410c; font-style: normal; }
+.ladies-style-chip.active { background: #e11d74; color: #fff; border-color: #e11d74; }
+@media (min-width: 800px) { .ladies-spot-card { flex-basis: 176px; } }

@@ -13,6 +13,7 @@
   var FULFIL_KEY = "aj_fulfil_v1";
   var savedOnly = false;
   var priceRange = "all";
+  var ladiesStyle = "all";
   var fulfil = "delivery";
   try { fulfil = localStorage.getItem(FULFIL_KEY) === "pickup" ? "pickup" : "delivery"; } catch (e) {}
 
@@ -395,6 +396,9 @@
     { id: "all", label: "All prices" },
     { id: "u100", label: "Under 100k" },
     { id: "100-200", label: "100k – 200k" },
+    { id: "l100-120", label: "UGX 100k–120k" },
+    { id: "l120-150", label: "UGX 120k–150k" },
+    { id: "l150-180", label: "UGX 150k–180k" },
     { id: "200plus", label: "200k+" }
   ];
   function rangeMatch(p, r) {
@@ -403,6 +407,9 @@
     var n = Number(p.price);
     if (r === "u100") return n < 100000;
     if (r === "100-200") return n >= 100000 && n <= 200000;
+    if (r === "l100-120") return n >= 100000 && n <= 120000;
+    if (r === "l120-150") return n >= 120000 && n <= 150000;
+    if (r === "l150-180") return n >= 150000 && n <= 180000;
     if (r === "200plus") return n > 200000;
     return true;
   }
@@ -419,6 +426,7 @@
         '<button type="button" class="aju-search-clear" id="aju-search-clear" aria-label="Clear search">&times;</button></div>' +
       '<div class="aju-row"><span class="aju-row-label">Category</span><div class="aju-chips" id="aju-cat-chips" role="group" aria-label="Filter by category"></div></div>' +
       '<div class="aju-row"><span class="aju-row-label">Price</span><div class="aju-chips" id="aju-price-chips" role="group" aria-label="Filter by price"></div></div>' +
+      '<div class="aju-row ladies-style-row"><span class="aju-row-label">Ladies style</span><div class="aju-chips" id="aju-style-chips" role="group" aria-label="Filter ladies styles"></div></div>' +
       '<div class="aju-summary"><span id="aju-count" aria-live="polite"></span><div class="aju-saved-actions" id="aju-saved-actions">' +
         '<button type="button" class="aju-btn wa" id="aju-saved-wa-inline"><i class="fab fa-whatsapp"></i> Send Saved list on WhatsApp</button></div>' +
         '<button type="button" class="aju-reset" id="aju-reset">Reset filters</button></div>';
@@ -435,7 +443,7 @@
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); applySearch(inp.value); } });
     $("aju-search-clear").addEventListener("click", function () { inp.value = ""; applySearch(""); inp.focus(); });
     $("aju-reset").addEventListener("click", function () {
-      priceRange = "all"; savedOnly = false; currentPrice = "all";
+      priceRange = "all"; savedOnly = false; currentPrice = "all"; ladiesStyle = "all";
       inp.value = ""; searchQuery = "";
       var g = $("global-search"); if (g) g.value = "";
       openCatalog("all");
@@ -500,6 +508,28 @@
         }));
       });
     } catch (e) {}
+    var sc = $("aju-style-chips");
+    if (sc) {
+      sc.innerHTML = "";
+      var styles = [
+        { id: "all", label: "All ladies" },
+        { id: "dresses", label: "Dresses" },
+        { id: "evening", label: "Evening & Satin" },
+        { id: "sets", label: "Two-Piece Sets" },
+        { id: "trousers", label: "Trousers & Shorts" },
+        { id: "suits", label: "Blazers & Suits" }
+      ];
+      var ladies = list.filter(function (p) { return p.new2027; });
+      styles.forEach(function (st) {
+        var n = st.id === "all" ? ladies.length : ladies.filter(function (p) { return p.style === st.id; }).length;
+        sc.appendChild(chip(st.label, n, ladiesStyle === st.id, function () {
+          ladiesStyle = st.id;
+          savedOnly = false;
+          if (typeof openCatalog === "function") openCatalog("all");
+          else renderCatalog();
+        }, "ladies-style-chip"));
+      });
+    }
     var inp = $("aju-search-input");
     if (inp && document.activeElement !== inp && inp.value !== (searchQuery || "")) inp.value = searchQuery || "";
     $("aju-search-clear").classList.toggle("show", !!searchQuery);
@@ -611,7 +641,7 @@
     for (var i = 0; i < 5; i++) { var s = document.createElement("div"); s.className = "aju-ny-skel"; rail.appendChild(s); }
   }
   function renderNY() {
-    ensureNY();
+    ensureNY(); ensureLadiesSpot();
     var rail = $("aju-ny-rail"); if (!rail) return;
     var picks = nyProducts();
     if (!picks.length) return;
@@ -623,6 +653,74 @@
         '<div class="aju-ny-meta"><div class="aju-ny-cat">' + esc(catLabel(p.category)) + '</div><h3>' + esc(p.name) + '</h3><div class="aju-ny-price">' + esc(priceText(p)) + '</div></div>';
       b.querySelector("img").onerror = function () { this.onerror = null; if (FALLBACK) this.src = FALLBACK; };
       b.addEventListener("click", function () { openQuickView(p.id); });
+      rail.appendChild(b);
+    });
+  }
+
+
+  /* ================= 2027 Ladies Collection spotlight ================= */
+  function ensureLadiesSpot() {
+    if ($("ladies-spot")) return;
+    var ny = $("aju-ny");
+    var lp = $("landing-page") || document.body;
+    var sec = document.createElement("section");
+    sec.id = "ladies-spot";
+    sec.className = "ladies-spot";
+    sec.setAttribute("aria-label", "2027 New Arrivals Ladies Collection");
+    sec.innerHTML =
+      '<div class="ladies-ribbon" aria-hidden="true"><div class="ladies-ribbon-track">' +
+      '<span>2027 New Arrivals</span><span>Ladies Collection · 164 looks</span><span>Vibram FiveFingers</span><span>UGX 100,000 – 180,000</span>' +
+      '<span>2027 New Arrivals</span><span>Ladies Collection · 164 looks</span><span>Vibram FiveFingers</span><span>UGX 100,000 – 180,000</span>' +
+      '</div></div>' +
+      '<div class="ladies-spot-inner">' +
+        '<div class="ladies-spot-head">' +
+          '<span class="ladies-spot-eyebrow">2027 New Arrivals</span>' +
+          '<h2>Ladies Collection</h2>' +
+          '<p>164 new ladies looks — dresses, satin evenings, two-piece sets, wide-leg trousers, shorts and blazer suits — plus the new Vibram FiveFingers.</p>' +
+          '<div class="ladies-spot-actions">' +
+            '<button type="button" class="ladies-spot-btn primary" id="ladies-spot-all">Shop ladies 2027</button>' +
+            '<button type="button" class="ladies-spot-btn" id="ladies-spot-vibram">See Vibram FiveFingers</button>' +
+            '<a class="ladies-spot-btn wa" target="_blank" rel="noopener" href="' + waUrl("Hello AJ Scents & More, I would like to order from the 2027 Ladies Collection.") + '"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ladies-spot-rail" id="ladies-spot-rail"></div>' +
+      '</div>';
+    if (ny && ny.parentNode) ny.parentNode.insertBefore(sec, ny.nextSibling);
+    else lp.appendChild(sec);
+    $("ladies-spot-all").addEventListener("click", function () {
+      ladiesStyle = "all"; savedOnly = false; openCatalog("dresses");
+    });
+    $("ladies-spot-vibram").addEventListener("click", function () {
+      ladiesStyle = "all"; savedOnly = false; openCatalog("shoes");
+    });
+  }
+  function renderLadiesSpot() {
+    ensureLadiesSpot();
+    var rail = $("ladies-spot-rail");
+    if (!rail) return;
+    var list = allProducts();
+    var picks = [];
+    var want = [11046, 11001, 11035, 11087, 11040, 11021, 11112, 10433];
+    // ids are assigned in listing order, not photo number. Pick by photo path and vibram.
+    function byPhoto(file) {
+      return list.find(function (p) { return (p.images || []).some(function (src) { return String(src).indexOf(file) >= 0; }); });
+    }
+    ["dress-46.jpg", "dress-01.jpg", "dress-35.jpg", "dress-87.jpg", "dress-48.jpg", "dress-141.jpg", "dress-21.jpg", "dress-112.jpg"].forEach(function (f) {
+      var p = byPhoto(f); if (p) picks.push(p);
+    });
+    var vib = list.find(function (p) { return p.id === 10433; }) || list.find(function (p) { return /Vibram FiveFingers/.test(p.name || ""); });
+    if (vib) picks.push(vib);
+    if (!picks.length) return;
+    rail.innerHTML = "";
+    picks.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ladies-spot-card";
+      b.innerHTML = '<span class="ladies-badge">' + (p.new2027 ? "New 2027" : "Vibram") + '</span>' +
+        '<img src="' + esc(imgOf(p)) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async">' +
+        '<span class="ladies-spot-meta"><strong>' + esc(p.name) + '</strong><em>' + esc(priceText(p)) + '</em></span>';
+      b.querySelector("img").onerror = function () { this.onerror = null; if (FALLBACK) this.src = FALLBACK; };
+      b.addEventListener("click", function () { if (typeof openQuickView === "function") openQuickView(p.id); else openProduct(p.id); });
       rail.appendChild(b);
     });
   }
@@ -703,6 +801,7 @@
     getFilteredProducts = function () {
       var list = origGFP.apply(this, arguments);
       if (priceRange !== "all" && currentPrice === "all") list = list.filter(function (p) { return rangeMatch(p, priceRange); });
+      if (ladiesStyle !== "all") list = list.filter(function (p) { return p.new2027 && p.style === ladiesStyle; });
       if (savedOnly) list = list.filter(function (p) { return isSaved(p.id); });
       return list;
     };
@@ -710,7 +809,7 @@
   if (typeof productSearchBlob === "function") {
     var origBlob = productSearchBlob;
     productSearchBlob = function (p) {
-      return origBlob.apply(this, arguments) + " sku" + String(p.id) + (p.sku ? " " + String(p.sku).toLowerCase() : "");
+      return origBlob.apply(this, arguments) + " sku" + String(p.id) + (p.sku ? " " + String(p.sku).toLowerCase() : "") + (p.style ? " " + p.style : "") + (p.new2027 ? " ladies 2027 new arrivals" : "");
     };
   }
   if (typeof scoreProductSearch === "function") {
@@ -750,7 +849,7 @@
     var origRefresh = refreshUI;
     refreshUI = function () {
       var r = origRefresh.apply(this, arguments);
-      try { renderNY(); syncSavedUI(); decorateCards(document); if (location.hash.indexOf("#product-") === 0 && !qvOpen()) handleRoute(); } catch (e) {}
+      try { renderNY(); renderLadiesSpot(); syncSavedUI(); decorateCards(document); if (location.hash.indexOf("#product-") === 0 && !qvOpen()) handleRoute(); } catch (e) {}
       return r;
     };
   }
@@ -766,7 +865,7 @@
   function init() {
     try {
       ensureQV(); ensureSavedDrawer(); ensureToolbar(); upgradeCart(); upgradeHeader(); upgradeBottomNav(); ensureNY();
-      decorateCards(document); renderNY(); syncSavedUI();
+      decorateCards(document); renderNY(); renderLadiesSpot(); syncSavedUI();
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && $("aju-saved-drawer") && $("aju-saved-drawer").classList.contains("open")) closeSaved();
       });
