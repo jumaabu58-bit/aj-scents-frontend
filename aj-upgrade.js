@@ -51,12 +51,21 @@
   }
   function shareMarkup(p, variant) {
     var label = esc("Share " + p.name);
-    var detailed = variant === "detail" || variant === "inline";
+    var detailed = variant === "detail" || variant === "inline" || variant === "card" || variant === "spot";
     return '<button type="button" class="aju-share aju-share-' + variant + '" data-share-id="' + esc(p.id) + '" title="' + label + '" aria-label="' + label + '">' + SHARE_SVG + (detailed ? "<span>Share</span>" : "") + "</button>";
   }
   function addCardShare(card, p, variant) {
     if (!card || !p || card.querySelector(".aju-share")) return;
-    card.insertAdjacentHTML("beforeend", shareMarkup(p, variant || "card"));
+    if (!variant || variant === "card" || variant === "spot") {
+      var row = '<div class="aju-share-row">' + shareMarkup(p, variant || "card") + '</div>';
+      var view = card.querySelector(".view-btn");
+      var info = card.querySelector(".product-info");
+      if (view && variant !== "spot") view.insertAdjacentHTML("afterend", row);
+      else if (info && variant !== "spot") info.insertAdjacentHTML("beforeend", row);
+      else card.insertAdjacentHTML("beforeend", row);
+      return;
+    }
+    card.insertAdjacentHTML("beforeend", shareMarkup(p, variant));
   }
   function addSpotlight(rail, card, p, kind) {
     var wrap = document.createElement("div");
