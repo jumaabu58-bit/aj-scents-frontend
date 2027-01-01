@@ -1222,6 +1222,7 @@ body.catalog-compact .electronics-banner .eb-badge{margin-bottom:4px;padding:3px
 </footer>
 
 <script src="ladies-catalog.js?v=1"></script>
+<script src="shoes-2027-catalog.js?v=1"></script>
 <script>
 const API_BASE = "https://aj-scents-backend-simple-api.onrender.com";
 const SHEET_CSV = "https://docs.google.com/spreadsheets/d/1wQVYVhrrL0S0QHQTxndJ9Hc6YHLf9ZGuHq68x2D91Tg/export?format=csv&gid=0";
@@ -1233,9 +1234,10 @@ const AIRTEL_MONEY_NUMBER = "0705 127 282";
 const SITE_URL = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
 const FEATURED_LIMIT = 8;
 const SHOP_EMAIL = "jumaabu58@gmail.com";
-const SIZE_CATS = ["shoes","trousers","suits","shirts","tshirts","shorts","kids","dresses"];
+const SIZE_CATS = ["shoes","ladies-shoes","trousers","suits","shirts","tshirts","shorts","kids","dresses"];
 const SIZE_OPTIONS = {
   shoes: ["36","37","38","39","40","41","42","43","44","45","46"],
+  "ladies-shoes": ["36","37","38","39","40","41","42"],
   trousers: ["28","30","32","34","36","38","40","S","M","L","XL"],
   suits: ["S","M","L","XL","XXL","46","48","50","52","54"],
   shirts: ["S","M","L","XL","XXL"],
@@ -1248,6 +1250,7 @@ const SIZE_OPTIONS = {
 const CATEGORY_META = [
   { id: "perfume", label: "Perfumes", icon: "fa-spray-can-sparkles" },
   { id: "shoes", label: "Shoes", icon: "fa-shoe-prints" },
+  { id: "ladies-shoes", label: "Ladies' Shoes", icon: "fa-shoe-prints" },
   { id: "sandals", label: "Sandals", icon: "fa-shoe-prints" },
   { id: "kids", label: "Kids", icon: "fa-child" },
   { id: "bags", label: "Bags", icon: "fa-bag-shopping" },
@@ -2650,6 +2653,7 @@ async function loadProducts() {
   mergeSiteShirts();
   mergeSiteTrousers();
   mergeSiteLadies();
+  mergeSiteShoes2027();
   mergeSiteSandals();
   mergeSiteKids();
   mergeSiteWatches();
@@ -2681,6 +2685,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
   mergeSiteLadies();
+  mergeSiteShoes2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -2707,6 +2712,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
   mergeSiteLadies();
+  mergeSiteShoes2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -2738,6 +2744,7 @@ async function loadProducts() {
     mergeSiteShirts();
     mergeSiteTrousers();
   mergeSiteLadies();
+  mergeSiteShoes2027();
     mergeSiteSandals();
     mergeSiteKids();
     mergeSiteWatches();
@@ -3295,8 +3302,8 @@ function runSearch(q) {
 
 
 // ===== Page 1 hero slider: one featured product from every active category =====
-var LUX_ORDER = ["suits", "perfume", "shoes", "electronics", "energy", "watches", "belts", "glasses", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
-var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", belts: "Belts", glasses: "Glasses", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
+var LUX_ORDER = ["suits", "perfume", "shoes", "ladies-shoes", "electronics", "energy", "watches", "belts", "glasses", "sandals", "trousers", "shirts", "kids", "bags", "tshirts", "shorts"];
+var LUX_EYEBROW = { suits: "Tailored Suits", perfume: "Luxury Perfume", shoes: "Shoes", "ladies-shoes": "Ladies' Shoes", electronics: "Phones & Electronics", energy: "Energy", watches: "Watches", belts: "Belts", glasses: "Glasses", sandals: "Sandals", trousers: "Tailored Trousers", shirts: "Shirts", kids: "Kids", bags: "Bags", tshirts: "T-Shirts", shorts: "Shorts" };
 var LUX_PREFERRED = { suits: "navy blue suit", perfume: "perfume iii", electronics: 9602, energy: 10015, watches: 9911, sandals: 9701, trousers: 9501, shirts: 9201, kids: 9901, belts: 10116, glasses: 10301 };
 var luxIndex = 0;
 var luxTimer = null;
@@ -3369,8 +3376,13 @@ function renderLuxSlider() {
     var p = luxPick(cat);
     if (p) slides.push({ cat: cat, p: p });
   });
-  // On-feet sneaker editorial photo, shown as the second opening slide.
-  slides.splice(Math.min(1, slides.length), 0, { cat: "shoes", editorial: true });
+  // 2027 Featured Shoes Hero Slides: Salomon Ultra Glide 4 + Ladies' Shoes 2027 Collection
+  slides.splice(Math.min(1, slides.length), 0,
+    { cat: "shoes", salomon: { img: "https://ajscentsug.pages.dev/images/shoes-2027/salomon-ultra-glide-4-angle1.jpg", alt: "Salomon Ultra Glide 4 trail running shoes worn on foot on a sunlit mountain trail" } },
+    { cat: "ladies-shoes", ladiesShoes: { img: "https://ajscentsug.pages.dev/images/shoes-2027/burgundy-buckle-slingback-angle2.jpg", alt: "Burgundy pointed-toe gold-buckle slingback heels from the 2027 Ladies' Shoes collection" } }
+  );
+  // On-feet sneaker editorial photo, shown right after the 2027 shoe highlights.
+  slides.splice(Math.min(3, slides.length), 0, { cat: "shoes", editorial: true });
   // Adidas Terrex Lightstrike Pro photos, right after the sneaker editorial slide.
   var terrexAt = slides.findIndex(function(x) { return x.editorial; }) + 1;
   TERREX_SLIDES.forEach(function(t, k) { slides.splice(terrexAt + k, 0, { cat: "shoes", terrex: t }); });
@@ -3379,7 +3391,7 @@ function renderLuxSlider() {
   TIMBERLAND_SLIDES.forEach(function(t, k) { slides.splice(timberlandAt + k, 0, { cat: "shoes", timberland: t }); });
   // Nike ZoomX Running Sneakers photos, right after the sneaker editorial slide.
   NIKE_ZOOMX_SLIDES.forEach(function(t, k) { slides.splice(terrexAt + k, 0, { cat: "shoes", nikeZoomX: t }); });
-  var key = slides.map(function(s) { return s.editorial ? "editorial" : s.terrex ? "terrex:" + s.terrex.img : s.nikeZoomX ? "nikeZoomX:" + s.nikeZoomX.img : s.timberland ? "timberland:" + s.timberland.img : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
+  var key = slides.map(function(s) { return s.salomon ? "salomon:" + s.salomon.img : s.ladiesShoes ? "ladiesShoes:" + s.ladiesShoes.img : s.editorial ? "editorial" : s.terrex ? "terrex:" + s.terrex.img : s.nikeZoomX ? "nikeZoomX:" + s.nikeZoomX.img : s.timberland ? "timberland:" + s.timberland.img : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
   if (key === luxKey) return;
   luxKey = key;
   wrap.innerHTML = "";
@@ -3391,7 +3403,35 @@ function renderLuxSlider() {
     slide.setAttribute("data-cat", s.cat);
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
-    if (s.nikeZoomX) {
+    if (s.salomon) {
+      slide.innerHTML =
+        '<div class="lux-frame"><img class="lux-view" src="' + s.salomon.img + '" alt="' + escapeHtml(s.salomon.alt) + '" loading="eager" decoding="async" data-id="11232"></div>' +
+        '<div class="lux-copy">' +
+          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
+          '<span class="lux-eyebrow">Trail &amp; Running · New 2027</span>' +
+          '<h1>Salomon Ultra Glide 4</h1>' +
+          '<div class="lux-price">Cream Sand &amp; Blue — UGX 120,000</div>' +
+          '<p class="lux-tag">Engineered mesh, Quicklace fit &amp; deep trail lugs. Same-day Kampala delivery &amp; Bombo Road pickup.</p>' +
+          '<div class="lux-actions">' +
+            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="11232">View Item</button>' +
+            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+          '</div>' +
+        '</div>';
+    } else if (s.ladiesShoes) {
+      slide.innerHTML =
+        '<div class="lux-frame"><img class="lux-ladies-shoes-img" src="' + s.ladiesShoes.img + '" alt="' + escapeHtml(s.ladiesShoes.alt) + '" loading="eager" decoding="async"></div>' +
+        '<div class="lux-copy">' +
+          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
+          '<span class="lux-eyebrow">Ladies\x27 Shoes · 2027 Collection</span>' +
+          '<h1>Ladies\x27 Shoes 2027</h1>' +
+          '<div class="lux-price">31 New Styles — UGX 120,000</div>' +
+          '<p class="lux-tag">Heels, slingbacks, kitten mules &amp; chunky runners. Same-day Kampala delivery &amp; Bombo Road pickup.</p>' +
+          '<div class="lux-actions">' +
+            '<button type="button" class="lux-btn lux-btn-ghost lux-ladies-shoes-view">Shop Ladies\x27 Shoes</button>' +
+            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+          '</div>' +
+        '</div>';
+    } else if (s.nikeZoomX) {
       slide.innerHTML =
         '<div class="lux-frame"><img class="lux-view" src="' + s.nikeZoomX.img + '" alt="' + escapeHtml(s.nikeZoomX.alt) + '" loading="eager" decoding="async" data-id="10432"></div>' +
         '<div class="lux-copy">' +
@@ -3464,12 +3504,18 @@ function renderLuxSlider() {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "lux-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.editorial ? "Sneakers" : s.terrex ? "Adidas Terrex Lightstrike Pro" : s.nikeZoomX ? "Nike ZoomX Running Sneakers" : s.timberland ? "Timberland Knit Trail Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
+    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.salomon ? "Salomon Ultra Glide 4" : s.ladiesShoes ? "Ladies' Shoes 2027" : s.editorial ? "Sneakers" : s.terrex ? "Adidas Terrex Lightstrike Pro" : s.nikeZoomX ? "Nike ZoomX Running Sneakers" : s.timberland ? "Timberland Knit Trail Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
     dot.addEventListener("click", function() { luxGo(i); luxStart(); });
     dots.appendChild(dot);
   });
-  wrap.querySelectorAll(".lux-view, .lux-frame img").forEach(function(el) {
-    el.addEventListener("click", function() { openProduct(parseInt(this.getAttribute("data-id"), 10)); });
+  wrap.querySelectorAll(".lux-view, .lux-frame img[data-id]").forEach(function(el) {
+    el.addEventListener("click", function() {
+      var pid = this.getAttribute("data-id");
+      if (pid) openProduct(parseInt(pid, 10));
+    });
+  });
+  wrap.querySelectorAll(".lux-ladies-shoes-view, .lux-ladies-shoes-img").forEach(function(el) {
+    el.addEventListener("click", function() { openCatalog("ladies-shoes"); });
   });
   wrap.querySelectorAll(".lux-all").forEach(function(btn) {
     btn.addEventListener("click", function() { openCatalog("all"); });
