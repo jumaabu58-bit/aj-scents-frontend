@@ -644,9 +644,16 @@ body:not(.catalog-mode) #home-view > .section-wide{display:none}
 .lux-arrow:hover{background:#d4af37;color:#0c0c0e}
 .lux-prev{left:1.2%}
 .lux-next{right:1.2%}
-.lux-dots{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
-.lux-dot{width:9px;height:9px;border-radius:50%;border:1px solid #d4af37;background:transparent;padding:0;cursor:pointer;transition:all .25s}
-.lux-dot.active{background:#d4af37;width:28px;border-radius:999px}
+.lux-dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.lux-nav-bar{display:inline-flex;align-items:center;gap:8px;background:rgba(16,16,18,.92);border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:6px 10px}
+.lux-mini-arrow{appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(212,175,55,.55);background:transparent;color:#d4af37;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;transition:background .2s,color .2s}
+.lux-mini-arrow:hover{background:#d4af37;color:#0c0c0e}
+.lux-counter-pill{font-family:Inter,sans-serif;font-size:.78rem;letter-spacing:.14em;color:#f6f1e9;font-weight:600;padding:0 10px;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+.lux-quick-btn{appearance:none;cursor:pointer;border-radius:999px;padding:8px 16px;font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.lux-quick-view{background:linear-gradient(135deg,#e6c878,#d4af37 55%,#c8a24a);color:#0c0c0e;border:1px solid #d4af37}
+.lux-quick-view:hover{background:#f1d99a}
+.lux-quick-shoes{background:transparent;color:#f1d99a;border:1px solid rgba(212,175,55,.55)}
+.lux-quick-shoes:hover{background:rgba(212,175,55,.14)}
 .home-cats{max-width:1240px;margin:0 auto;padding:34px 5% 10px;border-top:1px solid rgba(212,175,55,.22)}
 .home-cats-head{text-align:center;margin-bottom:20px}
 .home-cats-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2rem;color:#f6f1e9;margin-top:4px}
@@ -1277,76 +1284,76 @@ const PRICE_FILTERS = [
 
 const LOCAL_PRODUCTS = [
   { id: 1, name: "Noir Elegance", category: "perfume", price: 185000, images: ["https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg"] },
-  { id: 9, name: "Premium Leather Shoe 1", category: "shoes", price: 280000, images: [BASE + "IMG-20261031-WA0010.jpg"] },
+  { id: 9, name: "Premium Leather Shoe 1", category: "shoes", price: 280000, images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9-angle4.jpg"] },
   { id: 13, name: "Classic Backpack", category: "bags", price: 185000, images: [BASE + "IMG-20261029-WA0034.jpg"] }
 ];
 
 // Shoes added from the shop photos. Each is UGX 150,000.
 const SITE_SHOES = [
-  { id: 10433, name: "Vibram FiveFingers Strapped — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/01-vibram-fivefingers-strapped-black-side-view.jpg", BASE + "images/shoes/08-vibram-fivefingers-strapped-black-pair-and-sole.jpg"], description: "Black Vibram FiveFingers with adjustable straps, individual toe pockets and a grippy Vibram outsole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
-  { id: 10434, name: "Vibram FiveFingers Classic Lace-Up — Black & Navy", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/02-vibram-fivefingers-lace-up-black-pair-and-sole.jpg", BASE + "images/shoes/12-vibram-fivefingers-lace-up-navy-side-view.jpg"], description: "Classic lace-up Vibram FiveFingers in black and navy, with individual toe pockets and the signature Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
-  { id: 10435, name: "Vibram FiveFingers Velcro Trainer — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/11-vibram-fivefingers-velcro-trainer-black-side-view.jpg", BASE + "images/shoes/09-vibram-fivefingers-velcro-trainer-black-pair-and-sole.jpg"], description: "Black Vibram FiveFingers trainer with an easy velcro strap, individual toe pockets and a flexible Vibram outsole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
-  { id: 10436, name: "Vibram FiveFingers Studio Mary Jane — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/10-vibram-fivefingers-mary-jane-black-worn.jpg", BASE + "images/shoes/04-vibram-fivefingers-mary-jane-black-pair-and-sole.jpg"], description: "Black Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
-  { id: 10437, name: "Vibram FiveFingers Studio Mary Jane — Lilac", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/03-vibram-fivefingers-mary-jane-lilac-worn.jpg", BASE + "images/shoes/06-vibram-fivefingers-mary-jane-lilac-pair-on-box.jpg", BASE + "images/shoes/13-vibram-fivefingers-mary-jane-lilac-pair-and-sole.jpg"], description: "Lilac Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
-  { id: 10438, name: "Vibram FiveFingers Studio Mary Jane — Hot Pink", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: [BASE + "images/shoes/07-vibram-fivefingers-mary-jane-hot-pink-worn.jpg", BASE + "images/shoes/05-vibram-fivefingers-mary-jane-hot-pink-pair-and-sole.jpg"], description: "Hot pink Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10433, name: "Vibram FiveFingers Strapped — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10433-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10433-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10433-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10433-angle4.jpg"], description: "Black Vibram FiveFingers with adjustable straps, individual toe pockets and a grippy Vibram outsole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10434, name: "Vibram FiveFingers Classic Lace-Up — Black & Navy", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10434-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10434-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10434-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10434-angle4.jpg"], description: "Classic lace-up Vibram FiveFingers in black and navy, with individual toe pockets and the signature Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10435, name: "Vibram FiveFingers Velcro Trainer — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10435-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10435-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10435-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10435-angle4.jpg"], description: "Black Vibram FiveFingers trainer with an easy velcro strap, individual toe pockets and a flexible Vibram outsole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10436, name: "Vibram FiveFingers Studio Mary Jane — Black", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10436-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10436-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10436-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10436-angle4.jpg"], description: "Black Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10437, name: "Vibram FiveFingers Studio Mary Jane — Lilac", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10437-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10437-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10437-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10437-angle4.jpg"], description: "Lilac Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
+  { id: 10438, name: "Vibram FiveFingers Studio Mary Jane — Hot Pink", category: "shoes", price: 150000, useCases: "Best for: gym & strength · yoga & Pilates · barefoot running · trail & water · travel", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10438-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10438-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10438-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10438-angle4.jpg"], description: "Hot pink Vibram FiveFingers Mary Jane, shown worn, with a slim strap, individual toe pockets and a flexible Vibram sole. UGX 150,000.\n\nWhere to wear / Best use cases:\n• Gym & strength training: zero-drop barefoot stability for deadlifts, squats and functional workouts.\n• Yoga, Pilates & studio fitness: flexible articulated toes for natural balance and studio floor grip.\n• Barefoot running & recovery walks: ultra-lightweight natural stride and foot-muscle strengthening.\n• Trail, beach & water activities: high-traction Vibram rubber outsole with quick-dry mesh for outdoor paths, pools and travel.\n• Everyday comfort & travel: packs flat in a bag and feels like a second skin.\nKampala delivery and Bombo Road pickup available." },
   { id: 10432, name: "Nike ZoomX Running Sneakers — White / Black / Orange", category: "shoes", price: 170000, images: [BASE + "images/shoes/nike-zoomx-running-sneakers-walking.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-seated-steps.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-orange-sole-close-up.jpg", BASE + "images/shoes/nike-zoomx-running-sneakers-back-view.jpg"], description: "Nike ZoomX running sneakers in white and black, with a cushioned midsole and an orange outsole. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 10423, name: "Timberland Knit Trail Sneakers — Cream / Tan", category: "shoes", price: 180000, images: [BASE + "images/shoes/timberland-knit-trail-sneaker-editorial.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-on-foot-close-up.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-outsole-traction.jpg", BASE + "images/shoes/timberland-knit-trail-sneaker-front-view.jpg"], description: "Timberland knit trail sneakers in cream and tan, with a breathable knit upper, cushioned midsole and a grippy trail outsole. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
   { id: 10422, name: "Adidas Terrex Lightstrike Pro — White & Red Trail Running Shoes", category: "shoes", price: 170000, images: [BASE + "images/shoes/adidas-terrex-lightstrike-pro-on-foot-close-up.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-trail-runner.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-outsole-traction.jpg", BASE + "images/shoes/adidas-terrex-lightstrike-pro-front-view.jpg"], description: "Adidas Terrex Lightstrike Pro trail running shoes in white and red, with a Lightstrike Pro midsole and a grippy trail outsole. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-triple-black.jpg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Kampala delivery available." },
-  { id: 9101, name: "Adidas Terrex Continental — Black & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/adidas-terrex-continental-black-white.jpg"], description: "Adidas Terrex Continental trail runner in black and white, with white 3-stripes and a Continental outsole. Kampala delivery available." },
-  { id: 9102, name: "Adidas Terrex Gore-Tex — Charcoal & Sand", category: "shoes", price: 150000, images: [BASE + "images/shoes/adidas-terrex-goretex-charcoal-sand.jpg"], description: "Adidas Terrex Gore-Tex in charcoal and sand, with a charcoal mesh upper, sand midsole and gum Continental outsole. Kampala delivery available." },
-  { id: 9103, name: "Adidas Terrex Gore-Tex — Dark Grey & Silver", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-dark-grey-silver.jpg"], description: "Adidas Terrex Gore-Tex in dark grey and silver. Sizes 40–45. Kampala delivery available." },
-  { id: 9105, name: "Adidas Terrex Gore-Tex — Light Grey & Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/adidas-terrex-goretex-light-grey-black.jpg"], description: "Adidas Terrex Gore-Tex in light grey and black, with black 3-stripes and a black toe cap. Sizes 40–45. Kampala delivery available." },
-  { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: 150000, images: [BASE + "images/shoes/nike-metcon-wolf-grey-white.jpg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Kampala delivery available." },
-  { id: 9401, name: "Ecco Black Leather High-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/ecco-black-leather-high-top-boot.jpg"], description: "Ecco black leather high-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9402, name: "Timberland Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-nubuck-mid-top-boot.jpg"], description: "Timberland brown nubuck mid-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9403, name: "Hermes Cream Pebbled Leather Loafer", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/hermes-cream-pebbled-leather-loafer.jpg"], description: "Hermes cream pebbled leather loafer with a silver H buckle. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9404, name: "Clarks Gore-Tex Black Leather Casual", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/clarks-gore-tex-black-leather-casual.jpg"], description: "Clarks Gore-Tex black leather casual shoe. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9405, name: "Brown Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-pebbled-leather-chukka-boot.jpg"], description: "Brown pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9406, name: "Black Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-chukka-boot.jpg"], description: "Black pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9407, name: "CAT Black Suede Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-black-suede-mid-top-boot.jpg"], description: "CAT black suede mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9408, name: "CAT Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-brown-nubuck-mid-top-boot.jpg"], description: "CAT brown nubuck mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
-  { id: 9301, name: "Timberland Brown Leather Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-leather-casual-derby.jpg"], description: "Timberland brown leather casual derby with a woven cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9302, name: "Black Moc-Toe Casual — Cream Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-moc-toe-casual-cream-sole.jpg"], description: "Black moc-toe casual shoe with contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9303, name: "Navy Pebbled Leather Casual Sneaker", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-pebbled-leather-casual-sneaker.jpg"], description: "Navy pebbled leather casual sneaker with white contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9304, name: "Timberland Black Leather Moc-Toe Casual", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-black-leather-moc-toe-casual.jpg"], description: "Timberland black leather moc-toe casual with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9305, name: "Black Leather Moc-Toe Casual — Grey Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-leather-moc-toe-casual.jpg"], description: "Black leather moc-toe casual with a grey sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9306, name: "Timberland Brown Leather Casual — Cream & Black Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-leather-casual.jpg"], description: "Timberland brown leather casual with a cream and black sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9307, name: "Timberland Tan Nubuck Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-tan-nubuck-casual-derby.jpg"], description: "Timberland tan nubuck casual derby with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9308, name: "Timberland Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-leather-penny-loafer.jpg"], description: "Timberland brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9309, name: "Dark Brown Moc-Toe Casual — Cream Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/dark-brown-moc-toe-casual.jpg"], description: "Dark brown moc-toe casual with contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9310, name: "CAT Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-brown-leather-penny-loafer.jpg"], description: "CAT brown leather penny loafer. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9311, name: "Clarks Black Leather Moc-Toe Casual", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/clarks-black-leather-moc-toe-casual.jpg"], description: "Clarks black leather moc-toe casual with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9312, name: "Timberland Black Leather Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-black-leather-casual-derby.jpg"], description: "Timberland black leather casual derby with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9313, name: "Black & Tan Heel Leather Sneaker", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-tan-heel-leather-sneaker.jpg"], description: "Black leather sneaker with a tan heel tab and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9314, name: "Timberland Brown Leather Boat Shoe", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/timberland-brown-leather-boat-shoe.jpg"], description: "Timberland brown leather boat shoe with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9315, name: "Navy Pebbled Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-pebbled-bit-loafer.jpg"], description: "Navy pebbled leather bit loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9316, name: "CAT Black Suede Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-black-suede-bit-loafer.jpg"], description: "CAT black suede bit loafer. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9317, name: "Dior Dark Brown Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/dior-dark-brown-bit-loafer.jpg"], description: "Dior dark brown leather bit loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9318, name: "Navy Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-leather-penny-loafer.jpg"], description: "Navy leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9319, name: "Dark Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/dark-brown-leather-penny-loafer.jpg"], description: "Dark brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 9320, name: "Brown Leather Penny Loafer — Light Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-leather-penny-loafer.jpg"], description: "Brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
-  { id: 10401, name: "Black Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-leather-penny-loafer.jpg"], description: "Black Leather Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10402, name: "Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-leather-penny-loafer.jpg"], description: "Brown Leather Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10403, name: "Black Pebbled Leather Loafer — Logo Vamp", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-logo-loafer.jpg"], description: "Black Pebbled Leather Loafer — Logo Vamp, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10404, name: "Black Pebbled Leather Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-plain-loafer.jpg"], description: "Black Pebbled Leather Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10405, name: "Navy Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-suede-loafer.jpg"], description: "Navy Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10406, name: "Navy Suede Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-suede-penny-loafer.jpg"], description: "Navy Suede Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10407, name: "Black Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-suede-loafer.jpg"], description: "Black Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10408, name: "Navy Leather Loafer — White Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/navy-leather-loafer-white-sole.jpg"], description: "Navy Leather Loafer — White Sole, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10409, name: "Brown Leather Loafer — White Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-leather-loafer-white-sole.jpg"], description: "Brown Leather Loafer — White Sole, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10410, name: "Dark Brown Leather Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/dark-brown-leather-loafer.jpg"], description: "Dark Brown Leather Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10411, name: "Brown Pebbled Leather Loafer — Logo Vamp", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/brown-pebbled-leather-logo-loafer.jpg"], description: "Brown Pebbled Leather Loafer — Logo Vamp, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10412, name: "Black Pebbled Leather Loafer — Buckle Strap", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-buckle-loafer.jpg"], description: "Black Pebbled Leather Loafer — Buckle Strap, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10413, name: "Black Pebbled Leather Loafer — Metal Emblem", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-pebbled-leather-emblem-loafer.jpg"], description: "Black Pebbled Leather Loafer — Metal Emblem, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10414, name: "Black Leather Slip-On Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/black-leather-slip-on-loafer.jpg"], description: "Black Leather Slip-On Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10415, name: "Dark Brown Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/dark-brown-suede-loafer.jpg"], description: "Dark Brown Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10416, name: "CAT Brown & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-brown-black-leather-sneaker.jpg"], description: "CAT Brown & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10417, name: "CAT Brown Leather Casual Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-brown-leather-casual-sneaker.jpg"], description: "CAT Brown Leather Casual Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10418, name: "CAT Charcoal Grey Leather Casual Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-charcoal-grey-leather-casual-sneaker.jpg"], description: "CAT Charcoal Grey Leather Casual Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10419, name: "CAT Grey & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-grey-black-leather-sneaker.jpg"], description: "CAT Grey & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10420, name: "CAT Olive & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-olive-black-leather-sneaker.jpg"], description: "CAT Olive & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
-  { id: 10421, name: "CAT Taupe Brown Casual Shoe", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: [BASE + "images/shoes/cat-taupe-brown-casual-shoe.jpg"], description: "CAT Taupe Brown Casual Shoe from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 9104, name: "Adidas Terrex Gore-Tex — Triple Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9104-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9104-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9104-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9104-angle4.jpg"], description: "Adidas Terrex Gore-Tex in triple black, with a white outsole. Sizes 40–45. Kampala delivery available." },
+  { id: 9101, name: "Adidas Terrex Continental — Black & White", category: "shoes", price: 150000, images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9101-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9101-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9101-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9101-angle4.jpg"], description: "Adidas Terrex Continental trail runner in black and white, with white 3-stripes and a Continental outsole. Kampala delivery available." },
+  { id: 9102, name: "Adidas Terrex Gore-Tex — Charcoal & Sand", category: "shoes", price: 150000, images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9102-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9102-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9102-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9102-angle4.jpg"], description: "Adidas Terrex Gore-Tex in charcoal and sand, with a charcoal mesh upper, sand midsole and gum Continental outsole. Kampala delivery available." },
+  { id: 9103, name: "Adidas Terrex Gore-Tex — Dark Grey & Silver", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9103-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9103-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9103-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9103-angle4.jpg"], description: "Adidas Terrex Gore-Tex in dark grey and silver. Sizes 40–45. Kampala delivery available." },
+  { id: 9105, name: "Adidas Terrex Gore-Tex — Light Grey & Black", category: "shoes", price: 150000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9105-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9105-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9105-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9105-angle4.jpg"], description: "Adidas Terrex Gore-Tex in light grey and black, with black 3-stripes and a black toe cap. Sizes 40–45. Kampala delivery available." },
+  { id: 9106, name: "Nike Metcon — Wolf Grey & White", category: "shoes", price: 150000, images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9106-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9106-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9106-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9106-angle4.jpg"], description: "Nike Metcon training shoe in wolf grey and white, with a white midsole. Kampala delivery available." },
+  { id: 9401, name: "Ecco Black Leather High-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9401-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9401-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9401-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9401-angle4.jpg"], description: "Ecco black leather high-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9402, name: "Timberland Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9402-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9402-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9402-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9402-angle4.jpg"], description: "Timberland brown nubuck mid-top boot. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9403, name: "Hermes Cream Pebbled Leather Loafer", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9403-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9403-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9403-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9403-angle4.jpg"], description: "Hermes cream pebbled leather loafer with a silver H buckle. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9404, name: "Clarks Gore-Tex Black Leather Casual", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9404-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9404-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9404-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9404-angle4.jpg"], description: "Clarks Gore-Tex black leather casual shoe. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9405, name: "Brown Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9405-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9405-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9405-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9405-angle4.jpg"], description: "Brown pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9406, name: "Black Pebbled Leather Chukka Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9406-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9406-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9406-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9406-angle4.jpg"], description: "Black pebbled leather chukka boot with a black sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9407, name: "CAT Black Suede Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9407-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9407-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9407-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9407-angle4.jpg"], description: "CAT black suede mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9408, name: "CAT Brown Nubuck Mid-Top Boot", category: "shoes", price: 250000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9408-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9408-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9408-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9408-angle4.jpg"], description: "CAT brown nubuck mid-top boot with a cream sole. Sizes 40–45. UGX 250,000. Kampala delivery available." },
+  { id: 9301, name: "Timberland Brown Leather Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9301-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9301-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9301-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9301-angle4.jpg"], description: "Timberland brown leather casual derby with a woven cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9302, name: "Black Moc-Toe Casual — Cream Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9302-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9302-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9302-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9302-angle4.jpg"], description: "Black moc-toe casual shoe with contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9303, name: "Navy Pebbled Leather Casual Sneaker", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9303-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9303-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9303-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9303-angle4.jpg"], description: "Navy pebbled leather casual sneaker with white contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9304, name: "Timberland Black Leather Moc-Toe Casual", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9304-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9304-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9304-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9304-angle4.jpg"], description: "Timberland black leather moc-toe casual with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9305, name: "Black Leather Moc-Toe Casual — Grey Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9305-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9305-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9305-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9305-angle4.jpg"], description: "Black leather moc-toe casual with a grey sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9306, name: "Timberland Brown Leather Casual — Cream & Black Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9306-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9306-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9306-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9306-angle4.jpg"], description: "Timberland brown leather casual with a cream and black sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9307, name: "Timberland Tan Nubuck Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9307-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9307-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9307-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9307-angle4.jpg"], description: "Timberland tan nubuck casual derby with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9308, name: "Timberland Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9308-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9308-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9308-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9308-angle4.jpg"], description: "Timberland brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9309, name: "Dark Brown Moc-Toe Casual — Cream Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9309-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9309-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9309-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9309-angle4.jpg"], description: "Dark brown moc-toe casual with contrast stitching and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9310, name: "CAT Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9310-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9310-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9310-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9310-angle4.jpg"], description: "CAT brown leather penny loafer. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9311, name: "Clarks Black Leather Moc-Toe Casual", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9311-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9311-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9311-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9311-angle4.jpg"], description: "Clarks black leather moc-toe casual with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9312, name: "Timberland Black Leather Casual Derby", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9312-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9312-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9312-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9312-angle4.jpg"], description: "Timberland black leather casual derby with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9313, name: "Black & Tan Heel Leather Sneaker", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9313-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9313-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9313-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9313-angle4.jpg"], description: "Black leather sneaker with a tan heel tab and a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9314, name: "Timberland Brown Leather Boat Shoe", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9314-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9314-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9314-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9314-angle4.jpg"], description: "Timberland brown leather boat shoe with a cream sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9315, name: "Navy Pebbled Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9315-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9315-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9315-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9315-angle4.jpg"], description: "Navy pebbled leather bit loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9316, name: "CAT Black Suede Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9316-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9316-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9316-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9316-angle4.jpg"], description: "CAT black suede bit loafer. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9317, name: "Dior Dark Brown Bit Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9317-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9317-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9317-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9317-angle4.jpg"], description: "Dior dark brown leather bit loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9318, name: "Navy Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9318-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9318-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9318-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9318-angle4.jpg"], description: "Navy leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9319, name: "Dark Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9319-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9319-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9319-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9319-angle4.jpg"], description: "Dark brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 9320, name: "Brown Leather Penny Loafer — Light Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9320-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9320-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9320-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-9320-angle4.jpg"], description: "Brown leather penny loafer with a light sole. Sizes 40–45. UGX 170,000. Kampala delivery available." },
+  { id: 10401, name: "Black Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10401-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10401-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10401-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10401-angle4.jpg"], description: "Black Leather Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10402, name: "Brown Leather Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10402-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10402-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10402-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10402-angle4.jpg"], description: "Brown Leather Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10403, name: "Black Pebbled Leather Loafer — Logo Vamp", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10403-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10403-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10403-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10403-angle4.jpg"], description: "Black Pebbled Leather Loafer — Logo Vamp, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10404, name: "Black Pebbled Leather Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10404-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10404-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10404-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10404-angle4.jpg"], description: "Black Pebbled Leather Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10405, name: "Navy Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10405-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10405-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10405-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10405-angle4.jpg"], description: "Navy Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10406, name: "Navy Suede Penny Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10406-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10406-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10406-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10406-angle4.jpg"], description: "Navy Suede Penny Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10407, name: "Black Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10407-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10407-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10407-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10407-angle4.jpg"], description: "Black Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10408, name: "Navy Leather Loafer — White Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10408-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10408-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10408-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10408-angle4.jpg"], description: "Navy Leather Loafer — White Sole, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10409, name: "Brown Leather Loafer — White Sole", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10409-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10409-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10409-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10409-angle4.jpg"], description: "Brown Leather Loafer — White Sole, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10410, name: "Dark Brown Leather Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10410-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10410-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10410-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10410-angle4.jpg"], description: "Dark Brown Leather Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10411, name: "Brown Pebbled Leather Loafer — Logo Vamp", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10411-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10411-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10411-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10411-angle4.jpg"], description: "Brown Pebbled Leather Loafer — Logo Vamp, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10412, name: "Black Pebbled Leather Loafer — Buckle Strap", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10412-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10412-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10412-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10412-angle4.jpg"], description: "Black Pebbled Leather Loafer — Buckle Strap, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10413, name: "Black Pebbled Leather Loafer — Metal Emblem", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10413-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10413-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10413-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10413-angle4.jpg"], description: "Black Pebbled Leather Loafer — Metal Emblem, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10414, name: "Black Leather Slip-On Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10414-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10414-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10414-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10414-angle4.jpg"], description: "Black Leather Slip-On Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10415, name: "Dark Brown Suede Loafer", category: "shoes", price: 170000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10415-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10415-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10415-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10415-angle4.jpg"], description: "Dark Brown Suede Loafer, a smart leather or suede loafer for office and weekend wear. Sizes 40–45. UGX 170,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10416, name: "CAT Brown & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10416-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10416-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10416-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10416-angle4.jpg"], description: "CAT Brown & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10417, name: "CAT Brown Leather Casual Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10417-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10417-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10417-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10417-angle4.jpg"], description: "CAT Brown Leather Casual Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10418, name: "CAT Charcoal Grey Leather Casual Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10418-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10418-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10418-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10418-angle4.jpg"], description: "CAT Charcoal Grey Leather Casual Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10419, name: "CAT Grey & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10419-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10419-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10419-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10419-angle4.jpg"], description: "CAT Grey & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10420, name: "CAT Olive & Black Leather Sneaker", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10420-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10420-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10420-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10420-angle4.jpg"], description: "CAT Olive & Black Leather Sneaker from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
+  { id: 10421, name: "CAT Taupe Brown Casual Shoe", category: "shoes", price: 180000, sizes: "Sizes 40–45", images: ["https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10421-angle1.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10421-angle2.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10421-angle3.jpg", "https://ajscentsug.pages.dev/images/shoes-onfoot/shoe-10421-angle4.jpg"], description: "CAT Taupe Brown Casual Shoe from Caterpillar, built for everyday comfort. Sizes 40–45. UGX 180,000. Same-day Kampala delivery & Bombo Road pickup. Order on WhatsApp, pay with MTN MoMo, Airtel Money or Cash on Delivery." },
 ];
 
 
@@ -3372,157 +3379,131 @@ function renderLuxSlider() {
   var dots = document.getElementById("lux-dots");
   if (!wrap || !dots) return;
   var slides = [];
-  LUX_ORDER.forEach(function(cat) {
-    var p = luxPick(cat);
-    if (p) slides.push({ cat: cat, p: p });
+  var seenShoeIds = {};
+
+  // 1. Lead house highlight (Suits) if present
+  var suitsLead = luxPick("suits");
+  if (suitsLead) slides.push({ cat: "suits", p: suitsLead, isShoe: false });
+
+  // 2. Every single shoe on the website (all Ladies' Shoes + Salomon Ultra Glide 4 + all 65 Shoes = 97 shoes)
+  var allShoes = products.filter(function(p) {
+    return p && (p.category === "shoes" || p.category === "ladies-shoes");
   });
-  // 2027 Featured Shoes Hero Slides: Salomon Ultra Glide 4 + Ladies' Shoes 2027 Collection
-  slides.splice(Math.min(1, slides.length), 0,
-    { cat: "shoes", salomon: { img: "https://ajscentsug.pages.dev/images/shoes-2027/salomon-ultra-glide-4-angle1.jpg", alt: "Salomon Ultra Glide 4 trail running shoes worn on foot on a sunlit mountain trail" } },
-    { cat: "ladies-shoes", ladiesShoes: { img: "https://ajscentsug.pages.dev/images/shoes-2027/burgundy-buckle-slingback-angle2.jpg", alt: "Burgundy pointed-toe gold-buckle slingback heels from the 2027 Ladies' Shoes collection" } }
-  );
-  // On-feet sneaker editorial photo, shown right after the 2027 shoe highlights.
-  slides.splice(Math.min(3, slides.length), 0, { cat: "shoes", editorial: true });
-  // Adidas Terrex Lightstrike Pro photos, right after the sneaker editorial slide.
-  var terrexAt = slides.findIndex(function(x) { return x.editorial; }) + 1;
-  TERREX_SLIDES.forEach(function(t, k) { slides.splice(terrexAt + k, 0, { cat: "shoes", terrex: t }); });
-  // Timberland Knit Trail Sneakers photos, right after the Adidas Terrex Lightstrike Pro slides.
-  var timberlandAt = terrexAt + TERREX_SLIDES.length;
-  TIMBERLAND_SLIDES.forEach(function(t, k) { slides.splice(timberlandAt + k, 0, { cat: "shoes", timberland: t }); });
-  // Nike ZoomX Running Sneakers photos, right after the sneaker editorial slide.
-  NIKE_ZOOMX_SLIDES.forEach(function(t, k) { slides.splice(terrexAt + k, 0, { cat: "shoes", nikeZoomX: t }); });
-  var key = slides.map(function(s) { return s.salomon ? "salomon:" + s.salomon.img : s.ladiesShoes ? "ladiesShoes:" + s.ladiesShoes.img : s.editorial ? "editorial" : s.terrex ? "terrex:" + s.terrex.img : s.nikeZoomX ? "nikeZoomX:" + s.nikeZoomX.img : s.timberland ? "timberland:" + s.timberland.img : s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
+
+  function pushShoeSlide(p) {
+    if (!p || seenShoeIds[p.id]) return;
+    seenShoeIds[p.id] = true;
+    slides.push({ cat: p.category, p: p, isShoe: true });
+  }
+
+  // Feature Salomon Ultra Glide 4 first, then Burgundy Buckle Slingback & all Ladies' Shoes, then all other Shoes
+  var salomon = allShoes.find(function(p) { return p.id === 11232; });
+  if (salomon) pushShoeSlide(salomon);
+
+  var burgundy = allShoes.find(function(p) {
+    return p.category === "ladies-shoes" && (String(p.slug || "").indexOf("burgundy-buckle-slingback") !== -1 || String(p.name || "").toLowerCase().indexOf("burgundy") !== -1);
+  });
+  if (burgundy) pushShoeSlide(burgundy);
+
+  allShoes.filter(function(p) { return p.category === "ladies-shoes"; }).forEach(pushShoeSlide);
+
+  // Featured on-foot sneakers (Nike ZoomX, Timberland Knit Trail, Adidas Terrex) followed by all remaining Shoes
+  [10432, 10423, 10422].forEach(function(fid) {
+    var fp = allShoes.find(function(p) { return p.id === fid; });
+    if (fp) pushShoeSlide(fp);
+  });
+  allShoes.filter(function(p) { return p.category === "shoes"; }).forEach(pushShoeSlide);
+
+  // 3. Remaining non-shoe category highlights
+  LUX_ORDER.forEach(function(cat) {
+    if (cat === "suits" || cat === "shoes" || cat === "ladies-shoes") return;
+    var p = luxPick(cat);
+    if (p) slides.push({ cat: cat, p: p, isShoe: false });
+  });
+
+  var key = slides.map(function(s) { return s.cat + ":" + s.p.id + ":" + mainImage(s.p); }).join("|");
   if (key === luxKey) return;
   luxKey = key;
   wrap.innerHTML = "";
   dots.innerHTML = "";
+
   slides.forEach(function(s, i) {
     var p = s.p;
     var slide = document.createElement("div");
     slide.className = "lux-slide" + (i === 0 ? " active" : "");
     slide.setAttribute("data-cat", s.cat);
+    slide.setAttribute("data-id", String(p.id));
+    slide.setAttribute("data-is-shoe", s.isShoe ? "1" : "0");
     slide.setAttribute("role", "group");
     slide.setAttribute("aria-roledescription", "slide");
-    if (s.salomon) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-view" src="' + s.salomon.img + '" alt="' + escapeHtml(s.salomon.alt) + '" loading="eager" decoding="async" data-id="11232"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Trail &amp; Running · New 2027</span>' +
-          '<h1>Salomon Ultra Glide 4</h1>' +
-          '<div class="lux-price">Cream Sand &amp; Blue — UGX 120,000</div>' +
-          '<p class="lux-tag">Engineered mesh, Quicklace fit &amp; deep trail lugs. Same-day Kampala delivery &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="11232">View Item</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else if (s.ladiesShoes) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-ladies-shoes-img" src="' + s.ladiesShoes.img + '" alt="' + escapeHtml(s.ladiesShoes.alt) + '" loading="eager" decoding="async"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Ladies\x27 Shoes · 2027 Collection</span>' +
-          '<h1>Ladies\x27 Shoes 2027</h1>' +
-          '<div class="lux-price">31 New Styles — UGX 120,000</div>' +
-          '<p class="lux-tag">Heels, slingbacks, kitten mules &amp; chunky runners. Same-day Kampala delivery &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-ladies-shoes-view">Shop Ladies\x27 Shoes</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else if (s.nikeZoomX) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-view" src="' + s.nikeZoomX.img + '" alt="' + escapeHtml(s.nikeZoomX.alt) + '" loading="eager" decoding="async" data-id="10432"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Running Sneakers</span>' +
-          '<h1>Nike ZoomX Running Sneakers</h1>' +
-          '<div class="lux-price">White / Black / Orange — UGX 170,000</div>' +
-          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="10432">View Item</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else if (s.timberland) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-view" src="' + s.timberland.img + '" alt="' + escapeHtml(s.timberland.alt) + '" loading="eager" decoding="async" data-id="10423"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Trail Sneakers</span>' +
-          '<h1>Timberland Knit Trail Sneakers</h1>' +
-          '<div class="lux-price">Cream / Tan — UGX 180,000</div>' +
-          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="10423">View Item</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else if (s.terrex) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-view" src="' + s.terrex.img + '" alt="' + escapeHtml(s.terrex.alt) + '" loading="eager" decoding="async" data-id="10422"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Trail Running Shoes</span>' +
-          '<h1>Adidas Terrex Lightstrike Pro</h1>' +
-          '<div class="lux-price">Trail-Ready Grip — UGX 170,000</div>' +
-          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="10422">View Item</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else if (s.editorial) {
-      slide.innerHTML =
-        '<div class="lux-frame"><img class="lux-editorial-img" src="images/hero/sneaker-on-feet-editorial.jpg" alt="Sneakers worn on feet, with three more colourways beside him" loading="eager" decoding="async"></div>' +
-        '<div class="lux-copy">' +
-          '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-          '<span class="lux-eyebrow">Sneakers</span>' +
-          '<h1>Sneakers, Styled On Feet</h1>' +
-          '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
-          '<div class="lux-actions">' +
-            '<button type="button" class="lux-btn lux-btn-ghost lux-editorial-view">View Shoes</button>' +
-            '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
-          '</div>' +
-        '</div>';
-    } else
+    slide.setAttribute("aria-label", "Slide " + (i + 1) + " of " + slides.length + ": " + String(p.name || "").trim());
+
+    var loadAttr = i < 3 ? "eager" : "lazy";
+    var eyebrow = s.cat === "ladies-shoes"
+      ? "Ladies' Shoes · On-Foot 2027"
+      : (s.cat === "shoes" ? "Shoes · On-Foot 2027" : (LUX_EYEBROW[s.cat] || s.cat));
+    var tagline = s.isShoe
+      ? "4 on-foot angles · Same-day delivery in Kampala & Bombo Road pickup."
+      : "Same-day delivery in Kampala & Bombo Road pickup.";
+    var primaryLabel = s.isShoe ? "View Shoe" : "View Item";
+    var secondaryBtn = s.isShoe
+      ? '<button type="button" class="lux-btn lux-btn-gold lux-browse-shoes" data-shoe-cat="' + escapeHtml(s.cat) + '">Browse All Shoes &rarr;</button>'
+      : '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>';
+
     slide.innerHTML =
-      '<div class="lux-frame"><img src="' + mainImage(p) + '" alt="' + escapeHtml(p.name) + '" loading="eager" decoding="async" data-id="' + p.id + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"></div>' +
+      '<div class="lux-frame"><img src="' + mainImage(p) + '" alt="' + escapeHtml(String(p.name || "").trim()) + '" loading="' + loadAttr + '" decoding="async" data-id="' + p.id + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"></div>' +
       '<div class="lux-copy">' +
         '<div class="lux-brand">AJ Scents &amp; More — Kampala</div>' +
-        '<span class="lux-eyebrow">' + escapeHtml(LUX_EYEBROW[s.cat] || s.cat) + '</span>' +
+        '<span class="lux-eyebrow">' + escapeHtml(eyebrow) + '</span>' +
         '<h1>' + escapeHtml(String(p.name || "").trim()) + '</h1>' +
         '<div class="lux-price">' + luxPriceText(p) + '</div>' +
-        '<p class="lux-tag">Same-day delivery in Kampala &amp; Bombo Road pickup.</p>' +
+        '<p class="lux-tag">' + escapeHtml(tagline) + '</p>' +
         '<div class="lux-actions">' +
-          '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="' + p.id + '">View Item</button>' +
-          '<button type="button" class="lux-btn lux-btn-gold lux-all">See Everything &rarr;</button>' +
+          '<button type="button" class="lux-btn lux-btn-ghost lux-view" data-id="' + p.id + '">' + primaryLabel + '</button>' +
+          secondaryBtn +
         '</div>' +
       '</div>';
     wrap.appendChild(slide);
-    var dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "lux-dot" + (i === 0 ? " active" : "");
-    dot.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.salomon ? "Salomon Ultra Glide 4" : s.ladiesShoes ? "Ladies' Shoes 2027" : s.editorial ? "Sneakers" : s.terrex ? "Adidas Terrex Lightstrike Pro" : s.nikeZoomX ? "Nike ZoomX Running Sneakers" : s.timberland ? "Timberland Knit Trail Sneakers" : (LUX_EYEBROW[s.cat] || s.cat)));
-    dot.addEventListener("click", function() { luxGo(i); luxStart(); });
-    dots.appendChild(dot);
   });
+
+  // Compact slide counter pill + prev/next + quick action buttons (mobile-friendly for 100+ slides)
+  dots.innerHTML =
+    '<div class="lux-nav-bar">' +
+      '<button type="button" class="lux-mini-arrow" id="lux-pill-prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>' +
+      '<span class="lux-counter-pill" id="lux-counter" aria-live="polite">1 / ' + slides.length + '</span>' +
+      '<button type="button" class="lux-mini-arrow" id="lux-pill-next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>' +
+    '</div>' +
+    '<button type="button" class="lux-quick-btn lux-quick-view" id="lux-quick-view">View Item</button>' +
+    '<button type="button" class="lux-quick-btn lux-quick-shoes" id="lux-quick-shoes">Browse All Shoes</button>';
+
+  var pillPrev = document.getElementById("lux-pill-prev");
+  var pillNext = document.getElementById("lux-pill-next");
+  var quickView = document.getElementById("lux-quick-view");
+  var quickShoes = document.getElementById("lux-quick-shoes");
+  if (pillPrev) pillPrev.addEventListener("click", function() { luxGo(luxIndex - 1); luxStart(); });
+  if (pillNext) pillNext.addEventListener("click", function() { luxGo(luxIndex + 1); luxStart(); });
+  if (quickView) quickView.addEventListener("click", function() {
+    var pid = this.getAttribute("data-id");
+    if (pid) openProduct(parseInt(pid, 10));
+  });
+  if (quickShoes) quickShoes.addEventListener("click", function() { openCatalog("shoes"); });
+
   wrap.querySelectorAll(".lux-view, .lux-frame img[data-id]").forEach(function(el) {
     el.addEventListener("click", function() {
       var pid = this.getAttribute("data-id");
       if (pid) openProduct(parseInt(pid, 10));
     });
   });
-  wrap.querySelectorAll(".lux-ladies-shoes-view, .lux-ladies-shoes-img").forEach(function(el) {
-    el.addEventListener("click", function() { openCatalog("ladies-shoes"); });
+  wrap.querySelectorAll(".lux-browse-shoes").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var cat = this.getAttribute("data-shoe-cat") || "shoes";
+      openCatalog(cat);
+    });
   });
   wrap.querySelectorAll(".lux-all").forEach(function(btn) {
     btn.addEventListener("click", function() { openCatalog("all"); });
   });
-  wrap.querySelectorAll(".lux-editorial-view, .lux-editorial-img").forEach(function(el) {
-    el.addEventListener("click", function() { openCatalog("shoes"); });
-  });
+
   if (luxIndex >= slides.length) luxIndex = 0;
   luxGo(luxIndex);
   luxStart();
@@ -3530,11 +3511,24 @@ function renderLuxSlider() {
 
 function luxGo(i) {
   var slides = document.querySelectorAll("#lux-slides .lux-slide");
-  var dots = document.querySelectorAll("#lux-dots .lux-dot");
   if (!slides.length) return;
   luxIndex = (i + slides.length) % slides.length;
   slides.forEach(function(el, k) { el.classList.toggle("active", k === luxIndex); });
-  dots.forEach(function(el, k) { el.classList.toggle("active", k === luxIndex); });
+  var counter = document.getElementById("lux-counter");
+  if (counter) counter.textContent = (luxIndex + 1) + " / " + slides.length;
+  var active = slides[luxIndex];
+  var quickView = document.getElementById("lux-quick-view");
+  if (active && quickView) {
+    quickView.setAttribute("data-id", active.getAttribute("data-id") || "");
+    quickView.textContent = active.getAttribute("data-is-shoe") === "1" ? "View Shoe" : "View Item";
+  }
+  // Eagerly warm the active and next slide images
+  var nextSlide = slides[(luxIndex + 1) % slides.length];
+  [active, nextSlide].forEach(function(sEl) {
+    if (!sEl) return;
+    var img = sEl.querySelector("img");
+    if (img && img.loading === "lazy") img.loading = "eager";
+  });
 }
 
 function luxStop() {
@@ -3598,6 +3592,13 @@ function initLuxSlider() {
     luxPaused = false; luxStart();
   }, { passive: true });
   document.addEventListener("visibilitychange", function() { if (document.hidden) luxStop(); else luxStart(); });
+  document.addEventListener("keydown", function(e) {
+    if (document.body.classList.contains("catalog-mode")) return;
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "ArrowRight") { luxGo(luxIndex + 1); luxStart(); }
+    else if (e.key === "ArrowLeft") { luxGo(luxIndex - 1); luxStart(); }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function() {
