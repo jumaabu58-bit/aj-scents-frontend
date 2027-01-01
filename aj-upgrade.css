@@ -261,3 +261,27 @@
 .ladies-spot-meta em { display: block; margin-top: 4px; font: 700 .76rem/1.2 Inter, sans-serif; color: #c2410c; font-style: normal; }
 .ladies-style-chip.active { background: #e11d74; color: #fff; border-color: #e11d74; }
 @media (min-width: 800px) { .ladies-spot-card { flex-basis: 176px; } }
+
+/* ---------- Product sharing ---------- */
+.aju-share{appearance:none;box-sizing:border-box;position:absolute;top:16px;left:16px;z-index:4;width:38px;height:38px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(201,164,92,.55);background:rgba(255,255,255,.92);color:#6b5a3a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .15s,background .15s,color .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.aju-share svg,.aju-share-detail svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aju-share:hover,.aju-share-detail:hover{background:#14110d;color:#e2c27a;border-color:#e2c27a}
+.aju-share:focus-visible,.aju-share-detail:focus-visible{outline:3px solid #c9a45c;outline-offset:2px}
+.aju-share-spot{top:8px;left:auto;right:8px;width:34px;height:34px}
+.aju-share-hero{top:12px;left:auto;right:12px;width:42px;height:42px}
+.aju-share-detail{appearance:none;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 16px;border:1px solid #c9a45c;border-radius:999px;background:#fff;color:#594725;font:600 .84rem Inter,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
+.aju-share-wrap{position:relative;display:flex;flex:0 0 168px;min-width:0;scroll-snap-align:start}
+.aju-share-wrap>.aju-ny-card,.aju-share-wrap>.ladies-spot-card{flex:1 1 auto;width:100%;min-width:0}
+.aju-share-wrap-ladies{flex-basis:148px}
+.aju-item-actions .aju-share-inline,.qty-row .aju-share-inline{position:static;display:inline-flex;width:auto;height:auto;min-height:32px;gap:5px;padding:6px 10px;border-radius:8px;box-shadow:none;font:600 .76rem Inter,sans-serif}
+.aju-share-inline svg{width:14px;height:14px}
+@media (hover:hover){.aju-share-card:hover,.aju-share-spot:hover,.aju-share-hero:hover{transform:scale(1.08)}}
+@media (max-width:600px){
+ .aju-share-card{top:12px;left:12px;width:34px;height:34px}
+ .aju-share-card svg,.aju-share-spot svg{width:17px;height:17px}
+ .aju-share-wrap-ny{flex-basis:142px}
+ .aju-share-spot{width:32px;height:32px}
+ .aju-share-hero{top:8px;right:8px;width:38px;height:38px}
+}
+@media (min-width:800px){.aju-share-wrap-ladies{flex-basis:176px}}
+@media (prefers-reduced-motion:reduce){.aju-share{transition:none;transform:none!important}}

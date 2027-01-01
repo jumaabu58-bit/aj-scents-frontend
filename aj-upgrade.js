@@ -39,7 +39,189 @@
   function sizeList(p) { try { return SIZE_OPTIONS[p.category] || ["S", "M", "L", "XL"]; } catch (e) { return ["S", "M", "L", "XL"]; } }
   function isReserve(p) { return p && (p.category === "electronics" || p.category === "energy"); }
   function waUrl(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
-  function productLink(p) { return location.origin + location.pathname + "#product-" + p.id; }
+  /* ================= Product sharing ================= */
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>';
+  var shareFiles = new Map(), shareBusy = false;
+  var SHARE_ORIGIN = "https://ajscentsug.pages.dev/";
+
+  function productLink(p) {
+    var suffix = "p/" + encodeURIComponent(p.id) + ".html";
+    if (location.hostname === "ajscentsug.pages.dev") return location.origin + location.pathname.replace(/[^/]*$/, "") + suffix;
+    return SHARE_ORIGIN + suffix;
+  }
+  function shareMarkup(p, variant) {
+    var label = esc("Share " + p.name);
+    var detailed = variant === "detail" || variant === "inline";
+    return '<button type="button" class="aju-share aju-share-' + variant + '" data-share-id="' + esc(p.id) + '" title="' + label + '" aria-label="' + label + '">' + SHARE_SVG + (detailed ? "<span>Share</span>" : "") + "</button>";
+  }
+  function addCardShare(card, p, variant) {
+    if (!card || !p || card.querySelector(".aju-share")) return;
+    card.insertAdjacentHTML("beforeend", shareMarkup(p, variant || "card"));
+  }
+  function addSpotlight(rail, card, p, kind) {
+    var wrap = document.createElement("div");
+    wrap.className = "aju-share-wrap aju-share-wrap-" + kind;
+    wrap.appendChild(card);
+    card = wrap;
+    addCardShare(card, p, "spot");
+    rail.appendChild(wrap);
+  }
+  function canShareFiles() {
+    return typeof navigator.share === "function" && typeof navigator.canShare === "function" && typeof File !== "undefined" && typeof fetch === "function";
+  }
+  function shareImageSources(p) {
+    var src = String(imgOf(p) || "");
+    var github = "https://jumaabu58-bit.github.io/aj-scents-frontend/";
+    var rel = null, out = [];
+    if (src.indexOf(github) === 0) rel = src.slice(github.length);
+    else if (src.indexOf(SHARE_ORIGIN) === 0) rel = src.slice(SHARE_ORIGIN.length);
+    else if (src && !/^(https?:|data:|blob:|\/\/)/i.test(src)) rel = src.replace(/^\.?\//, "");
+    if (rel !== null) {
+      if (location.hostname === "ajscentsug.pages.dev" || location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+        out.push(new URL(rel, location.origin + location.pathname.replace(/[^/]*$/, "")).href);
+      }
+      out.push(SHARE_ORIGIN + rel);
+    }
+    if (src) out.push(src);
+    return out.filter(function (u, i) { return out.indexOf(u) === i; });
+  }
+  function getShareFile(p) {
+    var key = String(p.id) + "|" + String(imgOf(p));
+    if (shareFiles.has(key)) return shareFiles.get(key);
+    var entry = { file: null, promise: null };
+    var sources = shareImageSources(p);
+    var slug = String(p.name || "product").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "product";
+    entry.promise = (async function () {
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 4000);
+      var work = (async function () {
+        for (var i = 0; i < sources.length; i++) {
+          try {
+            var res = await fetch(sources[i], controller ? { mode: "cors", signal: controller.signal } : { mode: "cors" });
+            if (!res.ok) continue;
+            var blob = await res.blob();
+            if (!blob.size || (blob.type && blob.type.indexOf("image/") !== 0)) continue;
+            var type = blob.type || "image/jpeg";
+            var ext = type === "image/png" ? ".png" : type === "image/webp" ? ".webp" : ".jpg";
+            entry.file = new File([blob], slug + ext, { type: type });
+            return entry.file;
+          } catch (e) {
+            if (controller && controller.signal.aborted) break;
+          }
+        }
+        return null;
+      })();
+      var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 4200); });
+      try {
+        var file = await Promise.race([work, timeout]);
+        if (!file) shareFiles.delete(key);
+        return file;
+      } finally { clearTimeout(timer); }
+    })();
+    shareFiles.set(key, entry);
+    while (shareFiles.size > 6) shareFiles.delete(shareFiles.keys().next().value);
+    return entry;
+  }
+  function copyShareText(text) {
+    function legacyCopy() {
+      var active = document.activeElement;
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;";
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus({ preventScroll: true });
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      ta.remove();
+      if (active && active.focus) { try { active.focus({ preventScroll: true }); } catch (e) {} }
+      if (ok) toast("Product link copied!");
+      else if (window.prompt) window.prompt("Copy this product link:", text);
+      return ok;
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        return navigator.clipboard.writeText(text).then(function () { toast("Product link copied!"); }, legacyCopy);
+      } catch (e) { return Promise.resolve(legacyCopy()); }
+    }
+    return Promise.resolve(legacyCopy());
+  }
+  function isAbort(e) { return e && e.name === "AbortError"; }
+
+  async function shareProduct(p, copyOnly) {
+    if (!p || shareBusy) return;
+    shareBusy = true;
+    var url = productLink(p);
+    var caption = p.name + " — " + priceText(p) + "\nView & order on AJ Scents & More:\n" + url;
+    var payload = { title: p.name + " — AJ Scents & More", text: caption, url: url };
+    try {
+      if (copyOnly || typeof navigator.share !== "function") {
+        await copyShareText(copyOnly ? url : caption);
+        return;
+      }
+      if (canShareFiles()) {
+        var entry = getShareFile(p);
+        var file = entry.file || await entry.promise;
+        if (file) {
+          var supported = false;
+          try { supported = navigator.canShare({ files: [file] }); } catch (e) {}
+          if (supported) {
+            try {
+              await navigator.share({ files: [file], title: payload.title, text: caption });
+              return;
+            } catch (e) {
+              if (isAbort(e)) return;
+            }
+          }
+        }
+      }
+      try {
+        await navigator.share(payload);
+      } catch (e) {
+        if (!isAbort(e)) await copyShareText(caption);
+      }
+    } finally {
+      shareBusy = false;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var target = e.target;
+    var b = target && target.closest ? target.closest(".aju-share, #aju-qv-share, #pd-share") : null;
+    if (!b) {
+      var copy = target && target.closest ? target.closest("#pd-copy-link") : null;
+      if (copy && typeof currentProduct !== "undefined" && currentProduct) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        shareProduct(currentProduct, true);
+      }
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    var p = b.id === "aju-qv-share" ? qvProduct :
+      b.id === "pd-share" ? (typeof currentProduct !== "undefined" ? currentProduct : null) :
+      findP(b.getAttribute("data-share-id"));
+    if (p) shareProduct(p);
+  }, true);
+
+  function prefetchShare(e) {
+    if (!canShareFiles()) return;
+    var t = e.target;
+    var b = t && t.closest ? t.closest(".aju-share, #aju-qv-share, #pd-share") : null;
+    if (!b) return;
+    var p = b.id === "aju-qv-share" ? qvProduct :
+      b.id === "pd-share" ? (typeof currentProduct !== "undefined" ? currentProduct : null) :
+      findP(b.getAttribute("data-share-id"));
+    if (p) getShareFile(p);
+  }
+  document.addEventListener("pointerover", prefetchShare, { passive: true });
+  document.addEventListener("pointerdown", prefetchShare, { passive: true });
+  document.addEventListener("focusin", prefetchShare);
+
   function ugx(n) { return "UGX " + Number(n || 0).toLocaleString(); }
 
   /* ================= Saved / wishlist ================= */
@@ -66,6 +248,10 @@
         img.addEventListener("load", function () { img.classList.remove("aju-loading"); }, { once: true });
         img.addEventListener("error", function () { img.classList.remove("aju-loading"); }, { once: true });
       }
+      var shareControl = card.querySelector(".view-btn, .add-to-cart");
+      var shareId = shareControl ? shareControl.getAttribute("data-id") : (card.getAttribute("data-electronics-id") || card.getAttribute("data-energy-id"));
+      var shareItem = shareId ? findP(shareId) : null;
+      if (shareItem) addCardShare(card, shareItem, "card");
       if (card.querySelector(".aju-heart")) { paintHeart(card.querySelector(".aju-heart")); return; }
       var vb = card.querySelector(".view-btn, .add-to-cart");
       var id = vb ? vb.getAttribute("data-id") : (card.getAttribute("data-electronics-id") || card.getAttribute("data-energy-id"));
@@ -81,6 +267,10 @@
       });
       card.appendChild(b);
       paintHeart(b);
+    });
+    (root || document).querySelectorAll(".lux-slide").forEach(function (slide) {
+      var p = findP(slide.getAttribute("data-id"));
+      if (p && !slide.querySelector(".aju-share")) addCardShare(slide.querySelector(".lux-frame"), p, "hero");
     });
   }
   function paintHeart(b) {
@@ -176,6 +366,7 @@
           (isReserve(p) ? '' : '<button type="button" data-act="add">Add to bag</button>') +
           '<button type="button" class="wa" data-act="wa">WhatsApp</button>' +
           '<button type="button" data-act="rm">Remove</button>' +
+           shareMarkup(p, "inline") +
         '</div></div>';
       row.querySelector("img").onerror = function () { this.onerror = null; if (FALLBACK) this.src = FALLBACK; };
       row.querySelector("img").addEventListener("click", function () { closeSaved(); openQuickView(p.id); });
@@ -226,6 +417,7 @@
           '<h2 id="aju-qv-name"></h2>' +
           '<div class="aju-qv-price" id="aju-qv-price"></div>' +
           '<div class="aju-qv-sku" id="aju-qv-sku"></div>' +
+          '<button type="button" class="aju-share-detail" id="aju-qv-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button>' +
           '<p class="aju-qv-desc" id="aju-qv-desc"></p>' +
           '<div class="aju-qv-sizes" id="aju-qv-sizes" style="display:none"><div class="aju-size-label"><span>Select size *</span><em id="aju-qv-sizehint"></em></div><div class="aju-size-grid" id="aju-qv-sizegrid"></div><div class="aju-size-error">Please select a size.</div></div>' +
           '<div class="aju-qv-actions">' +
@@ -268,10 +460,7 @@
     });
     $("aju-qv-save").addEventListener("click", function () { if (qvProduct) toggleSaved(qvProduct.id); });
     $("aju-qv-copy").addEventListener("click", function () {
-      if (!qvProduct) return;
-      var link = productLink(qvProduct);
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { toast("Product link copied!"); }, function () { toast(link); });
-      else toast(link);
+      if (qvProduct) shareProduct(qvProduct, true);
     });
     $("aju-qv-full").addEventListener("click", function (e) {
       e.preventDefault();
@@ -370,6 +559,10 @@
     $("aju-qv-add").style.display = isReserve(p) ? "none" : "";
     document.querySelector(".aju-qv-actions").style.gridTemplateColumns = isReserve(p) ? "1fr" : "";
     $("aju-qv-wa").innerHTML = '<i class="fab fa-whatsapp"></i> ' + (isReserve(p) ? "Reserve on WhatsApp" : "Order on WhatsApp");
+    $("aju-qv-share").setAttribute("aria-label", "Share " + p.name);
+    $("aju-qv-share").title = "Share " + p.name;
+    if (canShareFiles()) getShareFile(p);
+    if (!opts.fromRoute) pendingShareLink = null;
     paintQvSave($("aju-qv-save"));
     $("aju-qv").classList.add("open");
     document.body.style.overflow = "hidden";
@@ -378,10 +571,36 @@
     setTimeout(function () { var c = document.querySelector(".aju-qv-close"); if (c) c.focus({ preventScroll: true }); }, 30);
     return true;
   }
+  /* ================= Shared product deep links ================= */
+  function sharedQueryId() {
+    try { return new URLSearchParams(location.search).get("product"); } catch (e) { return null; }
+  }
+  var pendingShareLink = sharedQueryId();
+
+  function clearSharedQuery() {
+    pendingShareLink = null;
+    if (sharedQueryId() === null) return;
+    try {
+      var url = new URL(location.href);
+      url.searchParams.delete("product");
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+  function openSharedQuery() {
+    if (!pendingShareLink) return false;
+    if (sharedQueryId() !== pendingShareLink) { pendingShareLink = null; return false; }
+    if (location.hash) return false;
+    var p = findP(pendingShareLink);
+    if (!p) return false;
+    pendingShareLink = null;
+    return openQuickView(p.id, { fromRoute: true });
+  }
+
   function closeQuickView(silent) {
     var q = $("aju-qv"); if (!q) return;
     q.classList.remove("open");
     document.body.style.overflow = "";
+    if (sharedQueryId() !== null) clearSharedQuery();
     if (location.hash.indexOf("#product-") === 0) {
       if (qvPushed) { qvPushed = false; history.back(); }
       else history.replaceState(null, "", location.pathname + location.search + (document.body.classList.contains("catalog-mode") ? "#catalog" : ""));
@@ -560,6 +779,15 @@
     lines.push("", "Please confirm availability and my order.");
     return lines.join("\n");
   }
+  function decorateCartShares() {
+    if (typeof cart === "undefined" || !Array.isArray(cart)) return;
+    document.querySelectorAll("#cart-items .cart-item").forEach(function (row, i) {
+      var item = cart[i];
+      var p = item && findP(item.id);
+      var actions = row.querySelector(".qty-row");
+      if (p && actions && !row.querySelector(".aju-share")) actions.insertAdjacentHTML("beforeend", shareMarkup(p, "inline"));
+    });
+  }
   function upgradeCart() {
     var footer = document.querySelector("#cart-sidebar .cart-footer");
     if (!footer || $("aju-fulfil")) return;
@@ -653,7 +881,7 @@
         '<div class="aju-ny-meta"><div class="aju-ny-cat">' + esc(catLabel(p.category)) + '</div><h3>' + esc(p.name) + '</h3><div class="aju-ny-price">' + esc(priceText(p)) + '</div></div>';
       b.querySelector("img").onerror = function () { this.onerror = null; if (FALLBACK) this.src = FALLBACK; };
       b.addEventListener("click", function () { openQuickView(p.id); });
-      rail.appendChild(b);
+      addSpotlight(rail, b, p, "ny");
     });
   }
 
@@ -721,7 +949,7 @@
         '<span class="ladies-spot-meta"><strong>' + esc(p.name) + '</strong><em>' + esc(priceText(p)) + '</em></span>';
       b.querySelector("img").onerror = function () { this.onerror = null; if (FALLBACK) this.src = FALLBACK; };
       b.addEventListener("click", function () { if (typeof openQuickView === "function") openQuickView(p.id); else openProduct(p.id); });
-      rail.appendChild(b);
+      addSpotlight(rail, b, p, "ladies");
     });
   }
 
@@ -786,6 +1014,18 @@
     var origRoute = handleRoute;
     handleRoute = function () {
       var hash = location.hash || "";
+      var shared = sharedQueryId();
+      if (shared && !hash) {
+        if (qvOpen() && qvProduct && String(qvProduct.id) === String(shared)) return;
+        var sharedProduct = findP(shared);
+        if (sharedProduct) {
+          pendingShareLink = null;
+          openQuickView(sharedProduct.id, { fromRoute: true });
+          return;
+        }
+      } else if (hash && shared && pendingShareLink) {
+        pendingShareLink = null;
+      }
       if (hash.indexOf("#product-") === 0) {
         var id = parseInt(hash.replace("#product-", ""), 10);
         if (id && findP(id)) { openQuickView(id, { fromRoute: true }); return; }
@@ -837,6 +1077,17 @@
       return r;
     };
   }
+  if (typeof renderLuxSlider === "function") {
+    var origLux = renderLuxSlider;
+    renderLuxSlider = function () {
+      var r = origLux.apply(this, arguments);
+      try {
+        var hero = $("lux-slides");
+        if (hero) decorateCards(hero);
+      } catch (e) {}
+      return r;
+    };
+  }
   if (typeof renderFeatured === "function") {
     var origRF = renderFeatured;
     renderFeatured = function () { var r = origRF.apply(this, arguments); try { decorateCards($("featured-products")); } catch (e) {} return r; };
@@ -849,13 +1100,13 @@
     var origRefresh = refreshUI;
     refreshUI = function () {
       var r = origRefresh.apply(this, arguments);
-      try { renderNY(); renderLadiesSpot(); syncSavedUI(); decorateCards(document); if (location.hash.indexOf("#product-") === 0 && !qvOpen()) handleRoute(); } catch (e) {}
+      try { renderNY(); renderLadiesSpot(); syncSavedUI(); decorateCards(document); if (location.hash.indexOf("#product-") === 0 && !qvOpen()) handleRoute(); if (document.readyState !== "loading" && $("aju-qv")) openSharedQuery(); } catch (e) {}
       return r;
     };
   }
   if (typeof renderCartItems === "function") {
     var origRCI = renderCartItems;
-    renderCartItems = function () { var r = origRCI.apply(this, arguments); try { upgradeCart(); paintFulfil(); } catch (e) {} return r; };
+    renderCartItems = function () { var r = origRCI.apply(this, arguments); try { upgradeCart(); paintFulfil(); decorateCartShares(); } catch (e) {} return r; };
   }
   if (typeof showLandingHome === "function") {
     var origSLH = showLandingHome;
@@ -864,13 +1115,18 @@
 
   function init() {
     try {
-      ensureQV(); ensureSavedDrawer(); ensureToolbar(); upgradeCart(); upgradeHeader(); upgradeBottomNav(); ensureNY();
+      ensureQV(); ensureSavedDrawer(); ensureToolbar(); upgradeCart(); decorateCartShares(); upgradeHeader(); upgradeBottomNav(); ensureNY();
       decorateCards(document); renderNY(); renderLadiesSpot(); syncSavedUI();
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && $("aju-saved-drawer") && $("aju-saved-drawer").classList.contains("open")) closeSaved();
       });
+      var detailShare = document.querySelector(".share-row");
+      if (detailShare && !$("pd-share")) {
+        detailShare.insertAdjacentHTML("afterbegin", '<button type="button" class="aju-share-detail" id="pd-share" title="Share this product">' + SHARE_SVG + '<span>Share</span></button>');
+      }
       // Deep link #product-ID opened before products finished loading.
       if (location.hash.indexOf("#product-") === 0 && allProducts().length) handleRoute();
+      openSharedQuery();
     } catch (e) { console.warn("aju init", e); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
