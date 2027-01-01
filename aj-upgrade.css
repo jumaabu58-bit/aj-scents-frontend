@@ -1,0 +1,160 @@
+/* AJ Scents & More — New Year 2027 storefront upgrade layer */
+:root{--aju-gold:#c9a45c;--aju-gold-2:#e2c27a;--aju-ink:#14110d;--aju-ivory:#faf7f2;--aju-line:#e8dfd1;--aju-green:#1faa55}
+
+/* ---------- New Year 2027 featured strip ---------- */
+.aju-ny{margin:18px auto 6px;max-width:1280px;padding:0 5%}
+.aju-ny-inner{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,#2a2418 0%,#0d0c0a 55%,#050505 100%);border:1px solid rgba(212,175,55,.45);color:#f6f1e9;padding:22px 22px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.aju-ny-inner:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(226,194,122,.12) 50%,transparent 60%);pointer-events:none}
+.aju-ny-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px;position:relative}
+.aju-ny-eyebrow{display:inline-block;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--aju-gold-2);margin-bottom:6px}
+.aju-ny h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;color:#f3e3b8;margin:0}
+.aju-ny p{color:#cfc6b8;font-size:.92rem;margin-top:6px;max-width:560px}
+.aju-ny-actions{display:flex;gap:8px;flex-wrap:wrap}
+.aju-ny-btn{appearance:none;border:1px solid rgba(226,194,122,.7);background:transparent;color:#f3e3b8;border-radius:999px;padding:9px 16px;font:600 .82rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.aju-ny-btn.primary{background:linear-gradient(135deg,#e2c27a,#c9a45c);color:#14110d;border-color:transparent}
+.aju-ny-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(226,194,122,.5) transparent}
+.aju-ny-card{flex:0 0 168px;scroll-snap-align:start;background:rgba(255,255,255,.04);border:1px solid rgba(226,194,122,.28);border-radius:14px;overflow:hidden;cursor:pointer;color:#f6f1e9;text-align:left;padding:0;font-family:Inter,sans-serif;position:relative}
+.aju-ny-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#1a1a1a}
+.aju-ny-card .aju-ny-meta{padding:8px 10px 10px}
+.aju-ny-card .aju-ny-cat{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aju-gold-2)}
+.aju-ny-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1rem;line-height:1.2;margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aju-ny-card .aju-ny-price{font-size:.82rem;color:#f3e3b8;font-weight:600}
+.aju-ny-skel{flex:0 0 168px;border-radius:14px;aspect-ratio:3/5;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:ajuShimmer 1.3s infinite}
+@keyframes ajuShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media (max-width:600px){.aju-ny{padding:0 14px}.aju-ny-inner{padding:18px 14px 14px;border-radius:16px}.aju-ny-card,.aju-ny-skel{flex-basis:142px}}
+
+/* ---------- Heart / save buttons on cards ---------- */
+.product-card{position:relative}
+.aju-heart{position:absolute;top:16px;right:16px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,164,92,.55);background:rgba(255,255,255,.92);color:#6b5a3a;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .15s,background .15s,color .15s;padding:0}
+.aju-heart:hover{transform:scale(1.08)}
+.aju-heart svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aju-heart.saved{background:#14110d;color:#e2c27a;border-color:#e2c27a}
+.aju-heart.saved svg{fill:#e2c27a}
+.aju-heart.pulse{animation:ajuPulse .35s ease}
+@keyframes ajuPulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (max-width:600px){.aju-heart{top:12px;right:12px;width:34px;height:34px}.aju-heart svg{width:17px;height:17px}}
+.aju-quick{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:.76rem;color:#8a6d2f;letter-spacing:.04em}
+
+/* image skeleton while loading */
+.product-card img.aju-loading{background:linear-gradient(90deg,#f1ebe1,#faf7f2,#f1ebe1) !important;background-size:200% 100% !important;animation:ajuShimmer 1.3s infinite}
+
+/* ---------- Header saved button ---------- */
+.aju-saved-icon{position:relative;background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer;padding:8px;line-height:1}
+.aju-saved-icon .aju-saved-count,.aju-bn-badge{position:absolute;top:0;right:0;background:var(--gold,#d4af37);color:#000;font-size:.68rem;min-width:17px;height:17px;padding:0 4px;border-radius:999px;display:none;align-items:center;justify-content:center;font-weight:700}
+.aju-saved-icon .aju-saved-count.show,.aju-bn-badge.show{display:flex}
+
+/* ---------- Catalog toolbar: search + chips + ranges ---------- */
+.aju-toolbar{margin:6px 0 14px;display:flex;flex-direction:column;gap:10px}
+.aju-search{position:relative}
+.aju-search input{width:100%;padding:13px 44px 13px 42px;border-radius:14px;border:1px solid var(--aju-line);background:#fff;color:#1d1a16;font:500 .95rem Inter,sans-serif;outline:none;box-shadow:0 2px 8px rgba(60,45,20,.05)}
+.aju-search input:focus{border-color:var(--aju-gold);box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.aju-search .aju-search-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#9a8a6a}
+.aju-search .aju-search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f1ebe1;color:#5a4a2a;width:30px;height:30px;border-radius:50%;cursor:pointer;display:none;font-size:1rem}
+.aju-search .aju-search-clear.show{display:block}
+.aju-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aju-row-label{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#8a7a5a;min-width:62px}
+.aju-chips{display:flex;gap:7px;overflow-x:auto;flex:1;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.aju-chips::-webkit-scrollbar{display:none}
+.aju-chip{flex:0 0 auto;appearance:none;border:1px solid var(--aju-line);background:#fff;color:#3a3226;border-radius:999px;padding:7px 13px;font:500 .82rem Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.aju-chip .aju-n{font-size:.7rem;color:#8a7a5a;background:#f6f1e9;border-radius:999px;padding:1px 6px}
+.aju-chip.active{background:#14110d;border-color:#14110d;color:#f3e3b8}
+.aju-chip.active .aju-n{background:rgba(226,194,122,.2);color:#f3e3b8}
+.aju-chip.aju-saved-chip.active{background:#7a1f2b;border-color:#7a1f2b;color:#fff}
+.aju-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.86rem;color:#5a4f40}
+.aju-summary strong{color:#14110d}
+.aju-summary .aju-reset{border:0;background:none;color:#8a6d2f;text-decoration:underline;cursor:pointer;font:500 .84rem Inter,sans-serif}
+#filters.aju-hidden-native,#price-filters.aju-hidden-native{display:none !important}
+.aju-saved-actions{display:none;gap:8px;flex-wrap:wrap}
+.aju-saved-actions.show{display:flex}
+.aju-btn{appearance:none;border:1px solid #14110d;background:#14110d;color:#f3e3b8;border-radius:10px;padding:10px 14px;font:600 .86rem Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.aju-btn.outline{background:#fff;color:#14110d;border-color:var(--aju-line)}
+.aju-btn.wa{background:var(--aju-green);border-color:var(--aju-green);color:#fff}
+.aju-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- Quick view modal ---------- */
+.aju-qv{position:fixed;inset:0;z-index:3200;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,11,13,.66);backdrop-filter:blur(4px)}
+.aju-qv.open{display:flex}
+.aju-qv-panel{position:relative;width:min(980px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--aju-ivory);color:#1d1a16;border-radius:20px;border:1px solid var(--aju-line);box-shadow:0 30px 80px rgba(0,0,0,.45);display:grid;grid-template-columns:1.05fr 1fr;animation:ajuPop .22s ease}
+@keyframes ajuPop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.aju-qv-close{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--aju-line);background:#fff;color:#14110d;font-size:1.4rem;cursor:pointer;line-height:1}
+.aju-qv-gallery{background:#f1ebe1;padding:16px;display:flex;flex-direction:column;gap:10px}
+.aju-qv-stage{position:relative;border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:4/5;cursor:zoom-in}
+.aju-qv-stage img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .18s ease;transform-origin:center}
+.aju-qv-stage.zoomed{cursor:zoom-out}
+.aju-qv-stage.zoomed img{transform:scale(2.1)}
+.aju-qv-hint{position:absolute;left:10px;bottom:10px;background:rgba(20,17,13,.72);color:#f3e3b8;font-size:.7rem;padding:4px 9px;border-radius:999px;pointer-events:none}
+.aju-qv-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(255,255,255,.9);color:#14110d;cursor:pointer;font-size:1.1rem}
+.aju-qv-prev{left:10px}.aju-qv-next{right:10px}
+.aju-qv-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.aju-qv-thumbs button{flex:0 0 64px;height:78px;border-radius:10px;border:2px solid transparent;padding:0;overflow:hidden;background:#fff;cursor:pointer}
+.aju-qv-thumbs button.active{border-color:var(--aju-gold)}
+.aju-qv-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.aju-qv-info{padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px}
+.aju-qv-cat{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6d2f}
+.aju-qv-info h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.12;margin:0;padding-right:36px}
+.aju-qv-price{font-size:1.25rem;font-weight:600;color:#14110d}
+.aju-qv-sku{font-size:.78rem;color:#7a6e5c;letter-spacing:.06em}
+.aju-qv-desc{font-size:.92rem;color:#4a4238;line-height:1.55}
+.aju-qv-sizes .aju-size-label{font-size:.8rem;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.aju-qv-sizes .aju-size-label em{font-style:normal;color:#7a6e5c;font-weight:400}
+.aju-size-grid{display:flex;flex-wrap:wrap;gap:7px}
+.aju-size{min-width:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--aju-line);background:#fff;color:#1d1a16;font:600 .86rem Inter,sans-serif;cursor:pointer}
+.aju-size.active{background:#14110d;border-color:#14110d;color:#f3e3b8}
+.aju-qv-sizes.invalid .aju-size{border-color:#b23a48}
+.aju-size-error{display:none;color:#b23a48;font-size:.8rem;margin-top:6px}
+.aju-qv-sizes.invalid .aju-size-error{display:block}
+.aju-qv-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.aju-qv-actions .aju-btn{padding:13px 12px}
+.aju-qv-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:4px;font-size:.84rem}
+.aju-qv-links button,.aju-qv-links a{border:0;background:none;color:#6b5a3a;cursor:pointer;text-decoration:underline;font:500 .84rem Inter,sans-serif;padding:0;display:inline-flex;gap:6px;align-items:center}
+.aju-qv-links .aju-qv-save.saved{color:#7a1f2b}
+.aju-qv-perks{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:#6b5a3a;border-top:1px solid var(--aju-line);padding-top:10px;margin-top:4px}
+@media (max-width:760px){
+  .aju-qv{padding:0;align-items:flex-end}
+  .aju-qv-panel{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:94dvh;width:100%}
+  .aju-qv-gallery{padding:12px}
+  .aju-qv-stage{aspect-ratio:1/1;max-height:46dvh}
+  .aju-qv-info{padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+  .aju-qv-thumbs button{flex-basis:54px;height:66px}
+}
+
+/* ---------- Saved drawer ---------- */
+.aju-drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--aju-ivory);color:#1d1a16;z-index:3100;transform:translateX(105%);transition:transform .32s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.25);border-left:1px solid var(--aju-line)}
+.aju-drawer.open{transform:none}
+.aju-backdrop{position:fixed;inset:0;background:rgba(11,11,13,.55);z-index:3050;display:none}
+.aju-backdrop.show{display:block}
+.aju-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px;border-bottom:1px solid var(--aju-line)}
+.aju-drawer-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;margin:0}
+.aju-drawer-close{border:0;background:none;font-size:1.8rem;cursor:pointer;color:#14110d;line-height:1}
+.aju-drawer-body{flex:1;overflow-y:auto;padding:12px 18px}
+.aju-drawer-foot{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--aju-line);display:flex;flex-direction:column;gap:8px}
+.aju-saved-item{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--aju-line)}
+.aju-saved-item img{width:74px;height:92px;object-fit:cover;border-radius:10px;background:#f1ebe1;cursor:pointer}
+.aju-saved-item h4{font-size:.92rem;margin:0 0 3px;cursor:pointer;line-height:1.3}
+.aju-saved-item .aju-meta{font-size:.76rem;color:#7a6e5c;text-transform:capitalize}
+.aju-saved-item .aju-price{font-weight:600;font-size:.9rem;margin:3px 0 6px}
+.aju-saved-item .aju-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.aju-saved-item .aju-item-actions button{border:1px solid var(--aju-line);background:#fff;border-radius:8px;padding:6px 10px;font:600 .76rem Inter,sans-serif;cursor:pointer;color:#14110d}
+.aju-saved-item .aju-item-actions button.wa{background:var(--aju-green);border-color:var(--aju-green);color:#fff}
+.aju-empty{text-align:center;color:#7a6e5c;padding:40px 10px}
+.aju-empty svg{width:42px;height:42px;stroke:#c9a45c;fill:none;stroke-width:1.5;margin-bottom:8px}
+
+/* ---------- Cart drawer upgrades ---------- */
+.aju-fulfil{margin:10px 0 4px}
+.aju-fulfil-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.aju-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(0,0,0,.05);border:1px solid var(--aju-line);border-radius:12px;padding:4px}
+.aju-seg button{border:0;background:transparent;border-radius:9px;padding:9px 6px;font:600 .8rem Inter,sans-serif;cursor:pointer;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.aju-seg button small{font-weight:400;font-size:.68rem;opacity:.75}
+.aju-seg button.active{background:#14110d;color:#f3e3b8}
+.aju-cart-wa{width:100%;margin-bottom:10px;background:var(--aju-green) !important;border:1px solid var(--aju-green) !important;color:#fff !important;border-radius:10px;padding:12px;font:600 .92rem Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.aju-cart-wa[disabled]{opacity:.5;cursor:not-allowed}
+.aju-cart-saved-link{display:block;width:100%;text-align:center;border:0;background:none;color:#8a6d2f;text-decoration:underline;font:500 .82rem Inter,sans-serif;cursor:pointer;margin-top:8px}
+
+/* ---------- Mobile bottom bar: 5 items ---------- */
+@media (max-width:768px){
+  .mobile-bottom-nav.aju-five{grid-template-columns:repeat(5,1fr) !important}
+  .mobile-bottom-nav .aju-bn-badge{top:2px;left:calc(50% + 6px);right:auto;background:#e2c27a}
+  .mobile-bottom-nav button.aju-wa{color:#3ddc7a}
+  .mobile-bottom-nav button.aju-wa svg{stroke:#3ddc7a}
+  .whatsapp-btn{display:none !important}
+}
